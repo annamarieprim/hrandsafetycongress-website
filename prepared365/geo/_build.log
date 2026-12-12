@@ -1,9 +1,13 @@
 zcta: https://www2.census.gov/geo/docs/maps-data/data/gazetteer/2026_Gazetteer/2026_Gaz_zcta_national.zip
+  columns: ['GEOID|GEOIDFQ|ALAND|AWATER|ALAND_SQMI|AWATER_SQMI|INTPTLAT|INTPTLONG']
 place: https://www2.census.gov/geo/docs/maps-data/data/gazetteer/2026_Gazetteer/2026_Gaz_place_national.zip
+  columns: ['USPS|GEOID|GEOIDFQ|ANSICODE|NAME|LSAD|FUNCSTAT|ALAND|AWATER|ALAND_SQMI|AWATER_SQMI|INTPTLAT|INTPTLONG']
 Traceback (most recent call last):
-  File "/home/runner/work/hrandsafetycongress-website/hrandsafetycongress-website/scripts/prepared365/build_geo.py", line 100, in <module>
+  File "/home/runner/work/hrandsafetycongress-website/hrandsafetycongress-website/scripts/prepared365/build_geo.py", line 115, in <module>
     main()
-  File "/home/runner/work/hrandsafetycongress-website/hrandsafetycongress-website/scripts/prepared365/build_geo.py", line 81, in main
-    add(name, r.get("USPS", ""), r["INTPTLAT"], r["INTPTLONG"], kind); n += 1
-                                 ~^^^^^^^^^^^^
-KeyError: 'INTPTLAT'
+  File "/home/runner/work/hrandsafetycongress-website/hrandsafetycongress-website/scripts/prepared365/build_geo.py", line 93, in main
+    raw = col(r, "NAME")
+          ^^^^^^^^^^^^^^
+  File "/home/runner/work/hrandsafetycongress-website/hrandsafetycongress-website/scripts/prepared365/build_geo.py", line 52, in col
+    raise KeyError(f"{names} not in {list(r)}")
+KeyError: "('NAME',) not in ['USPS|GEOID|GEOIDFQ|ANSICODE|NAME|LSAD|FUNCSTAT|ALAND|AWATER|ALAND_SQMI|AWATER_SQMI|INTPTLAT|INTPTLONG']"
