@@ -1,5 +1,5 @@
 {
- "run_at": "2026-12-12T16:14:16Z",
+ "run_at": "2026-12-12T16:18:09Z",
  "log": [
   "--- fema",
   "[ok] fema",
@@ -12,8 +12,6 @@
   "  BLS note: Unable to get Catalog Data for series JTS000000000000000JOR",
   "[ok] workforce",
   "--- cfoi",
-  "  CFOI violence event codes: {'cfoi_violent_acts': '1XXXXX', 'cfoi_homicides': '11XXXX'}",
-  "  CFOI base row: {'series_id': 'FAU00X00000080N00', 'seasonal': 'U', 'category_code': '00X', 'datatype_code': '8', 'case_code': '0', 'industry_code': '000000', 'event_code': '', 'source_code': '', 'occupation_code': '', 'area_code': 'N00', 'footnote_codes': '', 'begin_year': '2023', 'begin_period': 'A01', 'end_year': '2024', 'end_period': 'A01'} | candidates: {'cfoi_homicides': [('FAU00X11XXXX8EN00', '00X', '8', 'E'), ('FAU05X11XXXX8EN00', '05X', '8', 'E'), ('FAU10X11XXXX8EN00', '10X', '8', 'E'), ('FAU20X11XXXX8EN00', '20X', '8', 'E'), ('FAU30X11XXXX8EN00', '30X', '8', 'E'), ('FAU50X11XXXX8EN00', '50X', '8', 'E')], 'cfoi_violent_acts': [('FAU00X1XXXXX8EN00', '00X', '8', 'E'), ('FAU05X1XXXXX8EN00', '05X', '8', 'E'), ('FAU10X1XXXXX8EN00', '10X', '8', 'E'), ('FAU20X1XXXXX8EN00', '20X', '8', 'E'), ('FAU30X1XXXXX8EN00', '30X', '8', 'E'), ('FAU50X1XXXXX8EN00', '50X', '8', 'E')]}",
   "[ok] cfoi",
   "--- soii",
   "  SOII codes: 3 1 100 | data_type: [('0', 'Rate of illness cases per 10,000 full-time workers (Size class 0)'), ('1', 'Rate of injury cases per 100 full-time workers (Size class 0)'), ('2', 'Rate of illness cases per 10,000 full-time workers (Size class 1)'), ('3', 'Rate of injury and illness cases per 100 full-time workers (Size class 0)'), ('4', 'Number of illness cases (thousands) (Size class 0)'), ('5', 'Number of injury cases (thousands) (Size class 0)'), ('6', 'Number of injury and illness cases (thousands) (Size class 0)'), ('7', 'Rate of injury cases per 100 full-time workers (Size class 1)'), ('8', 'Rate of injury and illness cases per 100 full-time workers (Size class 1)'), ('9', 'Number of illness cases (thousands) (Size class 1)'), ('A', 'Number of injury cases (thousands) (Size class 1)'), ('B', 'Number of injury and illness cases (thousands) (Size class 1)')] | case_type: [('0', 'RSE of Total recordable cases'), ('1', 'Total recordable cases'), ('2', 'Cases involving days away from work, job restriction, or transfer'), ('3', 'Cases involving days away from work'), ('4', 'Cases involving days of job transfer or restriction'), ('5', 'RSE of Cases involving days away from work, job restriction, or transfer'), ('6', 'RSE of Cases involving days away from work'), ('7', 'RSE of Cases involving days of job transfer or restriction'), ('8', 'Other recordable cases'), ('9', 'RSE of Other recordable cases'), ('A', 'RSE of Total recordable cases of poisoning'), ('B', 'RSE of Total recordable cases of skin disease')] | area: [('000', 'All ownerships, All U.S.'), ('100', 'Private industry, All U.S.'), ('700', 'State government, All U.S.'), ('800', 'Local government, All U.S.'), ('900', 'State and local government combined, All U.S.')]",
@@ -35,8 +33,8 @@
   "kev": {
    "title": "Known Exploited Vulnerabilities",
    "ok": true,
-   "refreshed_at": "2026-12-12T16:14:16Z",
-   "last_attempt": "2026-12-12T16:14:16Z",
+   "refreshed_at": "2026-12-12T16:18:09Z",
+   "last_attempt": "2026-12-12T16:18:09Z",
    "error": null,
    "reporting_period": "Catalog version 2026.12.11, released 2026-12-11"
   },
@@ -59,8 +57,8 @@
   "cfoi": {
    "title": "Fatal work injuries",
    "ok": true,
-   "refreshed_at": "2026-12-12T16:14:16Z",
-   "last_attempt": "2026-12-12T16:14:16Z",
+   "refreshed_at": "2026-12-12T16:18:09Z",
+   "last_attempt": "2026-12-12T16:18:09Z",
    "error": null,
    "reporting_period": "Calendar years through 2024"
   },
