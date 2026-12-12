@@ -22,34 +22,32 @@ if(!t)t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';
 d.setAttribute('data-theme',t);if(l)d.classList.add('lowbw');
 if(!l){var a=document.createElement('link');a.rel='stylesheet';a.href='https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;600;700;800;900&display=swap';document.head.appendChild(a)}})();
 </script>
-<link rel="stylesheet" href="p365.css">
-<script defer src="qrcode.js"></script>
-<script defer src="p365.js"></script>
+<link rel="stylesheet" href="/prepared365/p365.css">
+<script defer src="/prepared365/qrcode.js"></script>
+<script defer src="/prepared365/p365.js"></script>
 <script defer src="/assets/analytics.js"></script>
 </head>
-<body>
+<body data-page="dashboard">
 <a class="hsc-skip" href="#main">Skip to main content</a>
-
-<div class="e911" role="region" aria-label="Emergency notice">
+<div class="e911" role="region" aria-label="Emergency contacts">
 <div class="wrap">
-<span>Life-threatening emergency? Call 911 now.</span>
-<a href="tel:911">Call 911</a>
-<a href="tel:988">Crisis: call or text 988</a>
-<a href="tel:18002221222">Poison Help 1-800-222-1222</a>
-<small>Prepared365 is an information resource, not an emergency or dispatch service.</small>
+<span class="e-lead">Emergency?</span>
+<a href="tel:911"><span class="long">Call </span>911</a>
+<a href="tel:988"><span class="long">Crisis: call or text </span>988</a>
+<a href="tel:18002221222">Poison<span class="long"> Help 1-800-222-1222</span></a>
+<a class="e-more" href="/prepared365/get-help/">More help<span class="long"> lines</span></a>
+<small class="long">Prepared365 is not an emergency or dispatch service.</small>
 </div>
 </div>
-
 <header class="site">
 <div class="wrap">
 <a class="brand" href="/"><img src="/assets/hrsc-logo.png" alt="HR + Safety Congress logo" width="44" height="44"><span>HR <span class="plus">+</span> Safety Congress<sup class="tm">TM</sup></span></a>
 <nav aria-label="Site"><a href="/">Home</a><a href="/the-safety-pulse/">Safety Pulse</a><a href="/renew/">RENEW.</a><a href="/subscribe/">Subscribe</a></nav>
 </div>
 </header>
-
 <nav class="crumbs" aria-label="Breadcrumb"><div class="wrap"><ol><li><a href="/">Home</a></li><li aria-current="page">Prepared365</li></ol></div></nav>
-
 <main id="main">
+<div class="sev-wrap" id="sev" hidden></div>
 <section class="hero" aria-labelledby="p365-title">
 <div class="wrap">
 <div>
@@ -58,9 +56,9 @@ if(!l){var a=document.createElement('link');a.rel='stylesheet';a.href='https://f
 <p class="sub">Building Prepared Workforces &amp; Resilient Communities</p>
 <p class="tag">Creating Safer Workplaces and Communities Together<sup class="tm">TM</sup></p>
 <div class="hero-actions">
-<a class="btn red" href="#alerts">See alerts for your area</a>
-<a class="btn ghost" href="#help">Get help now</a>
-<a class="btn ghost" href="#cards">Quick cards</a>
+<a class="btn red" href="/prepared365/local/">See alerts for your area</a>
+<a class="btn ghost" href="/prepared365/get-help/">Get help now</a>
+<a class="btn ghost" href="/prepared365/respond/">Quick cards</a>
 </div>
 </div>
 <div class="hero-panel">
@@ -68,185 +66,100 @@ if(!l){var a=document.createElement('link');a.rel='stylesheet';a.href='https://f
 <div class="prefs">
 <div>
 <label for="state">State or territory</label>
-<select id="state"><option value="">Choose…</option></select>
+<select id="state" data-state><option value="">Choose…</option></select>
 </div>
-<button class="btn ghost" type="button" id="geo">Use my location</button>
-<p id="geo-msg" class="src" style="margin:0" aria-live="polite">Your location stays in this browser. Prepared365 doesn't store or send it anywhere except to the National Weather Service and USGS to look up alerts and conditions.</p>
+<button class="btn ghost" type="button" id="geo" data-geo>Use my location</button>
+<p id="geo-msg" class="src" style="margin:0" aria-live="polite" data-geo-msg>Your location stays in this browser. Prepared365 doesn't store or send it anywhere except to the National Weather Service and USGS to look up alerts and conditions.</p>
 <div>
 <label for="theme">Display</label>
-<select id="theme"><option value="light">Light</option><option value="dark">Dark</option><option value="contrast">High contrast</option></select>
+<select id="theme" data-theme-sel><option value="light">Light</option><option value="dark">Dark</option><option value="contrast">High contrast</option></select>
 </div>
-<label class="toggle"><input type="checkbox" id="lowbw"> Low-bandwidth mode</label>
+<label class="toggle"><input type="checkbox" id="lowbw" data-lowbw> Low-bandwidth mode</label>
 <button class="btn ghost" type="button" id="anim" aria-pressed="false">Pause animation</button>
 </div>
 </div>
 </div>
 </section>
 
-<nav class="secnav" aria-label="Prepared365 sections"><div class="wrap">
-<a href="#alerts" class="bell">Alerts <b id="bell" class="na" aria-label="Alert count not loaded">–</b></a>
-<a href="#help">Get Help</a>
-<a href="#cards">Quick Cards</a>
-<a href="#prepare">Prepare</a>
-<a href="#hazards">Hazards A–K</a>
-<a href="#recover">Recover</a>
-<a href="#calendar">365 Calendar</a>
-<a href="#about">About &amp; sources</a>
-</div></nav>
-
-<section class="blk" id="alerts" aria-labelledby="h-alerts">
+<nav class="pnav" aria-label="Prepared365">
+<div class="wrap pnav-bar">
+<a class="pnav-home" href="/prepared365/" title="Prepared365 dashboard"><span class="pm">Prepared<span>365</span></span><span class="sr"> dashboard</span></a>
+<span class="pnav-cur" aria-hidden="true">Dashboard</span>
+<ul class="pnav-links"><li><a href="/prepared365/prepare/">Prepare</a></li><li><a href="/prepared365/respond/">Respond</a></li><li><a href="/prepared365/local/">Local Conditions <b class="pbell" data-bell hidden></b></a></li><li><a href="/prepared365/get-help/">Get Help</a></li><li><a href="/prepared365/recover/">Recover</a></li><li><a href="/prepared365/learn/">Learn</a></li></ul>
+<div class="pnav-tools">
+<button class="pnav-btn" type="button" data-panel="pn-search" aria-expanded="false" aria-controls="pn-search"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M10 2a8 8 0 0 1 6.32 12.9l5.39 5.4-1.42 1.4-5.39-5.38A8 8 0 1 1 10 2zm0 2a6 6 0 1 0 0 12 6 6 0 0 0 0-12z"/></svg><span class="lbl">Search</span></button>
+<button class="pnav-btn" type="button" data-panel="pn-loc" aria-expanded="false" aria-controls="pn-loc"><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12 2a7 7 0 0 0-7 7c0 5.25 7 13 7 13s7-7.75 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg><span class="lbl" data-loc-label>Set location</span></button>
+<button class="pnav-btn pnav-menu" type="button" data-panel="pn-menu" aria-expanded="false" aria-controls="pn-menu">Menu</button>
+</div>
+</div>
+<div class="pnav-panel" id="pn-search" hidden>
 <div class="wrap">
-<h2 id="h-alerts">Alert Center</h2>
-<p class="lede">Active alerts issued by the National Weather Service for your state or location, shown exactly as issued. Always follow instructions from local officials. Prepared365 does not issue alerts or evacuation orders.</p>
-<div class="status" aria-live="polite"><span class="badge b-na" id="al-badge">Not loaded</span><span id="al-status">Choose a state or use your location to see active alerts.</span><button class="chip noprint" type="button" id="al-refresh" hidden>Refresh</button></div>
-<div class="filters" role="group" aria-label="Filter alerts by severity" id="al-filters" hidden>
-<button class="chip" type="button" data-sev="all" aria-pressed="true">All</button>
-<button class="chip" type="button" data-sev="Extreme" aria-pressed="false">Extreme</button>
-<button class="chip" type="button" data-sev="Severe" aria-pressed="false">Severe</button>
-<button class="chip" type="button" data-sev="Moderate" aria-pressed="false">Moderate</button>
-<button class="chip" type="button" data-sev="Minor" aria-pressed="false">Minor &amp; unknown</button>
+<div class="p-search" data-search>
+<label for="pn-q" class="sr">Search Prepared365</label>
+<input type="search" id="pn-q" class="p-search-in" placeholder="Search emergencies, hazards, help lines, tools…" autocomplete="off">
+<div class="p-search-out" aria-live="polite"></div>
 </div>
-<div class="alerts" id="al-list"></div>
-<div class="grid g2" style="margin-top:22px">
-<div class="card" id="fc-card">
-<h3>Forecast</h3>
-<div id="fc"><p class="src" style="margin:0">Use your location to see the National Weather Service forecast for where you are.</p></div>
 </div>
-<div class="card" id="eq-card">
-<h3>Earthquakes in the last 24 hours</h3>
-<div id="eq"><p class="src" style="margin:0">Use your location to see magnitude 2.5+ earthquakes within 250 km, from USGS.</p></div>
 </div>
+<div class="pnav-panel" id="pn-loc" hidden>
+<div class="wrap pn-loc">
+<div><label for="pn-state">State or territory</label><select id="pn-state" data-state><option value="">Choose…</option></select></div>
+<div><button class="btn ghost" type="button" data-geo>Use my location</button></div>
+<div><label for="pn-theme">Display</label><select id="pn-theme" data-theme-sel><option value="light">Light</option><option value="dark">Dark</option><option value="contrast">High contrast</option></select></div>
+<div><label class="toggle"><input type="checkbox" data-lowbw> Low-bandwidth mode</label></div>
+<p class="src pn-note" data-geo-msg>Your location stays in this browser. It is only sent to the National Weather Service and USGS to look up alerts and conditions.</p>
+</div>
+</div>
+<div class="pnav-panel" id="pn-menu" hidden>
+<div class="wrap"><ul class="pn-menu"><li><a href="/prepared365/prepare/"><b>Prepare</b><span>Build your kit, make a plan and follow 365 Days of Preparedness.</span></a></li><li><a href="/prepared365/respond/"><b>Respond</b><span>Quick cards for what to do right now, from official guidance.</span></a></li><li><a href="/prepared365/local/"><b>Local Conditions</b><span>Live alerts, the forecast and earthquakes for your area.</span></a></li><li><a href="/prepared365/get-help/"><b>Get Help</b><span>911, crisis lines and national help lines you can call, text or chat.</span></a></li><li><a href="/prepared365/recover/"><b>Recover</b><span>Apply for assistance, find support and rebuild after a disaster.</span></a></li><li><a href="/prepared365/learn/"><b>Learn</b><span>The hazard library A–K, how we source information and what&#x27;s coming next.</span></a></li><li><a href="/prepared365/"><b>Dashboard</b><span>Back to “What do you need today?”</span></a></li></ul></div>
+</div>
+</nav>
+
+<section class="dash-search" aria-labelledby="ds-h">
+<div class="wrap">
+<h2 id="ds-h" class="dash-h">What are you looking for?</h2>
+<div class="p-search p-search-lg" data-search>
+<label for="ds-q" class="sr">Search Prepared365</label>
+<input type="search" id="ds-q" class="p-search-in" placeholder="Try tornado, CPR, poison, ransomware, power outage…" autocomplete="off">
+<div class="p-search-out" aria-live="polite"></div>
 </div>
 </div>
 </section>
 
-<section class="blk" id="help" aria-labelledby="h-help">
+<section class="dash-need" aria-labelledby="dn-h">
 <div class="wrap">
-<h2 id="h-help">Get Help</h2>
-<p class="lede">National help lines, checked against each organization's official page. For any life-threatening emergency, call 911 first.</p>
-<div class="contacts" id="contacts"></div>
-<p class="src" id="ct-verified"></p>
+<h2 id="dn-h" class="dash-h">What do you need today?</h2>
+<ul class="tiles"><li class="tile t-prepare"><span class="t-ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="26" height="26" focusable="false"><g fill="currentColor"><path d="M9 3h6v2h3a1 1 0 0 1 1 1v15a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1h3zm0 4H7v13h10V7h-2v1H9zm1.6 9.2 4.6-4.6 1.4 1.4-6 6-3.2-3.2 1.4-1.4z"/></g></svg></span><h3><a href="/prepared365/prepare/">Prepare</a></h3><p class="t-desc">Build your kit, make a plan and follow 365 Days of Preparedness.</p><p class="t-subs">Kit builder · Checklists · Contact sheet · 365 Days of Preparedness</p><p class="t-live" data-tile="prepare"></p></li>
+<li class="tile t-respond"><span class="t-ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="26" height="26" focusable="false"><g fill="currentColor"><path d="M13 2 4 14h6l-1 8 9-12h-6z"/></g></svg></span><h3><a href="/prepared365/respond/">Respond</a></h3><p class="t-desc">Quick cards for what to do right now, from official guidance.</p><p class="t-subs">Medical · Weather · Safety &amp; security · Mental health</p><p class="t-live" data-tile="respond"></p></li>
+<li class="tile t-local"><span class="t-ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="26" height="26" focusable="false"><g fill="currentColor"><path d="M12 2a7 7 0 0 0-7 7c0 5.25 7 13 7 13s7-7.75 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></g></svg></span><h3><a href="/prepared365/local/">Local Conditions</a></h3><p class="t-desc">Live alerts, the forecast and earthquakes for your area.</p><p class="t-subs">Alerts · Forecast · Earthquakes</p><p class="t-live" data-tile="local"></p></li>
+<li class="tile t-get-help"><span class="t-ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="26" height="26" focusable="false"><g fill="currentColor"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></g></svg></span><h3><a href="/prepared365/get-help/">Get Help</a></h3><p class="t-desc">911, crisis lines and national help lines you can call, text or chat.</p><p class="t-subs">Emergency &amp; crisis · Medical &amp; poison · Personal safety · Work &amp; cyber · Disaster assistance</p><p class="t-live" data-tile="get-help"></p><span class="t-call"><a href="tel:911">Call 911</a><a href="tel:988">Call or text 988</a></span></li>
+<li class="tile t-recover"><span class="t-ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="26" height="26" focusable="false"><g fill="currentColor"><path d="M12 3 2 12h3v8h5v-5h4v5h5v-8h3z"/></g></svg></span><h3><a href="/prepared365/recover/">Recover</a></h3><p class="t-desc">Apply for assistance, find support and rebuild after a disaster.</p><p class="t-subs">Assistance · Support lines</p><p class="t-live" data-tile="recover"></p></li>
+<li class="tile t-learn"><span class="t-ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="26" height="26" focusable="false"><g fill="currentColor"><path d="M4 4h6a3 3 0 0 1 2 .77A3 3 0 0 1 14 4h6v15h-6a2 2 0 0 0-2 2 2 2 0 0 0-2-2H4zm2 2v11h4a4 4 0 0 1 1 .13V7a1 1 0 0 0-1-1zm12 0h-4a1 1 0 0 0-1 1v10.13A4 4 0 0 1 14 17h4z"/></g></svg></span><h3><a href="/prepared365/learn/">Learn</a></h3><p class="t-desc">The hazard library A–K, how we source information and what&#x27;s coming next.</p><p class="t-subs">Hazard library A–K · About &amp; sources · Planned features</p><p class="t-live" data-tile="learn"></p></li></ul>
 </div>
 </section>
 
-<section class="blk" id="cards" aria-labelledby="h-cards">
+<section class="p365-days" aria-labelledby="d365-h">
 <div class="wrap">
-<h2 id="h-cards">Respond: Quick Cards</h2>
-<p class="lede">Short, printable reminders taken from official guidance, each with its source and review date. They don't replace training or instructions from 911 dispatchers and emergency responders.</p>
-<div class="grid g3" id="qcards"></div>
+<div class="d365-main">
+<p class="d365-eyebrow"><span class="n">365</span> Days of Preparedness</p>
+<h2 id="d365-h" class="d365-month" data-d365-month>This month</h2>
+<p class="d365-theme" data-d365-theme></p>
+<div data-d365-actions></div>
+<p class="d365-links" data-d365-links></p>
+<a class="btn d365-cta" href="/prepared365/prepare/#calendar">See all 12 months</a>
+</div>
+<ol class="d365-year" aria-label="Monthly themes" data-d365-year></ol>
 </div>
 </section>
-
-<section class="blk" id="prepare" aria-labelledby="h-prep">
-<div class="wrap">
-<h2 id="h-prep">Prepare</h2>
-<p class="lede">Free tools that work in your browser. What you enter stays on this device; nothing is sent to HR + Safety Congress or anyone else. Completing a checklist is a planning aid, not a certification.</p>
-<div class="tabs" role="tablist" aria-label="Preparedness tools">
-<button class="chip" role="tab" type="button" id="t-kit" aria-controls="p-kit" aria-selected="true">Kit builder</button>
-<button class="chip" role="tab" type="button" id="t-plan" aria-controls="p-plan" aria-selected="false">Checklists</button>
-<button class="chip" role="tab" type="button" id="t-sheet" aria-controls="p-sheet" aria-selected="false">Contact sheet</button>
-</div>
-<div class="card" role="tabpanel" id="p-kit" aria-labelledby="t-kit">
-<h3>Emergency supply kit</h3>
-<p class="src" style="margin:0">Items from Ready.gov's basic disaster supplies kit. Tick what you have.</p>
-<div class="prog" aria-hidden="true"><span id="kit-bar"></span></div>
-<p id="kit-count" aria-live="polite" style="margin:0 0 10px;font-weight:700"></p>
-<ul class="cl" id="kit"></ul>
-<div class="hero-actions noprint" style="margin-top:12px"><button class="btn ghost" type="button" data-p365-print="#p-kit">Print</button><button class="btn ghost" type="button" id="kit-reset">Clear ticks</button></div>
-<p class="src" id="kit-src"></p>
-</div>
-<div class="card" role="tabpanel" id="p-plan" aria-labelledby="t-plan" hidden>
-<div id="checklists"></div>
-<div class="hero-actions noprint" style="margin-top:12px"><button class="btn ghost" type="button" data-p365-print="#p-plan" data-p365-print-title="Preparedness checklists">Print</button></div>
-</div>
-<div class="card" role="tabpanel" id="p-sheet" aria-labelledby="t-sheet" hidden>
-<h3>Emergency contact sheet</h3>
-<p class="src" style="margin:0 0 12px">Fill this in, print it, and keep a copy in your kit, wallet and car. The QR code holds the same text so it can be scanned into a phone. Don't add medical, financial or ID numbers.</p>
-<form class="form" id="sheet-form" autocomplete="off">
-<div class="full"><label for="f-name">Your name</label><input type="text" id="f-name" maxlength="60"></div>
-<div><label for="f-oc">Out-of-area contact</label><input type="text" id="f-oc" maxlength="60"></div>
-<div><label for="f-ocp">Their phone</label><input type="tel" id="f-ocp" maxlength="25"></div>
-<div><label for="f-lc">Local contact</label><input type="text" id="f-lc" maxlength="60"></div>
-<div><label for="f-lcp">Their phone</label><input type="tel" id="f-lcp" maxlength="25"></div>
-<div><label for="f-wc">Workplace emergency contact</label><input type="text" id="f-wc" maxlength="60"></div>
-<div><label for="f-wcp">Their phone</label><input type="tel" id="f-wcp" maxlength="25"></div>
-<div><label for="f-m1">Meeting place near home</label><input type="text" id="f-m1" maxlength="80"></div>
-<div><label for="f-m2">Meeting place outside the neighborhood</label><input type="text" id="f-m2" maxlength="80"></div>
-<div class="full"><label class="toggle"><input type="checkbox" id="f-keep"> Remember on this device</label></div>
-</form>
-<div class="sheet" id="sheet" aria-live="polite"></div>
-<div class="hero-actions noprint" style="margin-top:12px"><button class="btn" type="button" data-p365-print="#sheet">Print contact sheet</button><button class="btn ghost" type="button" id="sheet-clear">Clear</button></div>
-</div>
-</div>
-</section>
-
-<section class="blk" id="hazards" aria-labelledby="h-hz">
-<div class="wrap">
-<h2 id="h-hz">Hazard library</h2>
-<p class="lede">Eleven categories, each linking to the agencies responsible for that guidance. Prepared365 points you to the source rather than rewriting it.</p>
-<label for="hz-q" class="sr">Search hazards</label>
-<input type="text" id="hz-q" placeholder="Search, e.g. flood, ransomware, heat" style="max-width:420px;margin-bottom:14px">
-<div class="grid" id="hz"></div>
-</div>
-</section>
-
-<section class="blk" id="recover" aria-labelledby="h-rec">
-<div class="wrap">
-<h2 id="h-rec">Recover</h2>
-<p class="lede">Official places to apply for assistance, find shelter and get support after a disaster.</p>
-<div class="card"><ul id="rec" style="margin:0;padding-left:18px;columns:2"></ul></div>
-</div>
-</section>
-
-<section class="blk" id="calendar" aria-labelledby="h-cal">
-<div class="wrap">
-<h2 id="h-cal">365 Days of Preparedness</h2>
-<p class="lede">One theme a month, with simple actions and official resources. The current month is outlined in red.</p>
-<div class="cal" id="cal" role="group" aria-label="Months"></div>
-<div class="card modetail" id="mo-detail" aria-live="polite"></div>
-</div>
-</section>
-
-<section class="blk" id="about" aria-labelledby="h-about">
-<div class="wrap">
-<h2 id="h-about">About Prepared365 and its sources</h2>
-<div class="grid g2">
-<div class="card">
-<h3>How the information is kept accurate</h3>
-<ul style="margin:0;padding-left:18px">
-<li>Alerts come live from the National Weather Service API and are shown as issued. If the service can't be reached, the page says so instead of showing zero.</li>
-<li>Earthquakes come live from the U.S. Geological Survey. Forecasts come from the National Weather Service.</li>
-<li>Help lines, quick cards and links are checked by hand against official pages. Last verified: <b id="verified">—</b>. Next review due: <b id="reviewby">—</b>.</li>
-<li>Every external link is tested automatically each week. <span id="linkcheck">Link check results will appear here after the first run.</span></li>
-<li>No accounts, no tracking of what you enter, no API keys in the page.</li>
-</ul>
-<p style="margin:12px 0 0">See something wrong? <a href="mailto:info@hrandsafetycongress.com?subject=Prepared365%20correction">Report incorrect information</a>.</p>
-</div>
-<div class="card">
-<h3>Planned features <span class="badge b-plan">Planned</span></h3>
-<p class="src" style="margin:0 0 10px">These are not working yet and are not simulated on this page.</p>
-<ul class="planned">
-<li><b>ZIP, city and county search</b>Search by place instead of choosing a state.</li>
-<li><b>Air quality</b>EPA AirNow readings for your area.</li>
-<li><b>State emergency management directory</b>Official links for every state and territory.</li>
-<li><b>Non-weather public alerts</b>Civil emergencies and other official alerts.</li>
-<li><b>Transportation, utilities and schools</b>Road, outage and closure information through local partners.</li>
-<li><b>Spanish edition</b>Help lines and quick cards from official Spanish sources.</li>
-<li><b>Daily preparedness actions</b>A sourced action for every day of the year.</li>
-<li><b>Learning Center</b>A page per hazard, built from official guidance.</li>
-</ul>
-</div>
-</div>
-<p class="src" style="margin-top:18px">Looking for workplace safety statistics? See <a href="/the-safety-pulse/">The Safety Pulse<sup class="tm">TM</sup></a>. Prepared365 is a working name pending trademark clearance.</p>
-</div>
+<section class="p365-cross" aria-label="Related">
+<div class="wrap"><p>Looking for workplace safety statistics? See <a href="/the-safety-pulse/">The Safety Pulse<sup class="tm">TM</sup></a>, powered by HR <span class="plus">+</span> Safety Congress<sup class="tm">TM</sup>.</p></div>
 </section>
 </main>
-
 <footer class="ft">
 <div class="wrap">
 <p style="margin:0"><b>Prepared365</b> · Powered by HR <span class="plus">+</span> Safety Congress<sup class="tm">TM</sup> · Creating Safer Workplaces and Communities Together<sup class="tm">TM</sup></p>
 <p style="margin:0">Prepared365 shares information from official sources. It is not an emergency service and does not replace instructions from emergency officials. In an emergency, call 911.</p>
-<p style="margin:0"><a href="/">Home</a> · <a href="/the-safety-pulse/">Safety Pulse</a> · <a href="/privacypolicy/">Privacy</a> · <a href="/termsofuse/">Terms</a> · <a href="mailto:info@hrandsafetycongress.com">info@hrandsafetycongress.com</a></p>
+<p style="margin:0"><a href="/prepared365/">Prepared365 dashboard</a> · <a href="/">Home</a> · <a href="/the-safety-pulse/">Safety Pulse</a> · <a href="/privacypolicy/">Privacy</a> · <a href="/termsofuse/">Terms</a> · <a href="mailto:info@hrandsafetycongress.com">info@hrandsafetycongress.com</a></p>
 </div>
 </footer>
 </body>

@@ -1,9 +1,189 @@
 {
+ "nav": [
+  {
+   "id": "prepare",
+   "title": "Prepare",
+   "url": "/prepared365/prepare/",
+   "desc": "Build your kit, make a plan and follow 365 Days of Preparedness.",
+   "subs": [
+    {
+     "t": "Kit builder",
+     "a": "kit"
+    },
+    {
+     "t": "Checklists",
+     "a": "checklists"
+    },
+    {
+     "t": "Contact sheet",
+     "a": "contact-sheet"
+    },
+    {
+     "t": "365 Days of Preparedness",
+     "a": "calendar"
+    }
+   ]
+  },
+  {
+   "id": "respond",
+   "title": "Respond",
+   "url": "/prepared365/respond/",
+   "desc": "Quick cards for what to do right now, from official guidance.",
+   "subs": [
+    {
+     "t": "Medical",
+     "a": "medical"
+    },
+    {
+     "t": "Weather",
+     "a": "weather"
+    },
+    {
+     "t": "Safety & security",
+     "a": "safety"
+    },
+    {
+     "t": "Mental health",
+     "a": "mental-health"
+    }
+   ]
+  },
+  {
+   "id": "local",
+   "title": "Local Conditions",
+   "url": "/prepared365/local/",
+   "desc": "Live alerts, the forecast and earthquakes for your area.",
+   "subs": [
+    {
+     "t": "Alerts",
+     "a": "alerts"
+    },
+    {
+     "t": "Forecast",
+     "a": "forecast"
+    },
+    {
+     "t": "Earthquakes",
+     "a": "earthquakes"
+    },
+    {
+     "t": "Air quality",
+     "a": "air-quality",
+     "planned": true
+    },
+    {
+     "t": "Transportation",
+     "a": "transportation",
+     "planned": true
+    },
+    {
+     "t": "Utilities",
+     "a": "utilities",
+     "planned": true
+    },
+    {
+     "t": "School closures",
+     "a": "schools",
+     "planned": true
+    },
+    {
+     "t": "Local emergency contacts",
+     "a": "local-contacts",
+     "planned": true
+    },
+    {
+     "t": "Community updates",
+     "a": "community",
+     "planned": true
+    },
+    {
+     "t": "Local media",
+     "a": "local-media",
+     "planned": true
+    }
+   ]
+  },
+  {
+   "id": "get-help",
+   "title": "Get Help",
+   "url": "/prepared365/get-help/",
+   "desc": "911, crisis lines and national help lines you can call, text or chat.",
+   "subs": [
+    {
+     "t": "Emergency & crisis",
+     "a": "crisis"
+    },
+    {
+     "t": "Medical & poison",
+     "a": "medical"
+    },
+    {
+     "t": "Personal safety",
+     "a": "safety"
+    },
+    {
+     "t": "Work & cyber",
+     "a": "work"
+    },
+    {
+     "t": "Disaster assistance",
+     "a": "disaster"
+    },
+    {
+     "t": "State emergency management",
+     "a": "state-ema",
+     "planned": true
+    }
+   ]
+  },
+  {
+   "id": "recover",
+   "title": "Recover",
+   "url": "/prepared365/recover/",
+   "desc": "Apply for assistance, find support and rebuild after a disaster.",
+   "subs": [
+    {
+     "t": "Assistance",
+     "a": "assistance"
+    },
+    {
+     "t": "Support lines",
+     "a": "support"
+    }
+   ]
+  },
+  {
+   "id": "learn",
+   "title": "Learn",
+   "url": "/prepared365/learn/",
+   "desc": "The hazard library A–K, how we source information and what's coming next.",
+   "subs": [
+    {
+     "t": "Hazard library A–K",
+     "a": "hazards"
+    },
+    {
+     "t": "About & sources",
+     "a": "about"
+    },
+    {
+     "t": "Planned features",
+     "a": "planned"
+    },
+    {
+     "t": "Learning Center",
+     "a": "learning-center",
+     "planned": true
+    }
+   ]
+  }
+ ],
  "verified": "2026-12-12",
  "reviewBy": "2027-03-12",
  "contacts": [
   {
    "id": "911",
+   "group": "crisis",
    "name": "Emergency: police, fire, medical",
    "primary": "911",
    "how": [
@@ -21,6 +201,7 @@
   },
   {
    "id": "988",
+   "group": "crisis",
    "name": "988 Suicide & Crisis Lifeline",
    "primary": "988",
    "how": [
@@ -46,6 +227,7 @@
   },
   {
    "id": "poison",
+   "group": "medical",
    "name": "Poison Help",
    "primary": "1-800-222-1222",
    "how": [
@@ -63,6 +245,7 @@
   },
   {
    "id": "ddh",
+   "group": "crisis",
    "name": "Disaster Distress Helpline",
    "primary": "1-800-985-5990",
    "how": [
@@ -84,6 +267,7 @@
   },
   {
    "id": "samhsa",
+   "group": "crisis",
    "name": "SAMHSA National Helpline",
    "primary": "1-800-662-4357",
    "how": [
@@ -105,6 +289,7 @@
   },
   {
    "id": "dv",
+   "group": "safety",
    "name": "National Domestic Violence Hotline",
    "primary": "1-800-799-7233",
    "how": [
@@ -130,6 +315,7 @@
   },
   {
    "id": "trafficking",
+   "group": "safety",
    "name": "National Human Trafficking Hotline",
    "primary": "1-888-373-7888",
    "how": [
@@ -159,6 +345,7 @@
   },
   {
    "id": "fema",
+   "group": "disaster",
    "name": "FEMA Helpline",
    "primary": "1-800-621-3362",
    "how": [
@@ -180,6 +367,7 @@
   },
   {
    "id": "sba",
+   "group": "disaster",
    "name": "SBA Disaster Assistance Customer Service",
    "primary": "1-800-659-2955",
    "how": [
@@ -201,6 +389,7 @@
   },
   {
    "id": "osha",
+   "group": "work",
    "name": "OSHA (workplace safety)",
    "primary": "1-800-321-6742",
    "how": [
@@ -222,6 +411,7 @@
   },
   {
    "id": "cisa",
+   "group": "work",
    "name": "CISA (cyber incidents)",
    "primary": "1-888-282-0870",
    "how": [
@@ -243,6 +433,7 @@
   },
   {
    "id": "211",
+   "group": "disaster",
    "name": "211",
    "primary": "211",
    "how": [
@@ -266,6 +457,7 @@
  "cards": [
   {
    "id": "cpr",
+   "cat": "medical",
    "title": "Someone collapses: Hands-Only CPR",
    "for": "Teens and adults who suddenly collapse",
    "steps": [
@@ -288,6 +480,7 @@
   },
   {
    "id": "overdose",
+   "cat": "medical",
    "title": "Suspected opioid overdose",
    "for": "Someone who is very sleepy, can't be woken, or has slow or stopped breathing",
    "steps": [
@@ -315,6 +508,7 @@
   },
   {
    "id": "stroke",
+   "cat": "medical",
    "title": "Signs of stroke: act F.A.S.T.",
    "for": "Sudden face droop, arm weakness or speech trouble",
    "steps": [
@@ -333,6 +527,7 @@
   },
   {
    "id": "tornado",
+   "cat": "weather",
    "title": "Tornado warning",
    "for": "When a warning is issued or you see a tornado",
    "steps": [
@@ -359,6 +554,7 @@
   },
   {
    "id": "flood",
+   "cat": "weather",
    "title": "Flooding: Turn Around Don't Drown®",
    "for": "Water over a road, path or bridge",
    "steps": [
@@ -382,6 +578,7 @@
   },
   {
    "id": "active",
+   "cat": "safety",
    "title": "Active threat: Run, Hide, Fight",
    "for": "An active shooter or attacker nearby",
    "steps": [
@@ -409,6 +606,7 @@
   },
   {
    "id": "crisis",
+   "cat": "mental-health",
    "title": "Mental health crisis",
    "for": "Someone talking about suicide, or in severe distress",
    "steps": [
