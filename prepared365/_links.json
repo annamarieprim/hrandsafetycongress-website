@@ -1,9 +1,9 @@
 {
- "checked": "2026-12-12T18:00Z",
+ "checked": "2026-12-12T18:02Z",
  "total": 84,
- "ok": 64,
+ "ok": 65,
  "blocked": 19,
- "broken": 1,
+ "broken": 0,
  "results": [
   {
    "url": "https://988lifeline.org/",
@@ -22,11 +22,6 @@
    "status": 200,
    "final": "https://api.weather.gov",
    "result": "ok"
-  },
-  {
-   "url": "https://community.fema.gov/until-help-arrives",
-   "status": "URLError",
-   "result": "broken"
   },
   {
    "url": "https://cpr.heart.org/en/course-catalog-search",
@@ -325,6 +320,12 @@
    "url": "https://www.ready.gov/floods",
    "status": 200,
    "final": "https://www.ready.gov/floods",
+   "result": "ok"
+  },
+  {
+   "url": "https://www.ready.gov/get-involved",
+   "status": 200,
+   "final": "https://www.ready.gov/get-involved",
    "result": "ok"
   },
   {
