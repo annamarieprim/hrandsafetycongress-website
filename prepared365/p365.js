@@ -571,6 +571,28 @@
   }
 
   /* ---------- dashboard: tiles and 365 Days of Preparedness ---------- */
+  /* 365 squares behind the Days of Preparedness band: past days lit, today red */
+  function daysBg() {
+    var band = $('.p365-days'); if (!band || $('.d365-bg', band)) return;
+    var d = new Date(), y = d.getFullYear(), leap = new Date(y, 1, 29).getMonth() === 1, total = leap ? 366 : 365;
+    var doy = Math.floor((Date.UTC(y, d.getMonth(), d.getDate()) - Date.UTC(y, 0, 1)) / 864e5);
+    var bg = document.createElement('div'); bg.className = 'd365-bg'; bg.setAttribute('aria-hidden', 'true');
+    var h = '';
+    for (var i = 0; i < total; i++) h += '<i class="' + (i < doy ? 'p' : i === doy ? 't' : 'f') + '" style="--k:' + Math.min(i, doy) + '"></i>';
+    bg.innerHTML = h; band.insertBefore(bg, band.firstChild);
+    function fit() {
+      var W = band.clientWidth, H = band.clientHeight; if (!W || !H) return;
+      var cols = Math.max(12, Math.round(Math.sqrt(total * W / H)));
+      var rows = Math.ceil(total / cols);
+      bg.style.gridTemplateColumns = 'repeat(' + cols + ',1fr)'; bg.style.gridTemplateRows = 'repeat(' + rows + ',1fr)';
+    }
+    fit(); window.addEventListener('resize', fit);
+    if ('IntersectionObserver' in window) {
+      var io = new IntersectionObserver(function (es) { if (es[0].isIntersecting) { bg.classList.add('go'); io.disconnect(); } }, { threshold: 0.2 });
+      io.observe(band);
+    } else bg.classList.add('go');
+  }
+
   function renderDashboard() {
     var t;
     if ((t = $('[data-tile="prepare"]'))) {
@@ -605,6 +627,7 @@
       if (tip && td) td.innerHTML = '<span class="lbl">Today, ' + esc(m.m) + ' ' + dn + '</span><span class="tip">' + esc(tip.t) + '</span><span class="from">Source: ' + srcLink(tip.s) + ' · <a href="' + BASE + 'prepare/#tip-' + (now + 1) + '-' + dn + '">See every day in ' + esc(m.m) + '</a></span>';
       $('[data-d365-actions]').innerHTML = '<ul>' + m.actions.map(function (a) { return '<li>' + esc(a) + '</li>'; }).join('') + '</ul>';
       $('[data-d365-links]').innerHTML = 'Official resources: ' + m.links.map(srcLink).join(' · ');
+      daysBg();
       $('[data-d365-year]').innerHTML = C.calendar.map(function (x, i) {
         return '<li' + (i === now ? ' class="now"' : '') + '><a href="' + BASE + 'prepare/#calendar-' + x.m.toLowerCase() + '"' + (i === now ? ' aria-current="date"' : '') + '><b>' + esc(x.m.slice(0, 3)) + '</b><span>' + esc(x.theme) + '</span></a></li>';
       }).join('');
