@@ -1,7 +1,7 @@
 {
- "checked": "2026-12-12T18:02Z",
- "total": 84,
- "ok": 65,
+ "checked": "2026-12-12T18:03Z",
+ "total": 82,
+ "ok": 63,
  "blocked": 19,
  "broken": 0,
  "results": [
@@ -410,18 +410,6 @@
    "url": "https://www.ready.gov/winter-weather",
    "status": 200,
    "final": "https://www.ready.gov/winter-weather",
-   "result": "ok"
-  },
-  {
-   "url": "https://www.redcross.org/get-help.html",
-   "status": 200,
-   "final": "https://www.redcross.org/get-help.html",
-   "result": "ok"
-  },
-  {
-   "url": "https://www.redcross.org/take-a-class",
-   "status": 200,
-   "final": "https://www.redcross.org/take-a-class",
    "result": "ok"
   },
   {
