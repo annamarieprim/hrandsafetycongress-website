@@ -1,9 +1,9 @@
 {
- "checked": "2026-12-12T18:51Z",
+ "checked": "2026-12-12T18:53Z",
  "total": 106,
- "ok": 75,
+ "ok": 77,
  "blocked": 29,
- "broken": 2,
+ "broken": 0,
  "results": [
   {
    "url": "https://988lifeline.org/",
@@ -16,11 +16,6 @@
    "status": 200,
    "final": "https://chat.988lifeline.org/",
    "result": "ok"
-  },
-  {
-   "url": "https://aafa.org/allergies/allergy-symptoms/anaphylaxis/",
-   "status": 404,
-   "result": "broken"
   },
   {
    "url": "https://api.weather.gov",
@@ -95,6 +90,12 @@
    "url": "https://www.911.gov/calling-911/frequently-asked-questions/",
    "status": 200,
    "final": "https://www.911.gov/calling-911/frequently-asked-questions/",
+   "result": "ok"
+  },
+  {
+   "url": "https://www.aafa.org/anaphylaxis-severe-allergic-reaction/",
+   "status": 200,
+   "final": "https://aafa.org/allergies/allergy-symptoms/anaphylaxis-severe-allergic-reaction/",
    "result": "ok"
   },
   {
@@ -450,6 +451,12 @@
    "result": "ok"
   },
   {
+   "url": "https://www.ready.gov/home-fire-escape-plan",
+   "status": 200,
+   "final": "https://www.ready.gov/home-fire-escape-plan",
+   "result": "ok"
+  },
+  {
    "url": "https://www.ready.gov/home-fires",
    "status": 200,
    "final": "https://www.ready.gov/home-fires",
@@ -568,11 +575,6 @@
    "status": 200,
    "final": "https://www.usfa.fema.gov/prevention/",
    "result": "ok"
-  },
-  {
-   "url": "https://www.usfa.fema.gov/stories/the-dangers-of-smoke/",
-   "status": 404,
-   "result": "broken"
   },
   {
    "url": "https://www.usgs.gov/programs/earthquake-hazards",
