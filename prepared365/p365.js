@@ -572,8 +572,8 @@
 
   /* ---------- dashboard: tiles and 365 Days of Preparedness ---------- */
   /* 365 squares behind the Days of Preparedness band: past days lit, today red */
-  function daysBg() {
-    var band = $('.p365-days'); if (!band || $('.d365-bg', band)) return;
+  function daysBg(band) {
+    if (!band || $('.d365-bg', band)) return;
     var d = new Date(), y = d.getFullYear(), leap = new Date(y, 1, 29).getMonth() === 1, total = leap ? 366 : 365;
     var doy = Math.floor((Date.UTC(y, d.getMonth(), d.getDate()) - Date.UTC(y, 0, 1)) / 864e5);
     var bg = document.createElement('div'); bg.className = 'd365-bg'; bg.setAttribute('aria-hidden', 'true');
@@ -627,7 +627,7 @@
       if (tip && td) td.innerHTML = '<span class="lbl">Today, ' + esc(m.m) + ' ' + dn + '</span><span class="tip">' + esc(tip.t) + '</span><span class="from">Source: ' + srcLink(tip.s) + ' · <a href="' + BASE + 'prepare/#tip-' + (now + 1) + '-' + dn + '">See every day in ' + esc(m.m) + '</a></span>';
       $('[data-d365-actions]').innerHTML = '<ul>' + m.actions.map(function (a) { return '<li>' + esc(a) + '</li>'; }).join('') + '</ul>';
       $('[data-d365-links]').innerHTML = 'Official resources: ' + m.links.map(srcLink).join(' · ');
-      daysBg();
+      daysBg($('.p365-days'));
       $('[data-d365-year]').innerHTML = C.calendar.map(function (x, i) {
         return '<li' + (i === now ? ' class="now"' : '') + '><a href="' + BASE + 'prepare/#calendar-' + x.m.toLowerCase() + '"' + (i === now ? ' aria-current="date"' : '') + '><b>' + esc(x.m.slice(0, 3)) + '</b><span>' + esc(x.theme) + '</span></a></li>';
       }).join('');
@@ -870,7 +870,7 @@
   locChanged();
   fetch(BASE + 'content.json', { cache: 'no-cache' }).then(function (r) { return r.json(); }).then(function (j) {
     C = j;
-    renderContacts(); renderCards(); renderKit(); renderChecklists(); initSheet(); renderHazards(); renderRecover(); renderCalendar(); renderAbout();
+    renderContacts(); renderCards(); renderKit(); renderChecklists(); initSheet(); renderHazards(); renderRecover(); renderCalendar(); daysBg($('#calendar')); renderAbout();
     renderDashboard(); initRespond(); renderArea(); renderEmaDirectory(); buildIndex();
     searchBoxes.forEach(function (b) { if (b._run) b._run(); });
     if (PAGE !== 'respond') { goToHash(); window.addEventListener('hashchange', goToHash); }
