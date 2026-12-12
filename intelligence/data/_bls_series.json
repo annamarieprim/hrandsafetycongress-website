@@ -1,1 +1,10 @@
-{}
+{
+ "cfoi_homicides": [
+  "FAU00X11XXXX8EN00",
+  "Fatal injuries (count), all workers, event: Homicides (Violent acts by other person), All U.S."
+ ],
+ "cfoi_violent_acts": [
+  "FAU00X1XXXXX8EN00",
+  "Fatal injuries (count), all workers, event: VIOLENT ACTS, All U.S."
+ ]
+}

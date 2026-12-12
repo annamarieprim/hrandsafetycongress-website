@@ -7,8 +7,8 @@
   "finality": "Final annual counts",
   "reporting_period": "Calendar years through 2024",
   "status_note": "CFOI data are released each December and are final for the year shown unless BLS notes a revision.",
-  "refreshed_at": "2026-12-12T16:09:42Z",
-  "last_attempt": "2026-12-12T16:09:42Z",
+  "refreshed_at": "2026-12-12T16:14:16Z",
+  "last_attempt": "2026-12-12T16:14:16Z",
   "ok": true,
   "error": null
  },
@@ -61,10 +61,110 @@
     "preliminary": false
    }
   ],
-  "violence": null,
-  "homicides": null,
-  "violence_series": null,
-  "homicide_series": null,
+  "violence": [
+   {
+    "year": "2017",
+    "value": 807.0,
+    "preliminary": false,
+    "series": "FW"
+   },
+   {
+    "year": "2018",
+    "value": 828.0,
+    "preliminary": false,
+    "series": "FW"
+   },
+   {
+    "year": "2019",
+    "value": 841.0,
+    "preliminary": false,
+    "series": "FW"
+   },
+   {
+    "year": "2020",
+    "value": 705.0,
+    "preliminary": false,
+    "series": "FW"
+   },
+   {
+    "year": "2021",
+    "value": 761.0,
+    "preliminary": false,
+    "series": "FW"
+   },
+   {
+    "year": "2022",
+    "value": 849.0,
+    "preliminary": false,
+    "series": "FW"
+   },
+   {
+    "year": "2023",
+    "value": 740.0,
+    "preliminary": false
+   },
+   {
+    "year": "2024",
+    "value": 733.0,
+    "preliminary": false
+   }
+  ],
+  "homicides": [
+   {
+    "year": "2017",
+    "value": 733.0,
+    "preliminary": false,
+    "series": "FW"
+   },
+   {
+    "year": "2018",
+    "value": 757.0,
+    "preliminary": false,
+    "series": "FW"
+   },
+   {
+    "year": "2019",
+    "value": 761.0,
+    "preliminary": false,
+    "series": "FW"
+   },
+   {
+    "year": "2020",
+    "value": 651.0,
+    "preliminary": false,
+    "series": "FW"
+   },
+   {
+    "year": "2021",
+    "value": 718.0,
+    "preliminary": false,
+    "series": "FW"
+   },
+   {
+    "year": "2022",
+    "value": 791.0,
+    "preliminary": false,
+    "series": "FW"
+   },
+   {
+    "year": "2023",
+    "value": 458.0,
+    "preliminary": false
+   },
+   {
+    "year": "2024",
+    "value": 470.0,
+    "preliminary": false
+   }
+  ],
+  "violence_series": [
+   "FAU00X1XXXXX8EN00",
+   "Fatal injuries (count), all workers, event: VIOLENT ACTS, All U.S."
+  ],
+  "homicide_series": [
+   "FAU00X11XXXX8EN00",
+   "Fatal injuries (count), all workers, event: Homicides (Violent acts by other person), All U.S."
+  ],
   "by_state_latest": {
    "AL": 75.0,
    "AK": 24.0,
@@ -172,7 +272,11 @@
    "WA": "FAU00X00000080S53",
    "WV": "FAU00X00000080S54",
    "WI": "FAU00X00000080S55",
-   "WY": "FAU00X00000080S56"
+   "WY": "FAU00X00000080S56",
+   "cfoi_violent_acts": "FAU00X1XXXXX8EN00",
+   "cfoi_violent_acts_FW": "FWU00X1XXXXX8EN00",
+   "cfoi_homicides": "FAU00X11XXXX8EN00",
+   "cfoi_homicides_FW": "FWU00X11XXXX8EN00"
   }
  }
 }
