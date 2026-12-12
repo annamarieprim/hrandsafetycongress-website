@@ -141,6 +141,10 @@ def fedreg():
     for a in ags:
         for name, short in FR_NAMES.items():
             if a.get('name', '').strip().lower() == name.lower() and a.get('slug'): slugs[a['slug']] = short
+    for a in ags:  # fall back to keyword matches for agencies whose official name differs slightly
+        n = a.get('name', '').lower()
+        if 'CISA' not in slugs.values() and 'cybersecurity' in n and 'infrastructure' in n: slugs[a['slug']] = 'CISA'
+        if 'NIOSH' not in slugs.values() and 'national institute' in n and 'occupational safety' in n: slugs[a['slug']] = 'NIOSH'
     log('  Federal Register agencies matched:', slugs)
     for slug, short in slugs.items():
         q = [('per_page', '8'), ('order', 'newest'), ('conditions[agencies][]', slug)] + \
@@ -226,7 +230,8 @@ def cfoi():
     known = json.load(open(cache)) if os.path.exists(cache) else {}
     if 'cfoi_violence' not in known:
         ev = bls_map('fa', 'event')
-        vcode = next((r.get('event_code') for r in ev if re.match(r'violence and other injuries by persons or animals', r.get('event_text', ''), re.I)), None)
+        vcode = next((r.get('event_code') for r in ev if re.match(r'\s*violence and other injuries by persons or animals\s*$', r.get('event_text', ''), re.I)), None)
+        log('  CFOI event rows mentioning violence or top-level 1:', [(r.get('event_code'), r.get('event_text'), r.get('display_level')) for r in ev if 'iolence' in r.get('event_text', '') or re.fullmatch(r'1[0-9X]XXXX', r.get('event_code', ''))][:15])
         log('  CFOI violence event code:', vcode, '| event sample:', [(r.get('event_code'), r.get('event_text')) for r in ev][:6])
         if vcode:
             base, cands, header = None, [], None
