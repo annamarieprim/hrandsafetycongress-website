@@ -93,11 +93,13 @@ def fema():
     since = f"{NOW.year - 15}-01-01T00:00:00.000Z"
     rows, skip = [], 0
     while True:
-        q = {'$select': sel, '$filter': f"declarationDate ge '{since}'", '$orderby': 'declarationDate desc', '$top': '10000', '$skip': str(skip), '$format': 'json'}
+        # smaller pages: OpenFEMA occasionally returns an empty body for very large pages
+        q = {'$select': sel, '$filter': f"declarationDate ge '{since}'", '$orderby': 'declarationDate desc,id', '$top': '2000', '$skip': str(skip), '$format': 'json'}
         j = jget(base + '?' + urllib.parse.urlencode(q))
         part = j.get('DisasterDeclarationsSummaries', [])
         rows += part; skip += len(part)
-        if len(part) < 10000: break
+        if len(part) < 2000: break
+        time.sleep(1)
     if not rows: raise RuntimeError('no rows returned')
     dis = {}
     for r in rows:  # one row per county; collapse to one per declaration
