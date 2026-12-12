@@ -1,9 +1,9 @@
 {
- "checked": "2026-12-12T18:16Z",
- "total": 82,
- "ok": 63,
- "blocked": 19,
- "broken": 0,
+ "checked": "2026-12-12T18:51Z",
+ "total": 106,
+ "ok": 75,
+ "blocked": 29,
+ "broken": 2,
  "results": [
   {
    "url": "https://988lifeline.org/",
@@ -16,6 +16,11 @@
    "status": 200,
    "final": "https://chat.988lifeline.org/",
    "result": "ok"
+  },
+  {
+   "url": "https://aafa.org/allergies/allergy-symptoms/anaphylaxis/",
+   "status": 404,
+   "result": "broken"
   },
   {
    "url": "https://api.weather.gov",
@@ -52,6 +57,18 @@
    "result": "ok"
   },
   {
+   "url": "https://medlineplus.gov/ency/article/000047.htm",
+   "status": 200,
+   "final": "https://medlineplus.gov/ency/article/000047.htm",
+   "result": "ok"
+  },
+  {
+   "url": "https://medlineplus.gov/ency/article/000049.htm",
+   "status": 200,
+   "final": "https://medlineplus.gov/ency/article/000049.htm",
+   "result": "ok"
+  },
+  {
    "url": "https://namus.nij.ojp.gov/",
    "status": 200,
    "final": "https://namus.nij.ojp.gov/",
@@ -75,6 +92,12 @@
    "result": "ok"
   },
   {
+   "url": "https://www.911.gov/calling-911/frequently-asked-questions/",
+   "status": 200,
+   "final": "https://www.911.gov/calling-911/frequently-asked-questions/",
+   "result": "ok"
+  },
+  {
    "url": "https://www.airnow.gov/",
    "status": 200,
    "final": "https://www.airnow.gov/",
@@ -82,6 +105,21 @@
   },
   {
    "url": "https://www.cdc.gov/carbon-monoxide/",
+   "status": 403,
+   "result": "blocked"
+  },
+  {
+   "url": "https://www.cdc.gov/chemical-emergencies/response/get-chemical-off-body.html",
+   "status": 403,
+   "result": "blocked"
+  },
+  {
+   "url": "https://www.cdc.gov/chemical-emergencies/response/index.html",
+   "status": 403,
+   "result": "blocked"
+  },
+  {
+   "url": "https://www.cdc.gov/earthquakes/safety/stay-safe-during-an-earthquake.html",
    "status": 403,
    "result": "blocked"
   },
@@ -96,12 +134,22 @@
    "result": "blocked"
   },
   {
+   "url": "https://www.cdc.gov/heart-disease/about/heart-attack.html",
+   "status": 403,
+   "result": "blocked"
+  },
+  {
    "url": "https://www.cdc.gov/mold-health/",
    "status": 403,
    "result": "blocked"
   },
   {
    "url": "https://www.cdc.gov/niosh/",
+   "status": 403,
+   "result": "blocked"
+  },
+  {
+   "url": "https://www.cdc.gov/niosh/heat-stress/about/illnesses.html",
    "status": 403,
    "result": "blocked"
   },
@@ -136,9 +184,26 @@
    "result": "blocked"
   },
   {
+   "url": "https://www.cdc.gov/winter-weather/prevention/index.html",
+   "status": 403,
+   "result": "blocked"
+  },
+  {
+   "url": "https://www.cisa.gov/bomb-threats",
+   "status": 200,
+   "final": "https://www.cisa.gov/topics/physical-security/bombing-prevention/bomb-threats",
+   "result": "ok"
+  },
+  {
    "url": "https://www.cisa.gov/report",
    "status": 200,
    "final": "https://myservices.cisa.gov/irf",
+   "result": "ok"
+  },
+  {
+   "url": "https://www.cisa.gov/resources-tools/resources/dhs-bomb-threat-checklist",
+   "status": 200,
+   "final": "https://www.cisa.gov/resources-tools/resources/bomb-threat-checklist",
    "result": "ok"
   },
   {
@@ -154,6 +219,12 @@
    "result": "ok"
   },
   {
+   "url": "https://www.cisa.gov/stopransomware/ive-been-hit-ransomware",
+   "status": 200,
+   "final": "https://www.cisa.gov/stopransomware/ive-been-hit-ransomware",
+   "result": "ok"
+  },
+  {
    "url": "https://www.cisa.gov/topics/physical-security/active-shooter-preparedness",
    "status": 200,
    "final": "https://www.cisa.gov/topics/physical-security/active-shooter-preparedness",
@@ -166,9 +237,20 @@
    "result": "ok"
   },
   {
+   "url": "https://www.cpsc.gov/Safety-Education/Safety-Education-Centers/Carbon-Monoxide-Information-Center/Carbon-Monoxide-Questions-and-Answers",
+   "status": 403,
+   "result": "blocked"
+  },
+  {
    "url": "https://www.dhs.gov/see-something-say-something",
    "status": 200,
    "final": "https://www.dhs.gov/see-something-say-something",
+   "result": "ok"
+  },
+  {
+   "url": "https://www.dhs.gov/stopthebleed",
+   "status": 200,
+   "final": "https://www.dhs.gov/archive/stop-bleed",
    "result": "ok"
   },
   {
@@ -195,6 +277,11 @@
    "result": "blocked"
   },
   {
+   "url": "https://www.fcc.gov/consumers/guides/what-you-need-know-about-text-911",
+   "status": 403,
+   "result": "blocked"
+  },
+  {
    "url": "https://www.fcc.gov/emergency",
    "status": 403,
    "result": "blocked"
@@ -211,6 +298,11 @@
   },
   {
    "url": "https://www.foodsafety.gov/",
+   "status": 403,
+   "result": "blocked"
+  },
+  {
+   "url": "https://www.heart.org/en/health-topics/heart-attack/warning-signs-of-a-heart-attack",
    "status": 403,
    "result": "blocked"
   },
@@ -269,6 +361,12 @@
    "result": "ok"
   },
   {
+   "url": "https://www.osha.gov/heat-exposure/illness-first-aid",
+   "status": 200,
+   "final": "https://www.osha.gov/heat-exposure/illness-first-aid",
+   "result": "ok"
+  },
+  {
    "url": "https://www.osha.gov/medical-first-aid",
    "status": 200,
    "final": "https://www.osha.gov/medical-first-aid",
@@ -281,10 +379,21 @@
    "result": "ok"
   },
   {
+   "url": "https://www.osha.gov/sites/default/files/publications/factsheet-workplace-violence.pdf",
+   "status": 200,
+   "final": "https://www.osha.gov/sites/default/files/publications/FACTSHEET-WORKPLACE-VIOLENCE.pdf",
+   "result": "ok"
+  },
+  {
    "url": "https://www.osha.gov/workplace-violence",
    "status": 200,
    "final": "https://www.osha.gov/workplace-violence",
    "result": "ok"
+  },
+  {
+   "url": "https://www.phmsa.dot.gov/safety-awareness/pipeline/pipeline-leak-recognition-and-what-do",
+   "status": 403,
+   "result": "blocked"
   },
   {
    "url": "https://www.ready.gov/",
@@ -314,6 +423,12 @@
    "url": "https://www.ready.gov/earthquakes",
    "status": 200,
    "final": "https://www.ready.gov/earthquakes",
+   "result": "ok"
+  },
+  {
+   "url": "https://www.ready.gov/evacuation",
+   "status": 200,
+   "final": "https://www.ready.gov/evacuation",
    "result": "ok"
   },
   {
@@ -395,6 +510,12 @@
    "result": "ok"
   },
   {
+   "url": "https://www.ready.gov/shelter",
+   "status": 200,
+   "final": "https://www.ready.gov/shelter",
+   "result": "ok"
+  },
+  {
    "url": "https://www.ready.gov/tornadoes",
    "status": 200,
    "final": "https://www.ready.gov/tornadoes",
@@ -449,6 +570,11 @@
    "result": "ok"
   },
   {
+   "url": "https://www.usfa.fema.gov/stories/the-dangers-of-smoke/",
+   "status": 404,
+   "result": "broken"
+  },
+  {
    "url": "https://www.usgs.gov/programs/earthquake-hazards",
    "status": 200,
    "final": "https://www.usgs.gov/programs/earthquake-hazards",
@@ -470,6 +596,12 @@
    "url": "https://www.weather.gov/safety/flood-turn-around-dont-drown",
    "status": 200,
    "final": "https://www.weather.gov/safety/flood-turn-around-dont-drown",
+   "result": "ok"
+  },
+  {
+   "url": "https://www.weather.gov/safety/lightning",
+   "status": 200,
+   "final": "https://www.weather.gov/safety/lightning",
    "result": "ok"
   },
   {
