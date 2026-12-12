@@ -1,0 +1,9 @@
+zcta: https://www2.census.gov/geo/docs/maps-data/data/gazetteer/2026_Gazetteer/2026_Gaz_zcta_national.zip
+place: https://www2.census.gov/geo/docs/maps-data/data/gazetteer/2026_Gazetteer/2026_Gaz_place_national.zip
+Traceback (most recent call last):
+  File "/home/runner/work/hrandsafetycongress-website/hrandsafetycongress-website/scripts/prepared365/build_geo.py", line 100, in <module>
+    main()
+  File "/home/runner/work/hrandsafetycongress-website/hrandsafetycongress-website/scripts/prepared365/build_geo.py", line 81, in main
+    add(name, r.get("USPS", ""), r["INTPTLAT"], r["INTPTLONG"], kind); n += 1
+                                 ~^^^^^^^^^^^^
+KeyError: 'INTPTLAT'
