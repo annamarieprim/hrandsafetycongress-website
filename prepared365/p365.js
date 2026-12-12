@@ -344,9 +344,7 @@
     var sup = $('#support-lines');
     if (sup) sup.innerHTML = ['fema', 'sba', '211', 'ddh'].map(function (id) { return C.contacts.filter(function (c) { return c.id === id; })[0]; }).filter(Boolean).map(function (c) { return contactCard(c, 'h3'); }).join('');
   }
-  function renderCards() {
-    var box = $('#qcards'); if (!box) return;
-    box.innerHTML = C.cards.map(function (c) {
+  function cardHTML(c) {
       return '<article class="qc" id="' + esc(c.id) + '" data-cat="' + esc(c.cat || '') + '" data-print-card><header><h3>' + esc(c.title) + '</h3><p>' + esc(c.for) + '</p></header><div class="body"><ol>' +
         c.steps.map(function (s) { return '<li>' + esc(s) + '</li>'; }).join('') + '</ol>' +
         (c.note ? '<p class="note">' + esc(c.note) + '</p>' : '') +
@@ -354,6 +352,15 @@
         (c.train ? '<p class="src" style="margin-top:4px">Learn more: ' + srcLink(c.train) + '</p>' : '') +
         '<div class="tools noprint"><button class="chip" type="button" data-p365-print>Print this card</button><button class="chip" type="button" data-copy-link="' + esc(c.id) + '">Copy link</button></div></div>' +
         '<a class="call" href="tel:911">Emergency? Call 911</a></article>';
+  }
+  function renderCards() {
+    var box = $('#qcards'); if (!box) return;
+    var subs = C.nav.filter(function (n) { return n.id === 'respond'; })[0].subs.filter(function (x) { return !x.planned; });
+    box.className = 'qc-groups';
+    box.innerHTML = subs.map(function (g) {
+      var list = C.cards.filter(function (c) { return c.cat === g.a; });
+      if (!list.length) return '';
+      return '<section class="qc-group" data-group="' + esc(g.a) + '" aria-labelledby="qg-' + esc(g.a) + '"><h3 class="qc-gh" id="qg-' + esc(g.a) + '">' + esc(g.t) + ' <span>' + list.length + '</span></h3><div class="grid g3">' + list.map(cardHTML).join('') + '</div></section>';
     }).join('');
   }
   function tickList(key, items, ul, onchange) {
@@ -485,6 +492,7 @@
     var cats = {}; C.nav.filter(function (n) { return n.id === 'respond'; })[0].subs.forEach(function (s) { cats[s.a] = s.t; });
     function apply(scroll) {
       var h = location.hash.slice(1), cat = cats[h] ? h : 'all', card = !cats[h] && h && document.getElementById(h);
+      $$('.qc-group', grid).forEach(function (g) { g.hidden = cat !== 'all' && g.getAttribute('data-group') !== cat; });
       $$('.qc', grid).forEach(function (q) { q.hidden = cat !== 'all' && q.getAttribute('data-cat') !== cat; q.classList.remove('p-target'); });
       $$('.subnav [data-sub]').forEach(function (a) { var on = a.getAttribute('data-sub') === cat; a.classList.toggle('on', on); if (on) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current'); });
       var n = $$('.qc', grid).filter(function (q) { return !q.hidden; }).length;
@@ -520,7 +528,29 @@
     tornado: 'tornado twister funnel storm shelter warning watch wind',
     flood: 'flood flooding flash water road rain hurricane',
     active: 'active shooter attacker gunman armed intruder lockdown violence workplace violence run hide fight',
-    crisis: 'suicide suicidal crisis mental health distress 988 depression anxiety'
+    crisis: 'suicide suicidal crisis mental health distress 988 depression anxiety',
+    'call-911': '911 emergency call dispatcher text location ambulance police fire',
+    'heart-attack': 'heart attack chest pain pressure arm jaw shortness breath cardiac',
+    bleeding: 'bleeding blood wound tourniquet cut injury trauma stop the bleed',
+    choking: 'choking heimlich abdominal thrusts airway food',
+    seizure: 'seizure epilepsy convulsion fit',
+    anaphylaxis: 'allergy allergic anaphylaxis epipen epinephrine bee sting peanut swelling',
+    heat: 'heat stroke exhaustion hot temperature summer cramps',
+    hypothermia: 'hypothermia cold frostbite freezing shivering',
+    fire: 'fire smoke alarm burning escape',
+    'gas-leak': 'gas leak natural gas rotten egg smell pipeline',
+    'carbon-monoxide': 'carbon monoxide co alarm generator fumes headache',
+    chemical: 'chemical spill hazmat exposure toxic fumes decontamination',
+    lightning: 'lightning thunder thunderstorm storm',
+    hurricane: 'hurricane tropical storm surge wind evacuation',
+    earthquake: 'earthquake shaking drop cover hold aftershock',
+    'winter-storm': 'winter storm snow ice blizzard cold freezing',
+    'power-outage': 'power outage blackout electricity generator',
+    evacuation: 'evacuation evacuate leave route assembly',
+    'shelter-in-place': 'shelter in place stay inside indoors lockdown',
+    'suspicious-item': 'bomb threat suspicious package item unattended bag',
+    'workplace-violence': 'workplace violence threat harassment assault intimidation report',
+    'cyber-incident': 'cyber ransomware hack hacked breach phishing malware data'
   };
   var INDEX = [];
   function secTitle(id) { var s = C.nav.filter(function (n) { return n.id === id; })[0]; return s ? s.title : ''; }

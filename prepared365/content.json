@@ -32,16 +32,28 @@
    "desc": "Quick cards for what to do right now, from official guidance.",
    "subs": [
     {
+     "t": "Calling 911",
+     "a": "calling"
+    },
+    {
      "t": "Medical",
      "a": "medical"
     },
     {
-     "t": "Weather",
+     "t": "Fire & hazards",
+     "a": "hazards"
+    },
+    {
+     "t": "Weather & disasters",
      "a": "weather"
     },
     {
      "t": "Safety & security",
      "a": "safety"
+    },
+    {
+     "t": "Work & cyber",
+     "a": "work"
     },
     {
      "t": "Mental health",
@@ -471,6 +483,30 @@
  ],
  "cards": [
   {
+   "id": "call-911",
+   "cat": "calling",
+   "title": "How to call 911",
+   "for": "Any emergency: police, fire or medical",
+   "steps": [
+    "If you can, get to a safe place first, then dial 911.",
+    "Give the location first: street address, plus building, floor or apartment. If you don't know it, describe landmarks or cross streets.",
+    "Say what is happening and what help you need: police, fire or medical.",
+    "Answer the call-taker's questions and follow their instructions.",
+    "Don't hang up until the call-taker tells you to. If you dial 911 by mistake, stay on the line and explain."
+   ],
+   "note": "Call if you can, text if you can't. Text-to-911 isn't available everywhere. If you text, send your location and the type of emergency first, in plain words.",
+   "src": [
+    {
+     "t": "911.gov: frequently asked questions",
+     "u": "https://www.911.gov/calling-911/frequently-asked-questions/"
+    },
+    {
+     "t": "FCC: text to 911",
+     "u": "https://www.fcc.gov/consumers/guides/what-you-need-know-about-text-911"
+    }
+   ]
+  },
+  {
    "id": "cpr",
    "cat": "medical",
    "title": "Someone collapses: Hands-Only CPR",
@@ -492,6 +528,97 @@
     "t": "Find a CPR class (American Heart Association)",
     "u": "https://cpr.heart.org/en/course-catalog-search"
    }
+  },
+  {
+   "id": "heart-attack",
+   "cat": "medical",
+   "title": "Heart attack warning signs",
+   "for": "Chest discomfort or other signs that could be a heart attack",
+   "steps": [
+    "Chest discomfort: pressure, squeezing, fullness or pain in the center of the chest that lasts more than a few minutes, or goes away and comes back.",
+    "Discomfort in one or both arms, the back, neck, jaw or stomach.",
+    "Shortness of breath, with or without chest discomfort.",
+    "Other signs: a cold sweat, nausea or lightheadedness.",
+    "Call 911 right away if you notice any of these. Don't wait to see if they go away."
+   ],
+   "note": "Women are somewhat more likely to have shortness of breath, nausea or vomiting, and back or jaw pain. A heart attack is different from cardiac arrest: if the person collapses and isn't breathing normally, start Hands-Only CPR.",
+   "src": [
+    {
+     "t": "American Heart Association: warning signs of a heart attack",
+     "u": "https://www.heart.org/en/health-topics/heart-attack/warning-signs-of-a-heart-attack"
+    },
+    {
+     "t": "CDC: about heart attack",
+     "u": "https://www.cdc.gov/heart-disease/about/heart-attack.html"
+    }
+   ]
+  },
+  {
+   "id": "stroke",
+   "cat": "medical",
+   "title": "Signs of stroke: act F.A.S.T.",
+   "for": "Sudden face droop, arm weakness or speech trouble",
+   "steps": [
+    "F — Face: ask the person to smile. Does one side droop?",
+    "A — Arms: ask them to raise both arms. Does one drift downward?",
+    "S — Speech: ask them to repeat a simple phrase. Is it slurred or strange?",
+    "T — Time: if you see any of these signs, call 911 right away. Note when symptoms started."
+   ],
+   "note": "Don't drive to the hospital. Calling 911 lets treatment start on the way.",
+   "src": [
+    {
+     "t": "CDC: signs and symptoms of stroke",
+     "u": "https://www.cdc.gov/stroke/signs-symptoms/index.html"
+    }
+   ]
+  },
+  {
+   "id": "bleeding",
+   "cat": "medical",
+   "title": "Severe bleeding: Stop the Bleed",
+   "for": "Bleeding that is heavy, spurting or won't stop",
+   "steps": [
+    "Make sure the scene is safe for you.",
+    "A — Alert: call 911, or have someone call.",
+    "B — Bleeding: find where the bleeding is coming from.",
+    "C — Compress: push hard on the wound with both hands, using a clean cloth if you have one. For an arm or leg, use a tourniquet if pressure doesn't stop it. For a deep wound, pack it with gauze or cloth and keep pressing.",
+    "Keep pressure on until responders take over."
+   ],
+   "note": "Training teaches how to pack a wound and apply a tourniquet. Look for a Stop the Bleed class near you.",
+   "src": [
+    {
+     "t": "Stop the Bleed",
+     "u": "https://www.stopthebleed.org/"
+    },
+    {
+     "t": "DHS: Stop the Bleed",
+     "u": "https://www.dhs.gov/stopthebleed"
+    }
+   ]
+  },
+  {
+   "id": "choking",
+   "cat": "medical",
+   "title": "Choking: adult or child over 1",
+   "for": "Someone who can't speak, cough or breathe",
+   "steps": [
+    "Ask “Are you choking? Can you speak?” If they can cough forcefully and speak, let them keep coughing.",
+    "If they can't speak or breathe, have someone call 911 while you help.",
+    "Give 5 back blows between the shoulder blades with the heel of your hand.",
+    "Give 5 abdominal thrusts (the Heimlich maneuver): stand behind them, fist just above the navel, quick inward and upward thrusts.",
+    "Repeat until the object comes out. If they become unresponsive, call 911 and start CPR."
+   ],
+   "note": "For pregnant or obese people, use chest thrusts instead of abdominal thrusts. Anyone who has choked should get a medical check afterward.",
+   "src": [
+    {
+     "t": "MedlinePlus: choking, adult or child over 1 year",
+     "u": "https://medlineplus.gov/ency/article/000049.htm"
+    },
+    {
+     "t": "MedlinePlus: abdominal thrusts",
+     "u": "https://medlineplus.gov/ency/article/000047.htm"
+    }
+   ]
   },
   {
    "id": "overdose",
@@ -522,21 +649,173 @@
    }
   },
   {
-   "id": "stroke",
+   "id": "seizure",
    "cat": "medical",
-   "title": "Signs of stroke: act F.A.S.T.",
-   "for": "Sudden face droop, arm weakness or speech trouble",
+   "title": "Seizure first aid",
+   "for": "Someone having a seizure",
    "steps": [
-    "F — Face: ask the person to smile. Does one side droop?",
-    "A — Arms: ask them to raise both arms. Does one drift downward?",
-    "S — Speech: ask them to repeat a simple phrase. Is it slurred or strange?",
-    "T — Time: if you see any of these signs, call 911 right away. Note when symptoms started."
+    "Stay calm and stay with the person.",
+    "Move anything nearby that could hurt them. Remove eyeglasses and loosen anything around the neck.",
+    "If they are lying down, turn them gently onto their side to keep the airway clear.",
+    "Time the seizure.",
+    "Call 911 if it lasts more than 5 minutes, another seizure follows, they have trouble breathing or waking up afterward, they are injured, or it happens in water."
    ],
-   "note": "Don't drive to the hospital. Calling 911 lets treatment start on the way.",
+   "note": "Don't hold the person down and don't put anything in their mouth. When it's over, help them sit in a safe place to recover.",
    "src": [
     {
-     "t": "CDC: signs and symptoms of stroke",
-     "u": "https://www.cdc.gov/stroke/signs-symptoms/index.html"
+     "t": "CDC: first aid for seizures",
+     "u": "https://www.cdc.gov/epilepsy/first-aid-for-seizures/index.html"
+    }
+   ]
+  },
+  {
+   "id": "anaphylaxis",
+   "cat": "medical",
+   "title": "Severe allergic reaction (anaphylaxis)",
+   "for": "Trouble breathing, throat tightness, swelling, fainting after an allergen",
+   "steps": [
+    "Use the person's epinephrine auto-injector right away, if they have one.",
+    "Call 911.",
+    "Don't give antihistamines in place of epinephrine.",
+    "Get emergency care even if symptoms improve. Symptoms can come back."
+   ],
+   "note": "People with severe allergies are usually told to carry two auto-injectors and to follow their anaphylaxis action plan.",
+   "src": [
+    {
+     "t": "Asthma and Allergy Foundation of America: anaphylaxis",
+     "u": "https://aafa.org/allergies/allergy-symptoms/anaphylaxis/"
+    }
+   ]
+  },
+  {
+   "id": "heat",
+   "cat": "medical",
+   "title": "Heat stroke and heat exhaustion",
+   "for": "Someone overheated: confused, dizzy, very hot or sweating heavily",
+   "steps": [
+    "Confusion, slurred speech, fainting or seizures can mean heat stroke. Call 911 right away.",
+    "Move the person to a cooler, shaded area and remove outer clothing.",
+    "Cool them quickly: cold water or ice, wet cloths, cold packs in the armpits, and fanning.",
+    "For heat exhaustion (headache, nausea, dizziness, heavy sweating), give sips of cool water and get medical help.",
+    "Stay with them until help arrives. When in doubt, cool them and call 911."
+   ],
+   "src": [
+    {
+     "t": "OSHA: heat-related illness and first aid",
+     "u": "https://www.osha.gov/heat-exposure/illness-first-aid"
+    },
+    {
+     "t": "NIOSH: heat-related illnesses",
+     "u": "https://www.cdc.gov/niosh/heat-stress/about/illnesses.html"
+    }
+   ]
+  },
+  {
+   "id": "hypothermia",
+   "cat": "medical",
+   "title": "Hypothermia",
+   "for": "Shivering, confusion, slurred speech or drowsiness in the cold",
+   "steps": [
+    "Hypothermia is a medical emergency. If their temperature is below 95°F, get medical help right away.",
+    "Get the person into a warm room or shelter.",
+    "Remove any wet clothing.",
+    "Warm the center of the body first (chest, neck, head and groin) with blankets or skin-to-skin contact.",
+    "Warm drinks can help if they are alert. Don't give alcohol."
+   ],
+   "note": "In babies, look for bright red, cold skin and very low energy. If the person isn't breathing, start CPR and keep warming them.",
+   "src": [
+    {
+     "t": "CDC: preventing hypothermia",
+     "u": "https://www.cdc.gov/winter-weather/prevention/index.html"
+    }
+   ]
+  },
+  {
+   "id": "fire",
+   "cat": "hazards",
+   "title": "Fire: get out, stay out",
+   "for": "A smoke alarm sounds or you see smoke or fire",
+   "steps": [
+    "Get out right away. Don't stop for belongings.",
+    "Get low and go under the smoke to the nearest exit.",
+    "Feel a door before opening it. If it's hot, use another way out.",
+    "Go to your outside meeting place, then call 911.",
+    "Once you're out, stay out. Tell firefighters if anyone is still inside."
+   ],
+   "note": "If your clothes catch fire: stop, drop and roll. In a building, use the stairs, not the elevator.",
+   "src": [
+    {
+     "t": "U.S. Fire Administration: the dangers of smoke",
+     "u": "https://www.usfa.fema.gov/stories/the-dangers-of-smoke/"
+    },
+    {
+     "t": "Ready.gov: home fires",
+     "u": "https://www.ready.gov/home-fires"
+    }
+   ]
+  },
+  {
+   "id": "gas-leak",
+   "cat": "hazards",
+   "title": "Gas leak",
+   "for": "A rotten-egg smell, or a hissing or blowing sound",
+   "steps": [
+    "Leave the area on foot right away. Don't try to find the leak.",
+    "Don't use light switches, phones, garage door openers, matches or anything that could make a spark. Don't start a car.",
+    "Call 911 and the gas company once you are well away from the leak.",
+    "Warn others to stay away, if it's safe. Knock instead of ringing doorbells.",
+    "Don't go back until the gas company or responders say it's safe."
+   ],
+   "src": [
+    {
+     "t": "PHMSA: pipeline leak recognition and what to do",
+     "u": "https://www.phmsa.dot.gov/safety-awareness/pipeline/pipeline-leak-recognition-and-what-do"
+    }
+   ]
+  },
+  {
+   "id": "carbon-monoxide",
+   "cat": "hazards",
+   "title": "Carbon monoxide",
+   "for": "A CO alarm sounds, or headache, dizziness or nausea indoors",
+   "steps": [
+    "Never ignore a CO alarm. Get everyone outside to fresh air right away.",
+    "Call 911 from outside.",
+    "Get medical care if anyone has symptoms.",
+    "Don't go back in until responders say it's safe."
+   ],
+   "note": "Carbon monoxide has no color or smell. Use generators, camp stoves and grills only outdoors, at least 20 feet from windows and doors.",
+   "src": [
+    {
+     "t": "CDC: carbon monoxide poisoning",
+     "u": "https://www.cdc.gov/carbon-monoxide/"
+    },
+    {
+     "t": "CPSC: carbon monoxide questions and answers",
+     "u": "https://www.cpsc.gov/Safety-Education/Safety-Education-Centers/Carbon-Monoxide-Information-Center/Carbon-Monoxide-Questions-and-Answers"
+    }
+   ]
+  },
+  {
+   "id": "chemical",
+   "cat": "hazards",
+   "title": "Chemical exposure or spill",
+   "for": "A chemical release, spill or exposure",
+   "steps": [
+    "Get away from the area. If it's outside, move far away and upwind. If it's inside, go outside to fresh air.",
+    "Get the chemical off your body as soon as possible: ideally within 10 minutes, remove your clothing and wash with soap and water.",
+    "If your eyes burn, flush them with water for 10 to 15 minutes.",
+    "If a chemical was swallowed, don't make yourself throw up.",
+    "Get help: Poison Help 1-800-222-1222 or 911. Listen to authorities about whether to evacuate or shelter in place."
+   ],
+   "src": [
+    {
+     "t": "CDC: what to do in a chemical emergency",
+     "u": "https://www.cdc.gov/chemical-emergencies/response/index.html"
+    },
+    {
+     "t": "CDC: getting chemicals off your body",
+     "u": "https://www.cdc.gov/chemical-emergencies/response/get-chemical-off-body.html"
     }
    ]
   },
@@ -592,6 +871,107 @@
    ]
   },
   {
+   "id": "lightning",
+   "cat": "weather",
+   "title": "Thunderstorms and lightning",
+   "for": "You hear thunder or see lightning",
+   "steps": [
+    "When thunder roars, go indoors.",
+    "Go to a fully enclosed building with wiring and plumbing, or a hard-topped vehicle with the windows up.",
+    "Sheds, picnic shelters, tents and covered porches don't protect you.",
+    "Stay inside until 30 minutes after the last thunder.",
+    "Indoors, stay off corded phones and away from electrical equipment."
+   ],
+   "src": [
+    {
+     "t": "National Weather Service: lightning safety",
+     "u": "https://www.weather.gov/safety/lightning"
+    }
+   ]
+  },
+  {
+   "id": "hurricane",
+   "cat": "weather",
+   "title": "Hurricane",
+   "for": "A hurricane watch or warning for your area",
+   "steps": [
+    "Follow instructions from local officials. If told to evacuate, leave right away.",
+    "If you're not told to evacuate, shelter from high winds in a safe room or a small interior room without windows, on the lowest level that won't flood.",
+    "Stay away from windows and doors.",
+    "Don't walk, swim or drive through flood water. Turn Around Don't Drown®.",
+    "Use generators only outdoors and away from windows."
+   ],
+   "src": [
+    {
+     "t": "Ready.gov: hurricanes",
+     "u": "https://www.ready.gov/hurricanes"
+    }
+   ]
+  },
+  {
+   "id": "earthquake",
+   "cat": "weather",
+   "title": "Earthquake: Drop, Cover, Hold On",
+   "for": "The ground starts shaking",
+   "steps": [
+    "Drop to your hands and knees.",
+    "Cover your head and neck with your arms, or get under a sturdy table or desk.",
+    "Hold on until the shaking stops.",
+    "If you're inside, stay inside. Don't run out or stand in a doorway.",
+    "If you're outside, move away from buildings, trees, streetlights and power lines."
+   ],
+   "note": "If you use a wheelchair or walker, lock the wheels, bend forward and cover your head and neck. Expect aftershocks.",
+   "src": [
+    {
+     "t": "Ready.gov: earthquakes",
+     "u": "https://www.ready.gov/earthquakes"
+    },
+    {
+     "t": "CDC: during an earthquake",
+     "u": "https://www.cdc.gov/earthquakes/safety/stay-safe-during-an-earthquake.html"
+    }
+   ]
+  },
+  {
+   "id": "winter-storm",
+   "cat": "weather",
+   "title": "Winter storm and extreme cold",
+   "for": "A winter storm warning or dangerous cold",
+   "steps": [
+    "Stay off the roads if you can. If you're trapped in your car, stay inside it.",
+    "Limit time outside. Wear layers of warm clothing.",
+    "Watch for signs of frostbite and hypothermia.",
+    "Use generators and grills only outdoors, at least 20 feet from windows and doors. Never heat your home with a gas stove or oven.",
+    "Check on neighbors, especially older adults."
+   ],
+   "src": [
+    {
+     "t": "Ready.gov: winter weather",
+     "u": "https://www.ready.gov/winter-weather"
+    }
+   ]
+  },
+  {
+   "id": "power-outage",
+   "cat": "weather",
+   "title": "Power outage",
+   "for": "The power goes out",
+   "steps": [
+    "Keep refrigerator and freezer doors closed.",
+    "Use a generator only outdoors and away from windows. Never use a gas stove or oven for heat.",
+    "Unplug appliances and electronics to avoid damage from power surges.",
+    "Have a plan for refrigerated medicines and power-dependent medical devices.",
+    "If it's safe, go somewhere with heat or cooling. Stay away from downed power lines."
+   ],
+   "note": "A closed refrigerator keeps food cold for about 4 hours, and a full freezer for about 48 hours.",
+   "src": [
+    {
+     "t": "Ready.gov: power outages",
+     "u": "https://www.ready.gov/power-outages"
+    }
+   ]
+  },
+  {
    "id": "active",
    "cat": "safety",
    "title": "Active threat: Run, Hide, Fight",
@@ -618,6 +998,119 @@
     "t": "Ready.gov: get involved, including You Are the Help Until Help Arrives training",
     "u": "https://www.ready.gov/get-involved"
    }
+  },
+  {
+   "id": "suspicious-item",
+   "cat": "safety",
+   "title": "Bomb threat or suspicious item",
+   "for": "A threatening call or message, or an unattended or suspicious item",
+   "steps": [
+    "Phoned threat: stay calm and don't hang up. Keep the caller on the line and write down their exact words. Signal a coworker to call 911.",
+    "Written or emailed threat: handle the note as little as possible, and don't delete the email. Call 911.",
+    "Suspicious item: don't touch or move it. Clear the area and call 911.",
+    "Don't use radios or cell phones close to a suspicious item.",
+    "Follow your site's plan and instructions from responders."
+   ],
+   "note": "Keep CISA's Bomb Threat Checklist near phones that take public calls.",
+   "src": [
+    {
+     "t": "CISA: bomb threats",
+     "u": "https://www.cisa.gov/bomb-threats"
+    },
+    {
+     "t": "CISA: Bomb Threat Checklist",
+     "u": "https://www.cisa.gov/resources-tools/resources/dhs-bomb-threat-checklist"
+    }
+   ]
+  },
+  {
+   "id": "shelter-in-place",
+   "cat": "safety",
+   "title": "Shelter in place",
+   "for": "Officials tell you to stay indoors",
+   "steps": [
+    "Bring everyone, including pets, inside.",
+    "Lock doors and close windows, air vents and fireplace dampers.",
+    "Turn off fans, air conditioning and forced-air heating.",
+    "Take your emergency kit to an interior room with few windows.",
+    "Keep listening for official instructions, and stay until officials say it's safe."
+   ],
+   "src": [
+    {
+     "t": "Ready.gov: shelter",
+     "u": "https://www.ready.gov/shelter"
+    }
+   ]
+  },
+  {
+   "id": "evacuation",
+   "cat": "safety",
+   "title": "Evacuation",
+   "for": "Officials tell you to leave, or you feel threatened",
+   "steps": [
+    "Follow instructions from local officials. If told to evacuate, leave right away.",
+    "Take your emergency supply kit.",
+    "Leave early enough to avoid being trapped by severe weather.",
+    "Use the routes officials give you. Don't take shortcuts. Don't drive into flood water or around barricades.",
+    "Let your contacts know where you're going. Take pets with you if you can."
+   ],
+   "note": "At work, follow your workplace emergency action plan and go to your assembly area so everyone can be accounted for.",
+   "src": [
+    {
+     "t": "Ready.gov: evacuation",
+     "u": "https://www.ready.gov/evacuation"
+    },
+    {
+     "t": "OSHA: emergency action plans",
+     "u": "https://www.osha.gov/etools/evacuation-plans-procedures/eap"
+    }
+   ]
+  },
+  {
+   "id": "workplace-violence",
+   "cat": "work",
+   "title": "Workplace violence: recognize and report",
+   "for": "Threats, intimidation, harassment or violence at work",
+   "steps": [
+    "If anyone is in immediate danger, get to safety and call 911.",
+    "Report threats, threatening behavior and incidents to your supervisor right away, and in writing.",
+    "Tell your employer about disputes or problems before they escalate.",
+    "Report violent incidents to the police.",
+    "After an incident, get medical care and use support such as your employee assistance program."
+   ],
+   "note": "Workplace violence includes threats, verbal abuse and harassment as well as physical assault.",
+   "src": [
+    {
+     "t": "OSHA: workplace violence",
+     "u": "https://www.osha.gov/workplace-violence"
+    },
+    {
+     "t": "OSHA: workplace violence fact sheet",
+     "u": "https://www.osha.gov/sites/default/files/publications/factsheet-workplace-violence.pdf"
+    }
+   ]
+  },
+  {
+   "id": "cyber-incident",
+   "cat": "work",
+   "title": "Cyber incident at work",
+   "for": "Ransomware, a suspected hack or a data breach",
+   "steps": [
+    "Disconnect affected devices from the network: unplug the cable and turn off Wi-Fi. Only power them down if you can't disconnect them.",
+    "Tell your IT or security team right away and follow your incident response plan.",
+    "Report it to CISA (report@cisa.gov or 1-888-282-0870), the FBI at ic3.gov, or your local FBI field office.",
+    "If data was exposed, follow your breach notification requirements."
+   ],
+   "src": [
+    {
+     "t": "CISA: I've been hit by ransomware",
+     "u": "https://www.cisa.gov/stopransomware/ive-been-hit-ransomware"
+    },
+    {
+     "t": "CISA: report",
+     "u": "https://www.cisa.gov/report"
+    }
+   ]
   },
   {
    "id": "crisis",

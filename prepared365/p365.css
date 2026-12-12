@@ -457,3 +457,6 @@ footer.ft .wrap{display:grid;gap:10px}
 .loc-row label{font-size:14px;font-weight:700;display:block;margin-bottom:4px}
 .loc-row .src{margin:0;align-self:center}
 @media (max-width:640px){.loc-row{grid-template-columns:1fr}}
+.qc-groups{display:grid;gap:30px}
+.qc-gh{font-size:22px;margin:0 0 12px;color:var(--accent);display:flex;align-items:center;gap:8px}
+.qc-gh span{font-size:13px;font-weight:800;background:var(--bg2);border:1px solid var(--line);color:var(--muted);border-radius:999px;padding:1px 9px}
