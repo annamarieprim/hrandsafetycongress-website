@@ -228,27 +228,28 @@ def cfoi():
     sids.update({st: f'FAU00X00000080S{f}' for f, st in STATES.items()})
     cache = os.path.join(OUT, '_bls_series.json')
     known = json.load(open(cache)) if os.path.exists(cache) else {}
-    if 'cfoi_violence' not in known:
+    TARGETS = {'cfoi_violent_acts': 'VIOLENT ACTS', 'cfoi_homicides': 'Homicides (Violent acts by other person)'}
+    if any(k not in known for k in TARGETS):
         ev = bls_map('fa', 'event')
-        vcode = next((r.get('event_code') for r in ev if re.match(r'\s*violence and other injuries by persons or animals\s*$', r.get('event_text', ''), re.I)), None)
-        log('  CFOI event rows mentioning violence or top-level 1:', [(r.get('event_code'), r.get('event_text'), r.get('display_level')) for r in ev if 'iolence' in r.get('event_text', '') or re.fullmatch(r'1[0-9X]XXXX', r.get('event_code', ''))][:15])
-        log('  CFOI violence event code:', vcode, '| event sample:', [(r.get('event_code'), r.get('event_text')) for r in ev][:6])
-        if vcode:
-            base, cands, header = None, [], None
-            for line in stream_lines('https://download.bls.gov/pub/time.series/fa/fa.series'):
-                cols = [c.strip() for c in line.split('\t')]
-                if header is None: header = cols; continue
-                row = dict(zip(header, cols))
-                if row.get('series_id') == 'FAU00X00000080N00': base = row
-                if row.get('event_code') == vcode and row.get('area_code') == 'N00': cands.append(row)
-            log('  CFOI base row:', base, '| violence candidates:', [(r['series_id'], r.get('category_code'), r.get('datatype_code'), r.get('case_code'), r.get('industry_code')) for r in cands][:12])
-            if base:
-                same = ('datatype_code', 'industry_code', 'source_code', 'occupation_code', 'seasonal')
-                pick = [r for r in cands if all(r.get(k) == base.get(k) for k in same if k in base)]
-                if pick:
-                    known['cfoi_violence'] = (pick[0]['series_id'], 'Fatal injuries (count), all workers, event or exposure: Violence and other injuries by persons or animals, All U.S.')
-                    json.dump(known, open(cache, 'w'), indent=1)
-    if 'cfoi_violence' in known: sids['VIOLENCE'] = known['cfoi_violence'][0]
+        codes = {k: next((r.get('event_code') for r in ev if r.get('event_text', '').strip().lower() == t.lower()), None) for k, t in TARGETS.items()}
+        log('  CFOI violence event codes:', codes)
+        base, cands, header = None, {}, None
+        for line in stream_lines('https://download.bls.gov/pub/time.series/fa/fa.series'):
+            cols = [c.strip() for c in line.split('\t')]
+            if header is None: header = cols; continue
+            row = dict(zip(header, cols))
+            if row.get('series_id') == 'FAU00X00000080N00': base = row
+            for k, c in codes.items():
+                if c and row.get('event_code') == c and row.get('area_code') == 'N00': cands.setdefault(k, []).append(row)
+        log('  CFOI base row:', base, '| candidates:', {k: [(r['series_id'], r.get('category_code'), r.get('datatype_code'), r.get('case_code')) for r in v][:6] for k, v in cands.items()})
+        if base:
+            same = ('datatype_code', 'industry_code', 'source_code', 'occupation_code', 'seasonal')
+            for k, rows in cands.items():
+                pick = [r for r in rows if all(r.get(f) == base.get(f) for f in same if f in base)]
+                if pick: known[k] = (pick[0]['series_id'], 'Fatal injuries (count), all workers, event: ' + TARGETS[k] + ', All U.S.')
+            json.dump(known, open(cache, 'w'), indent=1)
+    for k in TARGETS:
+        if k in known: sids[k] = known[k][0]; sids[k + '_FW'] = 'FWU' + known[k][0][3:]  # earlier database, same codes (kept only if BLS returns data)
     d = bls_api(list(sids.values()))
     inv = {v: k for k, v in sids.items()}
     series = {inv[s]: [{'year': p['year'], 'value': p['value'], 'preliminary': p['preliminary']} for p in pts if p['period'] == 'A01'] for s, pts in d.items()}
@@ -258,9 +259,15 @@ def cfoi():
     if hist:  # 2011-2022 from the earlier CFOI series; never overlaps or replaces FA years
         have = {p['year'] for p in series['US']}
         series['US'] = sorted([dict(p, series='FW') for p in hist if p['year'] not in have] + series['US'], key=lambda p: p['year'])
+    for k in TARGETS:  # prepend earlier-database years where available, never overlapping
+        h = series.pop(k + '_FW', None)
+        if h and k in series:
+            have = {p['year'] for p in series[k]}
+            series[k] = sorted([dict(p, series='FW') for p in h if p['year'] not in have] + series[k], key=lambda p: p['year'])
     latest = series['US'][-1]['year']
-    by_state = {k: next((p['value'] for p in v if p['year'] == latest), None) for k, v in series.items() if k not in ('US', 'VIOLENCE', 'US_FW')}
-    return ({'us': series['US'], 'violence': series.get('VIOLENCE'), 'violence_series': known.get('cfoi_violence'),
+    by_state = {k: next((p['value'] for p in v if p['year'] == latest), None) for k, v in series.items() if len(k) == 2 and k != 'US'}
+    return ({'us': series['US'], 'violence': series.get('cfoi_violent_acts'), 'homicides': series.get('cfoi_homicides'),
+             'violence_series': known.get('cfoi_violent_acts'), 'homicide_series': known.get('cfoi_homicides'),
              'by_state_latest': by_state, 'latest_year': latest, 'series_ids': sids},
             {'reporting_period': f'Calendar years through {latest}', 'status_note': 'CFOI data are released each December and are final for the year shown unless BLS notes a revision.'})
 
