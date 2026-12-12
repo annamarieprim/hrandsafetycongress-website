@@ -1,9 +1,9 @@
 {
- "checked": "2026-12-12T19:41Z",
+ "checked": "2026-12-12T19:43Z",
  "total": 211,
- "ok": 159,
- "blocked": 48,
- "broken": 4,
+ "ok": 161,
+ "blocked": 50,
+ "broken": 0,
  "results": [
   {
    "url": "https://511.alaska.gov/",
@@ -171,6 +171,12 @@
    "result": "ok"
   },
   {
+   "url": "https://dot.nd.gov/travel/",
+   "status": 200,
+   "final": "https://www.dot.nd.gov/travel-and-safety/road-conditions-weather-resources",
+   "result": "ok"
+  },
+  {
    "url": "https://dps.mn.gov/divisions/hsem",
    "status": 200,
    "final": "https://dps.mn.gov/divisions/hsem",
@@ -283,9 +289,10 @@
    "result": "ok"
   },
   {
-   "url": "https://iemma.illinois.gov/",
-   "status": "URLError",
-   "result": "broken"
+   "url": "https://iemaohs.illinois.gov/",
+   "status": 200,
+   "final": "https://iemaohs.illinois.gov/",
+   "result": "ok"
   },
   {
    "url": "https://ioem.idaho.gov/",
@@ -297,6 +304,12 @@
    "url": "https://kyem.ky.gov/",
    "status": 403,
    "result": "blocked"
+  },
+  {
+   "url": "https://manejodeemergencias.pr.gov/",
+   "status": 200,
+   "final": "https://www.nmead.pr.gov/",
+   "result": "ok"
   },
   {
    "url": "https://map.wyoroad.info/",
@@ -451,11 +464,6 @@
    "status": 200,
    "final": "https://traveler.modot.org/map/",
    "result": "ok"
-  },
-  {
-   "url": "https://travelfiles.dot.nd.gov/",
-   "status": 404,
-   "result": "broken"
   },
   {
    "url": "https://tripcheck.com/",
@@ -982,11 +990,6 @@
    "result": "blocked"
   },
   {
-   "url": "https://www.prema.pr.gov/",
-   "status": "URLError",
-   "result": "broken"
-  },
-  {
    "url": "https://www.ready.gov/",
    "status": 200,
    "final": "https://www.ready.gov/",
@@ -1168,9 +1171,8 @@
   },
   {
    "url": "https://www.tn.gov/tema.html",
-   "status": 200,
-   "final": "https://www.tn.gov/tema.html",
-   "result": "ok"
+   "status": 403,
+   "result": "blocked"
   },
   {
    "url": "https://www.usfa.fema.gov/prevention/",
@@ -1186,8 +1188,8 @@
   },
   {
    "url": "https://www.vaemergency.gov/",
-   "status": "URLError",
-   "result": "broken"
+   "status": "URLError: [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local ",
+   "result": "blocked"
   },
   {
    "url": "https://www.weather.gov/safety/",
