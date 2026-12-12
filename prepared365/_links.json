@@ -1,5 +1,5 @@
 {
- "checked": "2026-12-12T17:58Z",
+ "checked": "2026-12-12T18:00Z",
  "total": 84,
  "ok": 64,
  "blocked": 19,
@@ -22,6 +22,11 @@
    "status": 200,
    "final": "https://api.weather.gov",
    "result": "ok"
+  },
+  {
+   "url": "https://community.fema.gov/until-help-arrives",
+   "status": "URLError",
+   "result": "broken"
   },
   {
    "url": "https://cpr.heart.org/en/course-catalog-search",
@@ -106,7 +111,7 @@
    "result": "blocked"
   },
   {
-   "url": "https://www.cdc.gov/niosh/fentanyl/index.html",
+   "url": "https://www.cdc.gov/niosh/substance-use/fentanyl-emergency-responders",
    "status": 403,
    "result": "blocked"
   },
@@ -393,11 +398,6 @@
    "status": 200,
    "final": "https://www.ready.gov/tornadoes",
    "result": "ok"
-  },
-  {
-   "url": "https://www.ready.gov/until-help-arrives",
-   "status": 404,
-   "result": "broken"
   },
   {
    "url": "https://www.ready.gov/wildfires",
