@@ -1,0 +1,1099 @@
+{
+ "verified": "2026-12-12",
+ "reviewBy": "2027-03-12",
+ "contacts": [
+  {
+   "id": "911",
+   "name": "Emergency: police, fire, medical",
+   "primary": "911",
+   "how": [
+    {
+     "k": "call",
+     "v": "911"
+    }
+   ],
+   "note": "For any life-threatening emergency. Text-to-911 is available in many, not all, areas: call if you can, text if you can't.",
+   "src": {
+    "t": "FCC: 911 and E911 services",
+    "u": "https://www.fcc.gov/general/9-1-1-and-e9-1-1-services"
+   },
+   "cat": "emergency"
+  },
+  {
+   "id": "988",
+   "name": "988 Suicide & Crisis Lifeline",
+   "primary": "988",
+   "how": [
+    {
+     "k": "call",
+     "v": "988"
+    },
+    {
+     "k": "text",
+     "v": "988"
+    },
+    {
+     "k": "chat",
+     "v": "https://988lifeline.org/chat/"
+    }
+   ],
+   "note": "24/7, free and confidential. Veterans: press 1 or text 838255. Spanish: press 2 or text AYUDA to 988.",
+   "src": {
+    "t": "988lifeline.org",
+    "u": "https://988lifeline.org/"
+   },
+   "cat": "crisis"
+  },
+  {
+   "id": "poison",
+   "name": "Poison Help",
+   "primary": "1-800-222-1222",
+   "how": [
+    {
+     "k": "call",
+     "v": "18002221222"
+    }
+   ],
+   "note": "Connects you to your local poison center, 24/7. If someone is unconscious or has trouble breathing, call 911.",
+   "src": {
+    "t": "HRSA Poison Help",
+    "u": "https://poisonhelp.hrsa.gov/"
+   },
+   "cat": "medical"
+  },
+  {
+   "id": "ddh",
+   "name": "Disaster Distress Helpline",
+   "primary": "1-800-985-5990",
+   "how": [
+    {
+     "k": "call",
+     "v": "18009855990"
+    },
+    {
+     "k": "text",
+     "v": "18009855990"
+    }
+   ],
+   "note": "Call or text, 24/7, for emotional distress after a disaster. Spanish: press 2. ASL Now is available.",
+   "src": {
+    "t": "SAMHSA Disaster Distress Helpline",
+    "u": "https://www.samhsa.gov/find-help/helplines/disaster-distress-helpline"
+   },
+   "cat": "crisis"
+  },
+  {
+   "id": "samhsa",
+   "name": "SAMHSA National Helpline",
+   "primary": "1-800-662-4357",
+   "how": [
+    {
+     "k": "call",
+     "v": "18006624357"
+    },
+    {
+     "k": "tty",
+     "v": "18004874889"
+    }
+   ],
+   "note": "Treatment referral and information for mental health and substance use, 24/7. Text your ZIP code to 435748 (HELP4U). Find treatment at FindTreatment.gov.",
+   "src": {
+    "t": "SAMHSA National Helpline",
+    "u": "https://www.samhsa.gov/find-help/helplines/national-helpline"
+   },
+   "cat": "crisis"
+  },
+  {
+   "id": "dv",
+   "name": "National Domestic Violence Hotline",
+   "primary": "1-800-799-7233",
+   "how": [
+    {
+     "k": "call",
+     "v": "18007997233"
+    },
+    {
+     "k": "text",
+     "v": "START to 88788"
+    },
+    {
+     "k": "chat",
+     "v": "https://www.thehotline.org/"
+    }
+   ],
+   "note": "24/7 support. If you are in danger, call 911.",
+   "src": {
+    "t": "thehotline.org",
+    "u": "https://www.thehotline.org/"
+   },
+   "cat": "safety"
+  },
+  {
+   "id": "trafficking",
+   "name": "National Human Trafficking Hotline",
+   "primary": "1-888-373-7888",
+   "how": [
+    {
+     "k": "call",
+     "v": "18883737888"
+    },
+    {
+     "k": "text",
+     "v": "233733"
+    },
+    {
+     "k": "chat",
+     "v": "https://humantraffickinghotline.org/chat"
+    },
+    {
+     "k": "tty",
+     "v": "711"
+    }
+   ],
+   "note": "24/7. If you are in immediate danger, call 911.",
+   "src": {
+    "t": "humantraffickinghotline.org",
+    "u": "https://humantraffickinghotline.org/"
+   },
+   "cat": "safety"
+  },
+  {
+   "id": "fema",
+   "name": "FEMA Helpline",
+   "primary": "1-800-621-3362",
+   "how": [
+    {
+     "k": "call",
+     "v": "18006213362"
+    },
+    {
+     "k": "tty",
+     "v": "18004627585"
+    }
+   ],
+   "note": "Disaster assistance questions. 7 a.m. to 11 p.m. Eastern, 7 days a week. Apply at DisasterAssistance.gov. For emergency help, call 911.",
+   "src": {
+    "t": "DisasterAssistance.gov: contact us",
+    "u": "https://www.disasterassistance.gov/help/contact-us"
+   },
+   "cat": "recover"
+  },
+  {
+   "id": "sba",
+   "name": "SBA Disaster Assistance Customer Service",
+   "primary": "1-800-659-2955",
+   "how": [
+    {
+     "k": "call",
+     "v": "18006592955"
+    },
+    {
+     "k": "tty",
+     "v": "711"
+    }
+   ],
+   "note": "Disaster loans for businesses, homeowners and renters. Email disastercustomerservice@sba.gov.",
+   "src": {
+    "t": "SBA disaster assistance",
+    "u": "https://www.sba.gov/funding-programs/disaster-assistance"
+   },
+   "cat": "recover"
+  },
+  {
+   "id": "osha",
+   "name": "OSHA (workplace safety)",
+   "primary": "1-800-321-6742",
+   "how": [
+    {
+     "k": "call",
+     "v": "18003216742"
+    },
+    {
+     "k": "web",
+     "v": "https://www.osha.gov/report"
+    }
+   ],
+   "note": "Employers must report a work-related fatality within 8 hours, and an inpatient hospitalization, amputation or loss of an eye within 24 hours.",
+   "src": {
+    "t": "OSHA: report a fatality or severe injury",
+    "u": "https://www.osha.gov/report"
+   },
+   "cat": "work"
+  },
+  {
+   "id": "cisa",
+   "name": "CISA (cyber incidents)",
+   "primary": "1-888-282-0870",
+   "how": [
+    {
+     "k": "call",
+     "v": "18882820870"
+    },
+    {
+     "k": "web",
+     "v": "https://www.cisa.gov/report"
+    }
+   ],
+   "note": "Report cyber incidents 24/7, also at report@cisa.gov. Report internet crime to the FBI at ic3.gov.",
+   "src": {
+    "t": "CISA: report",
+    "u": "https://www.cisa.gov/report"
+   },
+   "cat": "work"
+  },
+  {
+   "id": "redcross",
+   "name": "American Red Cross",
+   "primary": "1-800-733-2767",
+   "how": [
+    {
+     "k": "call",
+     "v": "18007332767"
+    }
+   ],
+   "note": "1-800-RED-CROSS. Shelters, disaster relief and help finding family after a disaster.",
+   "src": {
+    "t": "American Red Cross: get help",
+    "u": "https://www.redcross.org/get-help.html"
+   },
+   "cat": "recover"
+  },
+  {
+   "id": "211",
+   "name": "211",
+   "primary": "211",
+   "how": [
+    {
+     "k": "call",
+     "v": "211"
+    },
+    {
+     "k": "web",
+     "v": "https://www.211.org/"
+    }
+   ],
+   "note": "Local help with food, housing, utilities and other essential needs. Available in all 50 states, DC and Puerto Rico.",
+   "src": {
+    "t": "FCC: dial 211",
+    "u": "https://www.fcc.gov/consumers/guides/dial-211-essential-community-services"
+   },
+   "cat": "recover"
+  }
+ ],
+ "cards": [
+  {
+   "id": "cpr",
+   "title": "Someone collapses: Hands-Only CPR",
+   "for": "Teens and adults who suddenly collapse",
+   "steps": [
+    "Call 911, or have someone else call, and send someone for an AED.",
+    "Push hard and fast in the center of the chest, 100 to 120 compressions a minute.",
+    "Use an AED as soon as one is available.",
+    "Keep going until help arrives and takes over."
+   ],
+   "note": "911 operators can coach you through CPR. Hands-on training is the best preparation.",
+   "src": [
+    {
+     "t": "American Heart Association: Hands-Only CPR",
+     "u": "https://cpr.heart.org/en/cpr-courses-and-kits/hands-only-cpr"
+    }
+   ],
+   "train": {
+    "t": "Find a CPR class (American Heart Association)",
+    "u": "https://cpr.heart.org/en/course-catalog-search"
+   }
+  },
+  {
+   "id": "overdose",
+   "title": "Suspected opioid overdose",
+   "for": "Someone who is very sleepy, can't be woken, or has slow or stopped breathing",
+   "steps": [
+    "Call 911 immediately.",
+    "Give naloxone as quickly as possible, if it's available. Don't wait for emergency workers.",
+    "Try to keep the person awake and breathing.",
+    "Lay the person on their side to prevent choking.",
+    "Stay with them until emergency workers arrive."
+   ],
+   "note": "If you aren't sure, treat it like an overdose. Naloxone's effects are temporary, so medical care is still needed.",
+   "src": [
+    {
+     "t": "CDC: what to do if you think someone is overdosing",
+     "u": "https://www.cdc.gov/stop-overdose/response/index.html"
+    },
+    {
+     "t": "CDC: how and when to use naloxone",
+     "u": "https://www.cdc.gov/overdose-prevention/reversing-overdose/about-Naloxone.html"
+    }
+   ],
+   "train": {
+    "t": "SAMHSA National Helpline: 1-800-662-4357",
+    "u": "https://www.samhsa.gov/find-help/helplines/national-helpline"
+   }
+  },
+  {
+   "id": "stroke",
+   "title": "Signs of stroke: act F.A.S.T.",
+   "for": "Sudden face droop, arm weakness or speech trouble",
+   "steps": [
+    "F — Face: ask the person to smile. Does one side droop?",
+    "A — Arms: ask them to raise both arms. Does one drift downward?",
+    "S — Speech: ask them to repeat a simple phrase. Is it slurred or strange?",
+    "T — Time: if you see any of these signs, call 911 right away. Note when symptoms started."
+   ],
+   "note": "Don't drive to the hospital. Calling 911 lets treatment start on the way.",
+   "src": [
+    {
+     "t": "CDC: signs and symptoms of stroke",
+     "u": "https://www.cdc.gov/stroke/signs-symptoms/index.html"
+    }
+   ]
+  },
+  {
+   "id": "tornado",
+   "title": "Tornado warning",
+   "for": "When a warning is issued or you see a tornado",
+   "steps": [
+    "Go to a safe shelter immediately: a safe room, basement, storm cellar, or a small interior room on the lowest level of a sturdy building.",
+    "Stay away from windows, doors and outside walls.",
+    "Cover your head with anything available, even your hands.",
+    "Keep listening to local officials and the National Weather Service."
+   ],
+   "note": "A watch means be ready. A warning means take shelter now.",
+   "src": [
+    {
+     "t": "Ready.gov: tornadoes",
+     "u": "https://www.ready.gov/tornadoes"
+    },
+    {
+     "t": "National Weather Service: tornado safety",
+     "u": "https://www.weather.gov/safety/tornado"
+    },
+    {
+     "t": "CDC: during a tornado",
+     "u": "https://www.cdc.gov/tornadoes/safety/stay-safe-during-a-tornado-safety.html"
+    }
+   ]
+  },
+  {
+   "id": "flood",
+   "title": "Flooding: Turn Around Don't Drown®",
+   "for": "Water over a road, path or bridge",
+   "steps": [
+    "Never drive or walk into flood water. You can't tell how deep it is.",
+    "Just 12 inches of rushing water can carry away most cars, and 2 feet can carry away SUVs and trucks.",
+    "Six inches of moving water can knock you off your feet.",
+    "Don't drive around barricades.",
+    "If you're trapped by moving water, get to the highest point you can and call 911."
+   ],
+   "note": "Follow evacuation orders from local officials.",
+   "src": [
+    {
+     "t": "National Weather Service: Turn Around Don't Drown",
+     "u": "https://www.weather.gov/safety/flood-turn-around-dont-drown"
+    },
+    {
+     "t": "National Weather Service: during a flood",
+     "u": "https://www.weather.gov/safety/flood-during"
+    }
+   ]
+  },
+  {
+   "id": "active",
+   "title": "Active threat: Run, Hide, Fight",
+   "for": "An active shooter or attacker nearby",
+   "steps": [
+    "Run: getting away is the top priority. Leave your belongings and, if it's safe, warn others.",
+    "Hide: if you can't get away, stay out of view, lock or block the door and silence your phone.",
+    "Fight: only as a last resort, when your life is in immediate danger.",
+    "Call 911 when it's safe. If you can't speak, leave the line open so the dispatcher can listen.",
+    "When police arrive, keep your hands empty and visible and follow their instructions."
+   ],
+   "note": "Know the exits wherever you work. Training such as FEMA's “You Are the Help Until Help Arrives” teaches how to care for the injured.",
+   "src": [
+    {
+     "t": "Ready.gov: attacks in crowded and public spaces",
+     "u": "https://www.ready.gov/public-spaces"
+    },
+    {
+     "t": "CISA: active shooter preparedness",
+     "u": "https://www.cisa.gov/topics/physical-security/active-shooter-preparedness"
+    }
+   ],
+   "train": {
+    "t": "Ready.gov: You Are the Help Until Help Arrives",
+    "u": "https://www.ready.gov/until-help-arrives"
+   }
+  },
+  {
+   "id": "crisis",
+   "title": "Mental health crisis",
+   "for": "Someone talking about suicide, or in severe distress",
+   "steps": [
+    "If someone is in immediate danger, call 911.",
+    "Call or text 988, or chat at 988lifeline.org. It's free and confidential, 24/7.",
+    "If it's safe, stay with them and help them connect with 988.",
+    "After a disaster, the Disaster Distress Helpline is also available: call or text 1-800-985-5990."
+   ],
+   "note": "Veterans: dial 988 then press 1, or text 838255.",
+   "src": [
+    {
+     "t": "988 Suicide & Crisis Lifeline",
+     "u": "https://988lifeline.org/"
+    },
+    {
+     "t": "SAMHSA: Disaster Distress Helpline",
+     "u": "https://www.samhsa.gov/find-help/helplines/disaster-distress-helpline"
+    }
+   ]
+  }
+ ],
+ "kit": {
+  "basic": [
+   "Water: one gallon per person per day for several days, for drinking and sanitation",
+   "Food: at least a several-day supply of non-perishable food",
+   "Battery-powered or hand crank radio and a NOAA Weather Radio with tone alert",
+   "Flashlight",
+   "First aid kit",
+   "Extra batteries",
+   "Whistle (to signal for help)",
+   "Dust mask (to help filter contaminated air)",
+   "Plastic sheeting, scissors and duct tape (to shelter in place)",
+   "Moist towelettes, garbage bags and plastic ties (for personal sanitation)",
+   "Wrench or pliers (to turn off utilities)",
+   "Manual can opener (for food)",
+   "Local maps",
+   "Cell phone with chargers and a backup battery"
+  ],
+  "extra": [
+   "Soap, hand sanitizer and disinfecting wipes",
+   "Prescription medications",
+   "Non-prescription medications such as pain relievers, anti-diarrhea medication, antacids or laxatives",
+   "Prescription eyeglasses and contact lens solution",
+   "Infant formula, bottles, diapers, wipes and diaper rash cream",
+   "Pet food and extra water for your pet",
+   "Cash or traveler's checks",
+   "Copies of important family documents such as insurance policies, identification and bank records",
+   "Sleeping bag or warm blanket for each person",
+   "Complete change of clothing appropriate for your climate and sturdy shoes",
+   "Fire extinguisher",
+   "Matches in a waterproof container",
+   "Feminine supplies and personal hygiene items",
+   "Mess kits, paper cups, plates, paper towels and plastic utensils",
+   "Paper and pencil",
+   "Books, games, puzzles or other activities for children"
+  ],
+  "src": {
+   "t": "Ready.gov: build a kit",
+   "u": "https://www.ready.gov/kit"
+  }
+ },
+ "checklists": [
+  {
+   "id": "household",
+   "title": "Household emergency plan",
+   "src": {
+    "t": "Ready.gov: make a plan",
+    "u": "https://www.ready.gov/plan"
+   },
+   "items": [
+    "How will I receive emergency alerts and warnings?",
+    "What is my shelter plan?",
+    "What is my evacuation route?",
+    "What is my household communication plan?",
+    "Do I need to update my emergency kit?",
+    "Have I considered the specific needs of everyone in my household, including pets and anyone with disabilities?"
+   ]
+  },
+  {
+   "id": "workplace",
+   "title": "Workplace emergency action plan (OSHA minimum elements)",
+   "src": {
+    "t": "OSHA: emergency action plans",
+    "u": "https://www.osha.gov/etools/evacuation-plans-procedures/eap"
+   },
+   "items": [
+    "Procedures for reporting a fire or other emergency",
+    "Procedures for emergency evacuation, including type of evacuation and exit route assignments",
+    "Procedures for employees who remain to operate critical plant operations before they evacuate",
+    "Procedures to account for all employees after evacuation",
+    "Procedures for employees performing rescue or medical duties",
+    "Name or job title of every employee who may be contacted for more information about the plan"
+   ]
+  }
+ ],
+ "hazards": [
+  {
+   "k": "A",
+   "title": "Workplace violence and security",
+   "sum": "Prevention, recognizing and reporting threats, lockdown and shelter-in-place planning, and support after an incident.",
+   "links": [
+    {
+     "t": "OSHA: workplace violence",
+     "u": "https://www.osha.gov/workplace-violence"
+    },
+    {
+     "t": "CISA: active shooter preparedness",
+     "u": "https://www.cisa.gov/topics/physical-security/active-shooter-preparedness"
+    },
+    {
+     "t": "Ready.gov: attacks in public spaces",
+     "u": "https://www.ready.gov/public-spaces"
+    },
+    {
+     "t": "CISA: bomb threats",
+     "u": "https://www.cisa.gov/topics/physical-security/bombing-prevention/bomb-threats"
+    },
+    {
+     "t": "DHS: If You See Something, Say Something®",
+     "u": "https://www.dhs.gov/see-something-say-something"
+    },
+    {
+     "t": "National Domestic Violence Hotline",
+     "u": "https://www.thehotline.org/"
+    }
+   ]
+  },
+  {
+   "k": "B",
+   "title": "Drugs and substance-related emergencies",
+   "sum": "Recognizing and responding to overdose, naloxone, workplace substance use programs, treatment and recovery, and poisoning.",
+   "links": [
+    {
+     "t": "CDC: responding to an overdose",
+     "u": "https://www.cdc.gov/stop-overdose/response/index.html"
+    },
+    {
+     "t": "CDC: about naloxone",
+     "u": "https://www.cdc.gov/overdose-prevention/reversing-overdose/about-Naloxone.html"
+    },
+    {
+     "t": "NIOSH: fentanyl and workers",
+     "u": "https://www.cdc.gov/niosh/fentanyl/index.html"
+    },
+    {
+     "t": "SAMHSA National Helpline",
+     "u": "https://www.samhsa.gov/find-help/helplines/national-helpline"
+    },
+    {
+     "t": "FindTreatment.gov",
+     "u": "https://findtreatment.gov/"
+    },
+    {
+     "t": "Poison Help (HRSA)",
+     "u": "https://poisonhelp.hrsa.gov/"
+    }
+   ]
+  },
+  {
+   "k": "C",
+   "title": "Medical emergencies",
+   "sum": "Cardiac arrest, CPR and AEDs, stroke, severe bleeding, seizures, heat illness and first aid. Learn from recognized training providers.",
+   "links": [
+    {
+     "t": "American Heart Association: Hands-Only CPR",
+     "u": "https://cpr.heart.org/en/cpr-courses-and-kits/hands-only-cpr"
+    },
+    {
+     "t": "CDC: stroke signs",
+     "u": "https://www.cdc.gov/stroke/signs-symptoms/index.html"
+    },
+    {
+     "t": "Stop the Bleed",
+     "u": "https://www.stopthebleed.org/"
+    },
+    {
+     "t": "CDC: seizure first aid",
+     "u": "https://www.cdc.gov/epilepsy/first-aid-for-seizures/index.html"
+    },
+    {
+     "t": "OSHA: medical and first aid",
+     "u": "https://www.osha.gov/medical-first-aid"
+    },
+    {
+     "t": "American Red Cross: classes",
+     "u": "https://www.redcross.org/take-a-class"
+    }
+   ]
+  },
+  {
+   "k": "D",
+   "title": "Mental health and psychological safety",
+   "sum": "Crisis support, suicide prevention, workplace stress, and support after traumatic events and disasters.",
+   "links": [
+    {
+     "t": "988 Suicide & Crisis Lifeline",
+     "u": "https://988lifeline.org/"
+    },
+    {
+     "t": "SAMHSA: Disaster Distress Helpline",
+     "u": "https://www.samhsa.gov/find-help/helplines/disaster-distress-helpline"
+    },
+    {
+     "t": "NIMH: mental health information",
+     "u": "https://www.nimh.nih.gov/health"
+    },
+    {
+     "t": "NIOSH: Total Worker Health®",
+     "u": "https://www.cdc.gov/niosh/twh/"
+    }
+   ]
+  },
+  {
+   "k": "E",
+   "title": "Occupational and industrial safety",
+   "sum": "Injury reporting, hazard communication, heat, confined spaces, evacuation and emergency action plans.",
+   "links": [
+    {
+     "t": "OSHA: report a fatality or severe injury",
+     "u": "https://www.osha.gov/report"
+    },
+    {
+     "t": "OSHA: emergency action plans",
+     "u": "https://www.osha.gov/etools/evacuation-plans-procedures/eap"
+    },
+    {
+     "t": "OSHA: hazard communication",
+     "u": "https://www.osha.gov/hazcom"
+    },
+    {
+     "t": "OSHA: heat",
+     "u": "https://www.osha.gov/heat-exposure"
+    },
+    {
+     "t": "OSHA: confined spaces",
+     "u": "https://www.osha.gov/confined-spaces"
+    },
+    {
+     "t": "NIOSH",
+     "u": "https://www.cdc.gov/niosh/"
+    }
+   ]
+  },
+  {
+   "k": "F",
+   "title": "Fire and explosion",
+   "sum": "Home and workplace fires, smoke alarms, wildfires, gas leaks, carbon monoxide and fire drills.",
+   "links": [
+    {
+     "t": "Ready.gov: home fires",
+     "u": "https://www.ready.gov/home-fires"
+    },
+    {
+     "t": "U.S. Fire Administration: prevention",
+     "u": "https://www.usfa.fema.gov/prevention/"
+    },
+    {
+     "t": "Ready.gov: wildfires",
+     "u": "https://www.ready.gov/wildfires"
+    },
+    {
+     "t": "CDC: carbon monoxide poisoning",
+     "u": "https://www.cdc.gov/carbon-monoxide/"
+    },
+    {
+     "t": "OSHA: fire safety",
+     "u": "https://www.osha.gov/fire-safety"
+    }
+   ]
+  },
+  {
+   "k": "G",
+   "title": "Natural disasters and severe weather",
+   "sum": "Hurricanes, floods, tornadoes, thunderstorms and lightning, earthquakes, winter storms, heat, cold, wildfires, landslides, tsunamis and volcanoes.",
+   "links": [
+    {
+     "t": "National Weather Service: safety",
+     "u": "https://www.weather.gov/safety/"
+    },
+    {
+     "t": "Ready.gov: hurricanes",
+     "u": "https://www.ready.gov/hurricanes"
+    },
+    {
+     "t": "Ready.gov: floods",
+     "u": "https://www.ready.gov/floods"
+    },
+    {
+     "t": "Ready.gov: tornadoes",
+     "u": "https://www.ready.gov/tornadoes"
+    },
+    {
+     "t": "Ready.gov: earthquakes",
+     "u": "https://www.ready.gov/earthquakes"
+    },
+    {
+     "t": "Ready.gov: winter weather",
+     "u": "https://www.ready.gov/winter-weather"
+    },
+    {
+     "t": "Ready.gov: extreme heat",
+     "u": "https://www.ready.gov/heat"
+    },
+    {
+     "t": "USGS: earthquake hazards",
+     "u": "https://www.usgs.gov/programs/earthquake-hazards"
+    }
+   ]
+  },
+  {
+   "k": "H",
+   "title": "Public health and environmental emergencies",
+   "sum": "Infectious disease, drinking water advisories, air quality, chemical and radiation emergencies, food safety and mold after disasters.",
+   "links": [
+    {
+     "t": "CDC: emergency preparedness and response",
+     "u": "https://www.cdc.gov/emergency-preparedness/"
+    },
+    {
+     "t": "AirNow: air quality",
+     "u": "https://www.airnow.gov/"
+    },
+    {
+     "t": "EPA: drinking water",
+     "u": "https://www.epa.gov/ground-water-and-drinking-water"
+    },
+    {
+     "t": "Ready.gov: radiation emergencies",
+     "u": "https://www.ready.gov/radiation"
+    },
+    {
+     "t": "FoodSafety.gov",
+     "u": "https://www.foodsafety.gov/"
+    },
+    {
+     "t": "CDC: mold",
+     "u": "https://www.cdc.gov/mold-health/"
+    }
+   ]
+  },
+  {
+   "k": "I",
+   "title": "Cybersecurity and technology",
+   "sum": "Phishing, ransomware, data breaches, identity theft, outages, backups and incident reporting.",
+   "links": [
+    {
+     "t": "CISA: report an incident",
+     "u": "https://www.cisa.gov/report"
+    },
+    {
+     "t": "CISA: StopRansomware",
+     "u": "https://www.cisa.gov/stopransomware"
+    },
+    {
+     "t": "CISA: Secure Our World",
+     "u": "https://www.cisa.gov/secure-our-world"
+    },
+    {
+     "t": "FBI: Internet Crime Complaint Center",
+     "u": "https://www.ic3.gov/"
+    },
+    {
+     "t": "FTC: IdentityTheft.gov",
+     "u": "https://www.identitytheft.gov/"
+    },
+    {
+     "t": "Ready.gov: cybersecurity",
+     "u": "https://www.ready.gov/cybersecurity"
+    }
+   ]
+  },
+  {
+   "k": "J",
+   "title": "Community and public safety",
+   "sum": "Human trafficking, missing persons, suspicious activity reporting, public events, schools and family reunification.",
+   "links": [
+    {
+     "t": "National Human Trafficking Hotline",
+     "u": "https://humantraffickinghotline.org/"
+    },
+    {
+     "t": "DHS: If You See Something, Say Something®",
+     "u": "https://www.dhs.gov/see-something-say-something"
+    },
+    {
+     "t": "National Center for Missing & Exploited Children",
+     "u": "https://www.missingkids.org/"
+    },
+    {
+     "t": "NamUs: missing persons",
+     "u": "https://namus.nij.ojp.gov/"
+    },
+    {
+     "t": "Ready.gov: kids and families",
+     "u": "https://www.ready.gov/kids"
+    },
+    {
+     "t": "211",
+     "u": "https://www.211.org/"
+    }
+   ]
+  },
+  {
+   "k": "K",
+   "title": "Infrastructure and transportation",
+   "sum": "Power, water and gas outages, telecommunications failures, road closures, fuel and supply disruptions.",
+   "links": [
+    {
+     "t": "Ready.gov: power outages",
+     "u": "https://www.ready.gov/power-outages"
+    },
+    {
+     "t": "FCC: emergency communications tips",
+     "u": "https://www.fcc.gov/emergency"
+    },
+    {
+     "t": "FHWA: 511 traveler information",
+     "u": "https://ops.fhwa.dot.gov/511/"
+    },
+    {
+     "t": "Ready.gov: business continuity",
+     "u": "https://www.ready.gov/business"
+    }
+   ]
+  }
+ ],
+ "recover": [
+  {
+   "t": "DisasterAssistance.gov: apply for help",
+   "u": "https://www.disasterassistance.gov/"
+  },
+  {
+   "t": "FEMA: individual assistance",
+   "u": "https://www.fema.gov/assistance/individual"
+  },
+  {
+   "t": "SBA: disaster loans",
+   "u": "https://www.sba.gov/funding-programs/disaster-assistance"
+  },
+  {
+   "t": "American Red Cross: get help",
+   "u": "https://www.redcross.org/get-help.html"
+  },
+  {
+   "t": "SAMHSA: Disaster Distress Helpline",
+   "u": "https://www.samhsa.gov/find-help/helplines/disaster-distress-helpline"
+  },
+  {
+   "t": "Ready.gov: recovering from disaster",
+   "u": "https://www.ready.gov/recovering-disaster"
+  }
+ ],
+ "calendar": [
+  {
+   "m": "January",
+   "theme": "Emergency planning and preparedness foundations",
+   "actions": [
+    "Make a household plan",
+    "Start a kit"
+   ],
+   "links": [
+    {
+     "t": "Ready.gov: make a plan",
+     "u": "https://www.ready.gov/plan"
+    },
+    {
+     "t": "Ready.gov: build a kit",
+     "u": "https://www.ready.gov/kit"
+    }
+   ]
+  },
+  {
+   "m": "February",
+   "theme": "Emergency communications and employee accountability",
+   "actions": [
+    "Sign up for local alerts",
+    "Test how you'll account for everyone after an evacuation"
+   ],
+   "links": [
+    {
+     "t": "Ready.gov: alerts",
+     "u": "https://www.ready.gov/alerts"
+    },
+    {
+     "t": "OSHA: emergency action plans",
+     "u": "https://www.osha.gov/etools/evacuation-plans-procedures/eap"
+    }
+   ]
+  },
+  {
+   "m": "March",
+   "theme": "Severe weather preparedness",
+   "actions": [
+    "Know your shelter spot",
+    "Learn watch vs. warning"
+   ],
+   "links": [
+    {
+     "t": "Ready.gov: tornadoes",
+     "u": "https://www.ready.gov/tornadoes"
+    },
+    {
+     "t": "National Weather Service: safety",
+     "u": "https://www.weather.gov/safety/"
+    }
+   ]
+  },
+  {
+   "m": "April",
+   "theme": "Workplace violence prevention and emergency drills",
+   "actions": [
+    "Review reporting procedures",
+    "Practice a drill"
+   ],
+   "links": [
+    {
+     "t": "OSHA: workplace violence",
+     "u": "https://www.osha.gov/workplace-violence"
+    },
+    {
+     "t": "CISA: active shooter preparedness",
+     "u": "https://www.cisa.gov/topics/physical-security/active-shooter-preparedness"
+    }
+   ]
+  },
+  {
+   "m": "May",
+   "theme": "Hurricane and flood preparedness",
+   "actions": [
+    "Know your evacuation zone",
+    "Review flood insurance"
+   ],
+   "links": [
+    {
+     "t": "Ready.gov: hurricanes",
+     "u": "https://www.ready.gov/hurricanes"
+    },
+    {
+     "t": "Ready.gov: floods",
+     "u": "https://www.ready.gov/floods"
+    }
+   ]
+  },
+  {
+   "m": "June",
+   "theme": "Heat safety and medical emergency preparedness",
+   "actions": [
+    "Plan water, rest and shade",
+    "Learn Hands-Only CPR"
+   ],
+   "links": [
+    {
+     "t": "OSHA: heat",
+     "u": "https://www.osha.gov/heat-exposure"
+    },
+    {
+     "t": "American Heart Association: Hands-Only CPR",
+     "u": "https://cpr.heart.org/en/cpr-courses-and-kits/hands-only-cpr"
+    }
+   ]
+  },
+  {
+   "m": "July",
+   "theme": "Utilities, power outages and infrastructure disruptions",
+   "actions": [
+    "Plan for medical devices that need power",
+    "Keep phones charged"
+   ],
+   "links": [
+    {
+     "t": "Ready.gov: power outages",
+     "u": "https://www.ready.gov/power-outages"
+    },
+    {
+     "t": "FCC: emergency communications tips",
+     "u": "https://www.fcc.gov/emergency"
+    }
+   ]
+  },
+  {
+   "m": "August",
+   "theme": "School, family and community preparedness",
+   "actions": [
+    "Update school contact info",
+    "Agree on a family meeting place"
+   ],
+   "links": [
+    {
+     "t": "Ready.gov: kids and families",
+     "u": "https://www.ready.gov/kids"
+    },
+    {
+     "t": "Ready.gov: make a plan",
+     "u": "https://www.ready.gov/plan"
+    }
+   ]
+  },
+  {
+   "m": "September",
+   "theme": "National Preparedness Month",
+   "actions": [
+    "Review your whole plan and kit",
+    "Help a neighbor prepare"
+   ],
+   "links": [
+    {
+     "t": "Ready.gov: National Preparedness Month",
+     "u": "https://www.ready.gov/september"
+    },
+    {
+     "t": "Ready.gov",
+     "u": "https://www.ready.gov/"
+    }
+   ]
+  },
+  {
+   "m": "October",
+   "theme": "Fire safety and cybersecurity awareness",
+   "actions": [
+    "Test smoke alarms",
+    "Turn on multifactor authentication"
+   ],
+   "links": [
+    {
+     "t": "U.S. Fire Administration: prevention",
+     "u": "https://www.usfa.fema.gov/prevention/"
+    },
+    {
+     "t": "CISA: Secure Our World",
+     "u": "https://www.cisa.gov/secure-our-world"
+    }
+   ]
+  },
+  {
+   "m": "November",
+   "theme": "Business continuity and recovery planning",
+   "actions": [
+    "Back up critical data",
+    "Identify essential functions"
+   ],
+   "links": [
+    {
+     "t": "Ready.gov: business continuity",
+     "u": "https://www.ready.gov/business"
+    },
+    {
+     "t": "CISA: StopRansomware",
+     "u": "https://www.cisa.gov/stopransomware"
+    }
+   ]
+  },
+  {
+   "m": "December",
+   "theme": "Winter weather preparedness and annual readiness review",
+   "actions": [
+    "Winterize your kit and vehicle",
+    "Review the year's plans"
+   ],
+   "links": [
+    {
+     "t": "Ready.gov: winter weather",
+     "u": "https://www.ready.gov/winter-weather"
+    },
+    {
+     "t": "CDC: carbon monoxide poisoning",
+     "u": "https://www.cdc.gov/carbon-monoxide/"
+    }
+   ]
+  }
+ ]
+}

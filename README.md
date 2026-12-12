@@ -30,3 +30,13 @@ GitHub Pages ignores `_redirects`, so the old addresses (`/sponsortiers`, `/term
   attempt. A failed source keeps its last good data and is flagged on the page.
 - Live weather alerts are fetched by the visitor's browser from api.weather.gov.
 - Optional secret: `BLS_API_KEY` (free) raises BLS limits. Nothing else needs a key.
+
+## Prepared365
+
+`/prepared365/` is a standalone preparedness page (working name, pending trademark clearance). It runs entirely in the browser:
+
+- Live alerts from the National Weather Service API (`api.weather.gov`), forecasts by location, and earthquakes from the USGS GeoJSON feed. No keys.
+- Help lines, quick cards, hazard links, the kit list and the monthly calendar live in `prepared365/content.json`. Each item cites an official source. Review it every quarter and update `verified` and `reviewBy`.
+- Kit, checklists and contact sheet are saved only in the visitor's browser (localStorage).
+- `.github/workflows/prepared365-links.yml` checks every external link weekly (Mondays) and whenever `content.json` changes, and saves results to `prepared365/_links.json`. A broken link fails the run so GitHub notifies you.
+- QR codes use the vendored `qrcode.js` (qrcode-generator 1.4.4, MIT).
