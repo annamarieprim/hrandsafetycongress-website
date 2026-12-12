@@ -255,7 +255,7 @@ def cfoi():
                 if pick: known[k] = (pick[0]['series_id'], 'Fatal injuries (count), all workers, event: ' + TARGETS[k] + ', All U.S.')
             json.dump(known, open(cache, 'w'), indent=1)
     for k in TARGETS:
-        if k in known: sids[k] = known[k][0]; sids[k + '_FW'] = 'FWU' + known[k][0][3:]  # earlier database, same codes (kept only if BLS returns data)
+        if k in known: sids[k] = known[k][0]  # current database only: the event classification changed in 2023, so earlier years are not comparable
     d = bls_api(list(sids.values()))
     inv = {v: k for k, v in sids.items()}
     series = {inv[s]: [{'year': p['year'], 'value': p['value'], 'preliminary': p['preliminary']} for p in pts if p['period'] == 'A01'] for s, pts in d.items()}
@@ -265,11 +265,6 @@ def cfoi():
     if hist:  # 2011-2022 from the earlier CFOI series; never overlaps or replaces FA years
         have = {p['year'] for p in series['US']}
         series['US'] = sorted([dict(p, series='FW') for p in hist if p['year'] not in have] + series['US'], key=lambda p: p['year'])
-    for k in TARGETS:  # prepend earlier-database years where available, never overlapping
-        h = series.pop(k + '_FW', None)
-        if h and k in series:
-            have = {p['year'] for p in series[k]}
-            series[k] = sorted([dict(p, series='FW') for p in h if p['year'] not in have] + series[k], key=lambda p: p['year'])
     latest = series['US'][-1]['year']
     by_state = {k: next((p['value'] for p in v if p['year'] == latest), None) for k, v in series.items() if len(k) == 2 and k != 'US'}
     return ({'us': series['US'], 'violence': series.get('cfoi_violent_acts'), 'homicides': series.get('cfoi_homicides'),
