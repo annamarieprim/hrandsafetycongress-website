@@ -1,0 +1,40 @@
+name: Prepared365 location data
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "23 9 15 2 *"   # yearly, after the Census publishes new Gazetteer files
+  push:
+    paths:
+      - "scripts/prepared365/build_geo.py"
+      - ".github/workflows/prepared365-geo.yml"
+permissions:
+  contents: write
+concurrency:
+  group: prepared365-geo-${{ github.ref_name }}
+  cancel-in-progress: false
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Build lookup files from the Census Gazetteer
+        id: build
+        continue-on-error: true
+        run: |
+          mkdir -p prepared365/geo
+          set -o pipefail
+          python3 scripts/prepared365/build_geo.py 2>&1 | tee prepared365/geo/_build.log
+      - name: Commit
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add prepared365/geo
+          git diff --cached --quiet || git commit -m "Prepared365: location data from Census Gazetteer"
+          git pull --rebase -q origin "${{ github.ref_name }}" && git push -q origin "HEAD:${{ github.ref_name }}"
+      - name: Fail if the build failed
+        if: steps.build.outcome == 'failure'
+        run: exit 1

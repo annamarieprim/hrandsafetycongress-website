@@ -70,20 +70,20 @@
   /* ---------- location (state saved on device; "my location" for this visit only) ---------- */
   var loc = { state: store.get('p365-state') || '', point: null };
   if (!stateName[loc.state]) loc.state = '';
-  try { var sp = JSON.parse(session.get('p365-point') || 'null'); if (sp && sp.length === 2) loc.point = sp; } catch (e) {}
+  try { var sp = JSON.parse(session.get('p365-point') || 'null'); if (sp && sp.length === 2) loc.point = sp; loc.label = session.get('p365-label') || ''; } catch (e) {}
   var locListeners = [];
   function onLoc(fn) { locListeners.push(fn); }
-  function where() { return loc.point ? 'your location' : (stateName[loc.state] || ''); }
+  function where() { return loc.point ? (loc.label || 'your location') : (stateName[loc.state] || ''); }
   function locChanged() {
     $$('[data-state]').forEach(function (s) { s.value = loc.state; });
-    $$('[data-loc-label]').forEach(function (l) { l.textContent = loc.point ? 'My location' : (loc.state ? stateName[loc.state] : 'Set location'); });
+    $$('[data-loc-label]').forEach(function (l) { l.textContent = loc.point ? (loc.label || 'My location') : (loc.state ? stateName[loc.state] : 'Set location'); });
     locListeners.forEach(function (fn) { fn(); });
   }
   $$('[data-state]').forEach(function (sel) {
     STATES.forEach(function (s) { var o = document.createElement('option'); o.value = s[0]; o.textContent = s[1]; sel.appendChild(o); });
     sel.value = loc.state;
     sel.addEventListener('change', function () {
-      loc.state = sel.value; loc.point = null; session.del('p365-point');
+      loc.state = sel.value; loc.point = null; loc.label = ''; session.del('p365-point'); session.del('p365-label');
       if (loc.state) store.set('p365-state', loc.state); else store.del('p365-state');
       locChanged();
     });
@@ -95,13 +95,91 @@
       geoMsg('Asking your browser for your location…');
       navigator.geolocation.getCurrentPosition(function (p) {
         loc.point = [+p.coords.latitude.toFixed(4), +p.coords.longitude.toFixed(4)];
-        session.set('p365-point', JSON.stringify(loc.point));
+        session.set('p365-point', JSON.stringify(loc.point)); loc.label = ''; session.del('p365-label'); fillStateFromPoint();
         geoMsg('Using your current location for this visit only. It is not saved on this device.');
         locChanged();
       }, function () { geoMsg('Location was not shared. You can choose a state instead.'); },
       { enableHighAccuracy: false, timeout: 15000, maximumAge: 600000 });
     });
   });
+
+  /* ---------- ZIP / city / county search (U.S. Census Gazetteer, built by GitHub Actions) ---------- */
+  var GEO = BASE + 'geo/', geoCache = {};
+  function geoFile(path) {
+    if (!geoCache[path]) geoCache[path] = fetch(GEO + path, { cache: 'force-cache' }).then(function (r) { if (!r.ok) throw new Error('missing'); return r.json(); });
+    return geoCache[path];
+  }
+  function norm(x) { return String(x).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/^(saint|st\.?)\s+/, 'st ').replace(/[^a-z0-9 ]/g, '').replace(/\s+/g, ' ').trim(); }
+  function setPoint(lat, lon, label, state) {
+    loc.point = [lat, lon]; loc.label = label || '';
+    session.set('p365-point', JSON.stringify(loc.point)); session.set('p365-label', loc.label);
+    if (state && stateName[state]) { loc.state = state; store.set('p365-state', state); locChanged(); }
+    else { locChanged(); fillStateFromPoint(); }
+  }
+  function fillStateFromPoint() {
+    if (!loc.point) return;
+    getJSON(NWS + '/points/' + loc.point[0] + ',' + loc.point[1]).then(function (j) {
+      var rl = ((j.properties || {}).relativeLocation || {}).properties || {};
+      if (rl.state && stateName[rl.state] && rl.state !== loc.state) {
+        loc.state = rl.state; store.set('p365-state', rl.state);
+        if (!loc.label && rl.city) { loc.label = rl.city + ', ' + rl.state; session.set('p365-label', loc.label); }
+        $$('[data-state]').forEach(function (s) { s.value = loc.state; });
+        $$('[data-loc-label]').forEach(function (l) { l.textContent = loc.label || 'My location'; });
+        stateListeners.forEach(function (fn) { fn(); });
+      }
+    }).catch(function () {});
+  }
+  var stateListeners = [];
+  function findPlaces(q) {
+    var m = /^(.*?)(?:,\s*|\s+)([A-Za-z]{2})$/.exec(q.trim()), st = null, name = q;
+    if (m && stateName[m[2].toUpperCase()]) { st = m[2].toUpperCase(); name = m[1]; }
+    var n = norm(name); if (!n) return Promise.resolve([]);
+    var key = /^[a-z]/.test(n) ? n[0] : '0';
+    return geoFile('place/' + key + '.json').then(function (list) {
+      var exact = [], starts = [];
+      list.forEach(function (p) {
+        if (st && p[1] !== st) return;
+        var pn = norm(p[0]);
+        if (pn === n || pn === n + ' county' || pn === n + ' parish') exact.push(p);
+        else if (pn.indexOf(n) === 0) starts.push(p);
+      });
+      return exact.concat(starts).slice(0, 8);
+    });
+  }
+  function bindLocq(form) {
+    var input = $('input', form), out = $('.locq-out', form);
+    function choose(lat, lon, label, st) {
+      out.innerHTML = '<p class="src" style="margin:4px 0 0">Showing alerts and information for <b>' + esc(label) + '</b>. This stays in this browser for this visit.</p>';
+      input.value = '';
+      setPoint(lat, lon, label, st);
+    }
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var q = input.value.trim(); if (!q) return;
+      out.innerHTML = '<p class="src" style="margin:4px 0 0">Looking up “' + esc(q) + '”…</p>';
+      if (/^\d{5}$/.test(q)) {
+        geoFile('zip/' + q.slice(0, 2) + '.json').then(function (z) {
+          if (!z[q]) { out.innerHTML = '<p class="src" style="margin:4px 0 0">We couldn’t find ZIP code ' + esc(q) + '. Try a city or county, or choose your state.</p>'; return; }
+          choose(z[q][0], z[q][1], 'ZIP ' + q, null);
+        }).catch(function () { out.innerHTML = '<p class="src" style="margin:4px 0 0">Location search isn’t available right now. Choose your state instead.</p>'; });
+        return;
+      }
+      findPlaces(q).then(function (res) {
+        if (!res.length) { out.innerHTML = '<p class="src" style="margin:4px 0 0">No match for “' + esc(q) + '”. Try adding the state, like “Springfield, IL”, or enter a ZIP code.</p>'; return; }
+        var nq = norm(q.replace(/(,\s*|\s+)[A-Za-z]{2}$/, '')), hasSt = /(,\s*|\s+)[A-Za-z]{2}$/.test(q.trim()) && stateName[q.trim().slice(-2).toUpperCase()];
+        var exact = res.filter(function (p) { return norm(p[0]) === nq && p[4] === 'place'; });
+        if (res.length === 1 || (hasSt && exact.length === 1)) { var p = res.length === 1 ? res[0] : exact[0]; choose(p[2], p[3], p[0] + ', ' + p[1], p[1]); return; }
+        out.innerHTML = '<p class="src" style="margin:4px 0 2px">Did you mean:</p><ul class="locq-list">' + res.map(function (p, i) {
+          return '<li><button type="button" class="chip" data-i="' + i + '">' + esc(p[0]) + ', ' + esc(p[1]) + (p[4] === 'county' ? '' : '') + '</button></li>';
+        }).join('') + '</ul>';
+        $$('button[data-i]', out).forEach(function (b) {
+          b.addEventListener('click', function () { var p = res[+b.getAttribute('data-i')]; choose(p[2], p[3], p[0] + ', ' + p[1], p[1]); });
+        });
+        var first = $('button[data-i]', out); if (first) first.focus();
+      }).catch(function () { out.innerHTML = '<p class="src" style="margin:4px 0 0">Location search isn’t available right now. Choose your state instead.</p>'; });
+    });
+  }
+  $$('[data-locq]').forEach(bindLocq);
 
   /* ---------- Prepared365 menu panels (search, location, mobile menu) ---------- */
   var panelBtns = $$('.pnav [data-panel]');
@@ -305,6 +383,33 @@
       }
     });
   }
+
+  /* ---------- state cards (Local Conditions) and directory (Get Help) ---------- */
+  function hostOf(u) { try { return new URL(u).hostname.replace(/^www\./, ''); } catch (e) { return u; } }
+  function renderArea() {
+    if (!C || !$('[data-area]')) return;
+    var st = loc.state, info = st && C.states[st];
+    var tr = $('[data-area="travel"]'), air = $('[data-area="air"]'), ema = $('[data-area="ema"]');
+    air.innerHTML = '<p style="margin:0 0 8px">Current air quality and smoke readings come from the EPA and partner agencies.</p><p style="margin:0"><a class="btn ghost" href="https://www.airnow.gov/" rel="noopener">AirNow (EPA)</a> <a class="btn ghost" href="https://fire.airnow.gov/" rel="noopener">Fire and smoke map</a></p><p class="src">Air quality alerts issued by the National Weather Service also appear in the Alert Center above.</p>';
+    if (!info) {
+      tr.innerHTML = '<p class="src" style="margin:0">Choose a state or search for a place to see official road conditions.</p>';
+      ema.innerHTML = '<p class="src" style="margin:0">Choose a state or search for a place to see your state agency.</p>';
+      return;
+    }
+    tr.innerHTML = (info.r511 ? '<p style="margin:0 0 8px">Official road conditions and closures for ' + esc(stateName[st]) + '.</p><p style="margin:0"><a class="btn ghost" href="' + esc(info.r511) + '" rel="noopener">' + esc(hostOf(info.r511)) + '</a></p>'
+      : '<p style="margin:0 0 8px">Road information for ' + esc(stateName[st]) + ' is published by its transportation department.</p>') +
+      '<p class="src">In many states you can also dial 511 for travel information. <a href="https://ops.fhwa.dot.gov/511/" rel="noopener">About 511 (FHWA)</a></p>';
+    ema.innerHTML = '<p style="margin:0 0 8px"><b>' + esc(info.ema.t) + '</b></p><p style="margin:0"><a class="btn ghost" href="' + esc(info.ema.u) + '" rel="noopener">' + esc(hostOf(info.ema.u)) + '</a></p><p class="src">Official emergency information, preparedness guidance and, in many states, county and local emergency management contacts. For an emergency, call 911.</p>';
+  }
+  function renderEmaDirectory() {
+    var list = $('[data-ema-list]'); if (!C || !list) return;
+    list.innerHTML = STATES.map(function (s) { var e = C.states[s[0]]; return e ? '<li id="ema-' + s[0] + '"><b>' + esc(s[1]) + '</b><a href="' + esc(e.ema.u) + '" rel="noopener">' + esc(e.ema.t) + '</a></li>' : ''; }).join('');
+    var mine = $('[data-ema-mine]'), e = loc.state && C.states[loc.state];
+    mine.innerHTML = e ? '<div class="ct hot ema-mine"><h3>Your state: ' + esc(stateName[loc.state]) + '</h3><a class="num" style="font-size:20px" href="' + esc(e.ema.u) + '" rel="noopener">' + esc(e.ema.t) + '</a><p class="src">' + esc(hostOf(e.ema.u)) + '</p></div>'
+      : '<p class="src">Choose your state from the location button in the menu to see your agency first.</p>';
+  }
+  onLoc(function () { renderArea(); renderEmaDirectory(); });
+  stateListeners.push(function () { renderArea(); renderEmaDirectory(); });
 
   /* ---------- content-driven parts ---------- */
   var C = null;
@@ -569,12 +674,16 @@
     add(secTitle('prepare'), 'Emergency contact sheet', 'Printable contact sheet with QR code', BASE + 'prepare/#contact-sheet', 'family contacts meeting place wallet card qr');
     C.calendar.forEach(function (m) { add('365 Days of Preparedness', m.m + ': ' + m.theme, m.actions.join(' · '), BASE + 'prepare/#calendar-' + m.m.toLowerCase(), m.links.map(function (l) { return l.t; }).join(' ')); });
     add(secTitle('recover'), 'Disaster assistance', 'Apply for help, loans and support after a disaster', BASE + 'recover/#assistance', C.recover.map(function (l) { return l.t; }).join(' ') + ' fema sba aid recovery');
+    STATES.forEach(function (st) { var e = C.states && C.states[st[0]]; if (e) add(secTitle('get-help'), e.ema.t, st[1] + ' emergency management agency', BASE + 'get-help/#ema-' + st[0], st[1] + ' ' + st[0] + ' state emergency management agency ema'); });
+    add(secTitle('local'), 'Roads & travel', 'Official 511 road conditions for your state', BASE + 'local/#travel', 'roads traffic road closures 511 travel driving');
+    add(secTitle('local'), 'Air quality', 'AirNow air quality and smoke map', BASE + 'local/#air-quality', 'air quality smoke wildfire aqi pollution');
     add(secTitle('local'), 'Alert Center', 'Live National Weather Service alerts for your area', BASE + 'local/#alerts', 'weather alerts warnings watches nws');
     add(secTitle('learn'), 'About Prepared365 and its sources', 'How information is verified and kept up to date', BASE + 'learn/#about', 'sources verified accuracy report correction');
   }
   function search(q) {
     var toks = q.toLowerCase().replace(/[^\w\s-]/g, ' ').split(/\s+/).filter(Boolean);
     if (!toks.length) return [];
+    var seen = {};
     return INDEX.map(function (e) {
       var tl = e.t.toLowerCase(), kl = e.k.toLowerCase(), score = 0;
       for (var i = 0; i < toks.length; i++) {
@@ -584,7 +693,9 @@
       }
       if (e.k === 'section') score += 1;
       return { e: e, score: score };
-    }).filter(Boolean).sort(function (a, b) { return b.score - a.score; }).slice(0, 10).map(function (r) { return r.e; });
+    }).filter(Boolean).sort(function (a, b) { return b.score - a.score; }).filter(function (r) {
+      if (seen[r.e.u]) return false; seen[r.e.u] = 1; return true;
+    }).slice(0, 10).map(function (r) { return r.e; });
   }
   function bindSearch(box) {
     var input = $('.p-search-in', box), out = $('.p-search-out', box);
@@ -714,7 +825,7 @@
   fetch(BASE + 'content.json', { cache: 'no-cache' }).then(function (r) { return r.json(); }).then(function (j) {
     C = j;
     renderContacts(); renderCards(); renderKit(); renderChecklists(); initSheet(); renderHazards(); renderRecover(); renderCalendar(); renderAbout();
-    renderDashboard(); initRespond(); buildIndex();
+    renderDashboard(); initRespond(); renderArea(); renderEmaDirectory(); buildIndex();
     searchBoxes.forEach(function (b) { if (b._run) b._run(); });
     if (PAGE !== 'respond') { goToHash(); window.addEventListener('hashchange', goToHash); }
   }).catch(function () {

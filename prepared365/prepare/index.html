@@ -68,7 +68,12 @@ if(!l){var a=document.createElement('link');a.rel='stylesheet';a.href='https://f
 </div>
 <div class="pnav-panel" id="pn-loc" hidden>
 <div class="wrap pn-loc">
-<div><label for="pn-state">State or territory</label><select id="pn-state" data-state><option value="">Choose…</option></select></div>
+<div class="pn-locq"><form class="locq" data-locq role="search" aria-label="Find a location">
+<label for="pn-lq">ZIP code, city or county</label>
+<div class="locq-row"><input type="search" id="pn-lq" autocomplete="off" placeholder="e.g. 78701 or Austin, TX" maxlength="60"><button class="btn" type="submit">Go</button></div>
+<div class="locq-out" aria-live="polite"></div>
+</form></div>
+<div><label for="pn-state">Or choose a state</label><select id="pn-state" data-state><option value="">Choose…</option></select></div>
 <div><button class="btn ghost" type="button" data-geo>Use my location</button></div>
 <div><label for="pn-theme">Display</label><select id="pn-theme" data-theme-sel><option value="light">Light</option><option value="dark">Dark</option><option value="contrast">High contrast</option></select></div>
 <div><label class="toggle"><input type="checkbox" data-lowbw> Low-bandwidth mode</label></div>
@@ -76,7 +81,7 @@ if(!l){var a=document.createElement('link');a.rel='stylesheet';a.href='https://f
 </div>
 </div>
 <div class="pnav-panel" id="pn-menu" hidden>
-<div class="wrap"><ul class="pn-groups"><li class="pn-group"><ul class="pn-menu pn-primary"><li><a href="/prepared365/prepare/" aria-current="page"><b>Prepare</b><span>Build your kit, make a plan and follow 365 Days of Preparedness.</span></a></li><li><a href="/prepared365/respond/"><b>Respond</b><span>Quick cards for what to do right now, from official guidance.</span></a></li><li><a href="/prepared365/recover/"><b>Recover</b><span>Apply for assistance, find support and rebuild after a disaster.</span></a></li></ul></li><li class="pn-group"><ul class="pn-menu pn-secondary"><li><a href="/prepared365/local/"><b>Local Conditions</b><span>Live alerts, the forecast and earthquakes for your area.</span></a></li><li><a href="/prepared365/get-help/"><b>Get Help</b><span>911, crisis lines and national help lines you can call, text or chat.</span></a></li><li><a href="/prepared365/learn/"><b>Learn</b><span>The hazard library A–K, how we source information and what&#x27;s coming next.</span></a></li></ul></li><li class="pn-group"><ul class="pn-menu"><li><a href="/prepared365/"><b>Dashboard</b><span>Back to “What do you need today?”</span></a></li></ul></li></ul></div>
+<div class="wrap"><ul class="pn-groups"><li class="pn-group"><ul class="pn-menu pn-primary"><li><a href="/prepared365/prepare/" aria-current="page"><b>Prepare</b><span>Build your kit, make a plan and follow 365 Days of Preparedness.</span></a></li><li><a href="/prepared365/respond/"><b>Respond</b><span>Quick cards for what to do right now, from official guidance.</span></a></li><li><a href="/prepared365/recover/"><b>Recover</b><span>Apply for assistance, find support and rebuild after a disaster.</span></a></li></ul></li><li class="pn-group"><ul class="pn-menu pn-secondary"><li><a href="/prepared365/local/"><b>Local Conditions</b><span>Live alerts, the forecast, earthquakes, roads and your state agency for your area.</span></a></li><li><a href="/prepared365/get-help/"><b>Get Help</b><span>911, crisis lines and national help lines you can call, text or chat.</span></a></li><li><a href="/prepared365/learn/"><b>Learn</b><span>The hazard library A–K and how we source and check our information.</span></a></li></ul></li><li class="pn-group"><ul class="pn-menu"><li><a href="/prepared365/"><b>Dashboard</b><span>Back to “What do you need today?”</span></a></li></ul></li></ul></div>
 </div>
 </nav>
 <main id="main">

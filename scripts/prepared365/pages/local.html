@@ -3,6 +3,11 @@
 <h2 id="h-alerts">Alert Center</h2>
 <p class="lede">Active alerts issued by the National Weather Service for your state or location, shown exactly as issued. Always follow instructions from local officials. Prepared365 does not issue alerts or evacuation orders.</p>
 <div class="loc-row noprint">
+<form class="locq" data-locq role="search" aria-label="Find a location">
+<label for="lc-q">ZIP code, city or county</label>
+<div class="locq-row"><input type="search" id="lc-q" autocomplete="off" placeholder="e.g. 78701 or Austin, TX" maxlength="60"><button class="btn" type="submit">Go</button></div>
+<div class="locq-out" aria-live="polite"></div>
+</form>
 <div><label for="lc-state">State or territory</label><select id="lc-state" data-state><option value="">Choose…</option></select></div>
 <div><button class="btn ghost" type="button" data-geo>Use my location</button></div>
 <p class="src" data-geo-msg>Your location stays in this browser. It is only sent to the National Weather Service and USGS to look up alerts and conditions.</p>
@@ -29,10 +34,14 @@
 </div>
 </section>
 
-<section class="blk" id="coming" aria-labelledby="h-coming">
+<section class="blk" id="your-area" aria-labelledby="h-area">
 <div class="wrap">
-<h2 id="h-coming">Coming soon</h2>
-<p class="lede">We’re working on adding these for your area. Until then, your local emergency management office and local news are the best sources.</p>
-<!--PLANNED:local-->
+<h2 id="h-area">Roads, air and your state agency</h2>
+<p class="lede" data-area-lede>Official sources for the state you choose. Prepared365 links to them; it doesn't change or summarize what they say.</p>
+<div class="grid g3">
+<div class="card" id="travel"><h3>Roads &amp; travel</h3><div data-area="travel"><p class="src" style="margin:0">Choose a state or search for a place to see official road conditions.</p></div></div>
+<div class="card" id="air-quality"><h3>Air quality</h3><div data-area="air"></div></div>
+<div class="card" id="state-agency"><h3>Your state emergency management agency</h3><div data-area="ema"><p class="src" style="margin:0">Choose a state or search for a place to see your state agency.</p></div></div>
+</div>
 </div>
 </section>
