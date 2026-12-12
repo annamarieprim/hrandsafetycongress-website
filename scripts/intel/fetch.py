@@ -131,12 +131,18 @@ def kev():
             {'reporting_period': f"Catalog version {j.get('catalogVersion')}, released {str(j.get('dateReleased'))[:10]}"})
 
 # ---------------------------------------------------------------- Federal Register
-FR_AGENCIES = {'occupational-safety-and-health-administration': 'OSHA', 'mine-safety-and-health-administration': 'MSHA',
-               'cybersecurity-and-infrastructure-security-agency': 'CISA', 'federal-emergency-management-agency': 'FEMA',
-               'national-institute-for-occupational-safety-and-health': 'NIOSH'}
+FR_NAMES = {'Occupational Safety and Health Administration': 'OSHA', 'Mine Safety and Health Administration': 'MSHA',
+            'Cybersecurity and Infrastructure Security Agency': 'CISA', 'Federal Emergency Management Agency': 'FEMA',
+            'National Institute for Occupational Safety and Health': 'NIOSH'}
 def fedreg():
     items, counts = {}, {}
-    for slug, short in FR_AGENCIES.items():
+    ags = jget('https://www.federalregister.gov/api/v1/agencies')
+    slugs = {}
+    for a in ags:
+        for name, short in FR_NAMES.items():
+            if a.get('name', '').strip().lower() == name.lower() and a.get('slug'): slugs[a['slug']] = short
+    log('  Federal Register agencies matched:', slugs)
+    for slug, short in slugs.items():
         q = [('per_page', '8'), ('order', 'newest'), ('conditions[agencies][]', slug)] + \
             [('fields[]', f) for f in ('title', 'type', 'publication_date', 'html_url', 'document_number', 'abstract', 'agencies')]
         try:
@@ -219,9 +225,24 @@ def cfoi():
     cache = os.path.join(OUT, '_bls_series.json')
     known = json.load(open(cache)) if os.path.exists(cache) else {}
     if 'cfoi_violence' not in known:
-        f, hdr = bls_lookup('fa', {'cfoi_violence': r'Fatal injuries \(count\), Fatalities by event or exposure, All workers, Event or exposure-- Violence and other injuries by persons or animals, All U\.S\.'}, probe=['iolence', 'All U.S.', '(count)'])
-        log('  fa.series header:', hdr, 'found:', f)
-        if 'cfoi_violence' in f: known['cfoi_violence'] = f['cfoi_violence']; json.dump(known, open(cache, 'w'), indent=1)
+        ev = bls_map('fa', 'event')
+        vcode = next((r.get('event_code') for r in ev if re.match(r'violence and other injuries by persons or animals', r.get('event_text', ''), re.I)), None)
+        log('  CFOI violence event code:', vcode, '| event sample:', [(r.get('event_code'), r.get('event_text')) for r in ev][:6])
+        if vcode:
+            base, cands, header = None, [], None
+            for line in stream_lines('https://download.bls.gov/pub/time.series/fa/fa.series'):
+                cols = [c.strip() for c in line.split('\t')]
+                if header is None: header = cols; continue
+                row = dict(zip(header, cols))
+                if row.get('series_id') == 'FAU00X00000080N00': base = row
+                if row.get('event_code') == vcode and row.get('area_code') == 'N00': cands.append(row)
+            log('  CFOI base row:', base, '| violence candidates:', [(r['series_id'], r.get('category_code'), r.get('datatype_code'), r.get('case_code'), r.get('industry_code')) for r in cands][:12])
+            if base:
+                same = ('datatype_code', 'industry_code', 'source_code', 'occupation_code', 'seasonal')
+                pick = [r for r in cands if all(r.get(k) == base.get(k) for k in same if k in base)]
+                if pick:
+                    known['cfoi_violence'] = (pick[0]['series_id'], 'Fatal injuries (count), all workers, event or exposure: Violence and other injuries by persons or animals, All U.S.')
+                    json.dump(known, open(cache, 'w'), indent=1)
     if 'cfoi_violence' in known: sids['VIOLENCE'] = known['cfoi_violence'][0]
     d = bls_api(list(sids.values()))
     inv = {v: k for k, v in sids.items()}
@@ -280,7 +301,7 @@ def soii():
     out = []
     for sid, pts in d.items():
         ann = [{'year': p['year'], 'value': p['value']} for p in pts if p['period'] == 'A01']
-        if ann: out.append({'industry_code': inv[sid], 'industry': names[inv[sid]], 'series_id': sid, 'points': ann})
+        if ann: out.append({'industry_code': inv[sid], 'industry': 'Private industry, all industries' if inv[sid] == '000000' else names[inv[sid]], 'series_id': sid, 'points': ann})
     out.sort(key=lambda x: x['industry_code'])
     latest = max(p['year'] for x in out for p in x['points'])
     return ({'industries': out, 'latest_year': latest, 'unit': 'cases per 100 full-time equivalent workers'},
