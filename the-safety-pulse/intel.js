@@ -1,4 +1,4 @@
-/* The Safety Pulse(TM) · Workplace Safety & Risk Intelligence Dashboard · powered by HR + Safety Congress(TM)
+/* The Safety Pulse(TM) · Keeping a Pulse on Workplace Safety, Health, Risk & Preparedness Through Data · powered by HR + Safety Congress(TM)
    Data integrity: every figure shown comes from a file in /the-safety-pulse/data (refreshed daily by a
    GitHub Action from the official source) or, for live alerts, straight from api.weather.gov.
    Nothing here estimates, fills gaps or scores risk. Missing data shows a notice instead. */
