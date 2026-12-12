@@ -5,10 +5,576 @@
   "source_url": "https://www.bls.gov/iif/nonfatal-injuries-and-illnesses-tables.htm",
   "kind": "published",
   "finality": "Annual estimates",
-  "refreshed_at": null,
-  "last_attempt": "2026-12-12T15:46:38Z",
-  "ok": false,
-  "error": "could not identify SOII codes from BLS mapping files"
+  "reporting_period": "Calendar years through 2025",
+  "status_note": "Annual estimates from an employer survey; BLS releases each year in November.",
+  "refreshed_at": "2026-12-12T15:54:18Z",
+  "last_attempt": "2026-12-12T15:54:18Z",
+  "ok": true,
+  "error": null
  },
- "data": null
+ "data": {
+  "industries": [
+   {
+    "industry_code": "000000",
+    "industry": "All workers",
+    "series_id": "ISU00000000031100",
+    "points": [
+     {
+      "year": "2017",
+      "value": 2.8
+     },
+     {
+      "year": "2018",
+      "value": 2.8
+     },
+     {
+      "year": "2019",
+      "value": 2.8
+     },
+     {
+      "year": "2020",
+      "value": 2.7
+     },
+     {
+      "year": "2021",
+      "value": 2.7
+     },
+     {
+      "year": "2022",
+      "value": 2.7
+     },
+     {
+      "year": "2023",
+      "value": 2.4
+     },
+     {
+      "year": "2024",
+      "value": 2.3
+     },
+     {
+      "year": "2025",
+      "value": 2.3
+     }
+    ]
+   },
+   {
+    "industry_code": "GP1AAA",
+    "industry": "Goods-producing",
+    "series_id": "ISUGP1GP1AAA31100",
+    "points": [
+     {
+      "year": "2017",
+      "value": 3.4
+     },
+     {
+      "year": "2018",
+      "value": 3.3
+     },
+     {
+      "year": "2019",
+      "value": 3.1
+     },
+     {
+      "year": "2020",
+      "value": 2.9
+     },
+     {
+      "year": "2021",
+      "value": 3.0
+     },
+     {
+      "year": "2022",
+      "value": 2.9
+     },
+     {
+      "year": "2023",
+      "value": 2.7
+     },
+     {
+      "year": "2024",
+      "value": 2.5
+     },
+     {
+      "year": "2025",
+      "value": 2.3
+     }
+    ]
+   },
+   {
+    "industry_code": "GP1CON",
+    "industry": "Construction",
+    "series_id": "ISUCONGP1CON31100",
+    "points": [
+     {
+      "year": "2017",
+      "value": 3.1
+     },
+     {
+      "year": "2018",
+      "value": 3.0
+     },
+     {
+      "year": "2019",
+      "value": 2.8
+     },
+     {
+      "year": "2020",
+      "value": 2.5
+     },
+     {
+      "year": "2021",
+      "value": 2.5
+     },
+     {
+      "year": "2022",
+      "value": 2.4
+     },
+     {
+      "year": "2023",
+      "value": 2.3
+     },
+     {
+      "year": "2024",
+      "value": 2.2
+     },
+     {
+      "year": "2025",
+      "value": 2.0
+     }
+    ]
+   },
+   {
+    "industry_code": "GP1MFG",
+    "industry": "Manufacturing",
+    "series_id": "ISUMFGGP1MFG31100",
+    "points": [
+     {
+      "year": "2017",
+      "value": 3.5
+     },
+     {
+      "year": "2018",
+      "value": 3.4
+     },
+     {
+      "year": "2019",
+      "value": 3.3
+     },
+     {
+      "year": "2020",
+      "value": 3.1
+     },
+     {
+      "year": "2021",
+      "value": 3.3
+     },
+     {
+      "year": "2022",
+      "value": 3.2
+     },
+     {
+      "year": "2023",
+      "value": 2.8
+     },
+     {
+      "year": "2024",
+      "value": 2.7
+     },
+     {
+      "year": "2025",
+      "value": 2.5
+     }
+    ]
+   },
+   {
+    "industry_code": "GP1NRM",
+    "industry": "Natural resources and mining",
+    "series_id": "ISUNRMGP1NRM31100",
+    "points": [
+     {
+      "year": "2017",
+      "value": 3.6
+     },
+     {
+      "year": "2018",
+      "value": 3.7
+     },
+     {
+      "year": "2019",
+      "value": 3.4
+     },
+     {
+      "year": "2020",
+      "value": 3.3
+     },
+     {
+      "year": "2021",
+      "value": 3.4
+     },
+     {
+      "year": "2022",
+      "value": 3.1
+     },
+     {
+      "year": "2023",
+      "value": 3.0
+     },
+     {
+      "year": "2024",
+      "value": 2.8
+     },
+     {
+      "year": "2025",
+      "value": 2.7
+     }
+    ]
+   },
+   {
+    "industry_code": "SP1AAA",
+    "industry": "Service-providing",
+    "series_id": "ISUSP1SP1AAA31100",
+    "points": [
+     {
+      "year": "2017",
+      "value": 2.7
+     },
+     {
+      "year": "2018",
+      "value": 2.7
+     },
+     {
+      "year": "2019",
+      "value": 2.6
+     },
+     {
+      "year": "2020",
+      "value": 2.7
+     },
+     {
+      "year": "2021",
+      "value": 2.6
+     },
+     {
+      "year": "2022",
+      "value": 2.7
+     },
+     {
+      "year": "2023",
+      "value": 2.4
+     },
+     {
+      "year": "2024",
+      "value": 2.3
+     },
+     {
+      "year": "2025",
+      "value": 2.2
+     }
+    ]
+   },
+   {
+    "industry_code": "SP1EHS",
+    "industry": "Educational and health services",
+    "series_id": "ISUEHSSP1EHS31100",
+    "points": [
+     {
+      "year": "2017",
+      "value": 3.8
+     },
+     {
+      "year": "2018",
+      "value": 3.7
+     },
+     {
+      "year": "2019",
+      "value": 3.6
+     },
+     {
+      "year": "2020",
+      "value": 5.0
+     },
+     {
+      "year": "2021",
+      "value": 4.0
+     },
+     {
+      "year": "2022",
+      "value": 4.2
+     },
+     {
+      "year": "2023",
+      "value": 3.4
+     },
+     {
+      "year": "2024",
+      "value": 3.2
+     },
+     {
+      "year": "2025",
+      "value": 3.0
+     }
+    ]
+   },
+   {
+    "industry_code": "SP1FIA",
+    "industry": "Finance, insurance, and real estate",
+    "series_id": "ISUFIASP1FIA31100",
+    "points": [
+     {
+      "year": "2017",
+      "value": 1.0
+     },
+     {
+      "year": "2018",
+      "value": 1.0
+     },
+     {
+      "year": "2019",
+      "value": 0.9
+     },
+     {
+      "year": "2020",
+      "value": 0.8
+     },
+     {
+      "year": "2021",
+      "value": 0.8
+     },
+     {
+      "year": "2022",
+      "value": 0.8
+     },
+     {
+      "year": "2023",
+      "value": 0.7
+     },
+     {
+      "year": "2024",
+      "value": 0.7
+     },
+     {
+      "year": "2025",
+      "value": 0.7
+     }
+    ]
+   },
+   {
+    "industry_code": "SP1INF",
+    "industry": "Information",
+    "series_id": "ISUINFSP1INF31100",
+    "points": [
+     {
+      "year": "2017",
+      "value": 1.3
+     },
+     {
+      "year": "2018",
+      "value": 1.3
+     },
+     {
+      "year": "2019",
+      "value": 1.2
+     },
+     {
+      "year": "2020",
+      "value": 0.8
+     },
+     {
+      "year": "2021",
+      "value": 0.7
+     },
+     {
+      "year": "2022",
+      "value": 1.0
+     },
+     {
+      "year": "2023",
+      "value": 1.0
+     },
+     {
+      "year": "2024",
+      "value": 0.7
+     },
+     {
+      "year": "2025",
+      "value": 0.8
+     }
+    ]
+   },
+   {
+    "industry_code": "SP1LEH",
+    "industry": "Leisure, entertainment, and hospitality",
+    "series_id": "ISULEHSP1LEH31100",
+    "points": [
+     {
+      "year": "2017",
+      "value": 3.4
+     },
+     {
+      "year": "2018",
+      "value": 3.3
+     },
+     {
+      "year": "2019",
+      "value": 3.3
+     },
+     {
+      "year": "2020",
+      "value": 2.7
+     },
+     {
+      "year": "2021",
+      "value": 2.9
+     },
+     {
+      "year": "2022",
+      "value": 2.9
+     },
+     {
+      "year": "2023",
+      "value": 2.9
+     },
+     {
+      "year": "2024",
+      "value": 2.8
+     },
+     {
+      "year": "2025",
+      "value": 2.8
+     }
+    ]
+   },
+   {
+    "industry_code": "SP1OTS",
+    "industry": "Other services (except public administration)",
+    "series_id": "ISUOTSSP1OTS31100",
+    "points": [
+     {
+      "year": "2017",
+      "value": 2.1
+     },
+     {
+      "year": "2018",
+      "value": 2.2
+     },
+     {
+      "year": "2019",
+      "value": 2.0
+     },
+     {
+      "year": "2020",
+      "value": 1.8
+     },
+     {
+      "year": "2021",
+      "value": 1.6
+     },
+     {
+      "year": "2022",
+      "value": 1.8
+     },
+     {
+      "year": "2023",
+      "value": 1.7
+     },
+     {
+      "year": "2024",
+      "value": 1.9
+     },
+     {
+      "year": "2025",
+      "value": 1.8
+     }
+    ]
+   },
+   {
+    "industry_code": "SP1PBS",
+    "industry": "Professional and business services",
+    "series_id": "ISUPBSSP1PBS31100",
+    "points": [
+     {
+      "year": "2017",
+      "value": 1.3
+     },
+     {
+      "year": "2018",
+      "value": 1.3
+     },
+     {
+      "year": "2019",
+      "value": 1.3
+     },
+     {
+      "year": "2020",
+      "value": 1.1
+     },
+     {
+      "year": "2021",
+      "value": 1.1
+     },
+     {
+      "year": "2022",
+      "value": 1.2
+     },
+     {
+      "year": "2023",
+      "value": 1.1
+     },
+     {
+      "year": "2024",
+      "value": 1.0
+     },
+     {
+      "year": "2025",
+      "value": 1.0
+     }
+    ]
+   },
+   {
+    "industry_code": "SP1TTU",
+    "industry": "Trade, transportation, and utilities",
+    "series_id": "ISUTTUSP1TTU31100",
+    "points": [
+     {
+      "year": "2017",
+      "value": 3.4
+     },
+     {
+      "year": "2018",
+      "value": 3.5
+     },
+     {
+      "year": "2019",
+      "value": 3.4
+     },
+     {
+      "year": "2020",
+      "value": 3.1
+     },
+     {
+      "year": "2021",
+      "value": 3.5
+     },
+     {
+      "year": "2022",
+      "value": 3.7
+     },
+     {
+      "year": "2023",
+      "value": 3.2
+     },
+     {
+      "year": "2024",
+      "value": 3.1
+     },
+     {
+      "year": "2025",
+      "value": 3.0
+     }
+    ]
+   }
+  ],
+  "latest_year": "2025",
+  "unit": "cases per 100 full-time equivalent workers"
+ }
 }
