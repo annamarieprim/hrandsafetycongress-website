@@ -22,7 +22,12 @@ jobs:
         with:
           python-version: "3.12"
       - name: Build lookup files from the Census Gazetteer
-        run: python3 scripts/prepared365/build_geo.py
+        id: build
+        continue-on-error: true
+        run: |
+          mkdir -p prepared365/geo
+          set -o pipefail
+          python3 scripts/prepared365/build_geo.py 2>&1 | tee prepared365/geo/_build.log
       - name: Commit
         run: |
           git config user.name "github-actions[bot]"
@@ -30,3 +35,6 @@ jobs:
           git add prepared365/geo
           git diff --cached --quiet || git commit -m "Prepared365: location data from Census Gazetteer"
           git pull --rebase -q origin "${{ github.ref_name }}" && git push -q origin "HEAD:${{ github.ref_name }}"
+      - name: Fail if the build failed
+        if: steps.build.outcome == 'failure'
+        run: exit 1

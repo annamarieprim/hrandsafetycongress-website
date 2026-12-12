@@ -120,7 +120,12 @@ def pnav(current):
 </div>
 <div class="pnav-panel" id="pn-loc" hidden>
 <div class="wrap pn-loc">
-<div><label for="pn-state">State or territory</label><select id="pn-state" data-state><option value="">Choose…</option></select></div>
+<div class="pn-locq"><form class="locq" data-locq role="search" aria-label="Find a location">
+<label for="pn-q">ZIP code, city or county</label>
+<div class="locq-row"><input type="search" id="pn-q" autocomplete="off" placeholder="e.g. 78701 or Austin, TX" maxlength="60"><button class="btn" type="submit">Go</button></div>
+<div class="locq-out" aria-live="polite"></div>
+</form></div>
+<div><label for="pn-state">Or choose a state</label><select id="pn-state" data-state><option value="">Choose…</option></select></div>
 <div><button class="btn ghost" type="button" data-geo>Use my location</button></div>
 <div><label for="pn-theme">Display</label><select id="pn-theme" data-theme-sel><option value="light">Light</option><option value="dark">Dark</option><option value="contrast">High contrast</option></select></div>
 <div><label class="toggle"><input type="checkbox" data-lowbw> Low-bandwidth mode</label></div>

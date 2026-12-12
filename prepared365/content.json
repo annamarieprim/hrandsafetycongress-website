@@ -1,4 +1,393 @@
 {
+ "states": {
+  "AL": {
+   "ema": {
+    "t": "Alabama Emergency Management Agency",
+    "u": "https://ema.alabama.gov/"
+   },
+   "r511": "https://algotraffic.com/"
+  },
+  "AK": {
+   "ema": {
+    "t": "Alaska Division of Homeland Security & Emergency Management",
+    "u": "https://ready.alaska.gov/"
+   },
+   "r511": "https://511.alaska.gov/"
+  },
+  "AZ": {
+   "ema": {
+    "t": "Arizona Department of Emergency and Military Affairs",
+    "u": "https://dema.az.gov/emergency-management"
+   },
+   "r511": "https://az511.gov/"
+  },
+  "AR": {
+   "ema": {
+    "t": "Arkansas Division of Emergency Management",
+    "u": "https://www.dps.arkansas.gov/emergency-management/adem/"
+   },
+   "r511": "https://www.idrivearkansas.com/"
+  },
+  "CA": {
+   "ema": {
+    "t": "California Governor's Office of Emergency Services",
+    "u": "https://www.caloes.ca.gov/"
+   },
+   "r511": "https://quickmap.dot.ca.gov/"
+  },
+  "CO": {
+   "ema": {
+    "t": "Colorado Division of Homeland Security & Emergency Management",
+    "u": "https://dhsem.colorado.gov/"
+   },
+   "r511": "https://www.cotrip.org/"
+  },
+  "CT": {
+   "ema": {
+    "t": "Connecticut Division of Emergency Management & Homeland Security",
+    "u": "https://portal.ct.gov/demhs"
+   },
+   "r511": "https://ctroads.org/"
+  },
+  "DE": {
+   "ema": {
+    "t": "Delaware Emergency Management Agency",
+    "u": "https://dema.delaware.gov/"
+   },
+   "r511": "https://deldot.gov/map/"
+  },
+  "DC": {
+   "ema": {
+    "t": "DC Homeland Security & Emergency Management Agency",
+    "u": "https://hsema.dc.gov/"
+   },
+   "r511": "https://ddot.dc.gov/"
+  },
+  "FL": {
+   "ema": {
+    "t": "Florida Division of Emergency Management",
+    "u": "https://www.floridadisaster.org/"
+   },
+   "r511": "https://fl511.com/"
+  },
+  "GA": {
+   "ema": {
+    "t": "Georgia Emergency Management & Homeland Security Agency",
+    "u": "https://gema.georgia.gov/"
+   },
+   "r511": "https://511ga.org/"
+  },
+  "HI": {
+   "ema": {
+    "t": "Hawaii Emergency Management Agency",
+    "u": "https://dod.hawaii.gov/hiema/"
+   },
+   "r511": "https://hidot.hawaii.gov/highways/"
+  },
+  "ID": {
+   "ema": {
+    "t": "Idaho Office of Emergency Management",
+    "u": "https://ioem.idaho.gov/"
+   },
+   "r511": "https://511.idaho.gov/"
+  },
+  "IL": {
+   "ema": {
+    "t": "Illinois Emergency Management Agency",
+    "u": "https://iemma.illinois.gov/"
+   },
+   "r511": "https://www.gettingaroundillinois.com/"
+  },
+  "IN": {
+   "ema": {
+    "t": "Indiana Department of Homeland Security",
+    "u": "https://www.in.gov/dhs/"
+   },
+   "r511": "https://511in.org/"
+  },
+  "IA": {
+   "ema": {
+    "t": "Iowa Department of Homeland Security & Emergency Management",
+    "u": "https://homelandsecurity.iowa.gov/"
+   },
+   "r511": "https://511ia.org/"
+  },
+  "KS": {
+   "ema": {
+    "t": "Kansas Division of Emergency Management",
+    "u": "https://www.kansastag.gov/203/Emergency-Management"
+   },
+   "r511": "https://www.kandrive.gov/"
+  },
+  "KY": {
+   "ema": {
+    "t": "Kentucky Emergency Management",
+    "u": "https://kyem.ky.gov/"
+   },
+   "r511": "https://goky.ky.gov/"
+  },
+  "LA": {
+   "ema": {
+    "t": "Louisiana Governor's Office of Homeland Security & Emergency Preparedness",
+    "u": "https://gohsep.la.gov/"
+   },
+   "r511": "https://511la.org/"
+  },
+  "ME": {
+   "ema": {
+    "t": "Maine Emergency Management Agency",
+    "u": "https://www.maine.gov/mema/"
+   },
+   "r511": "https://newengland511.org/"
+  },
+  "MD": {
+   "ema": {
+    "t": "Maryland Department of Emergency Management",
+    "u": "https://mdem.maryland.gov/"
+   },
+   "r511": "https://chart.maryland.gov/"
+  },
+  "MA": {
+   "ema": {
+    "t": "Massachusetts Emergency Management Agency",
+    "u": "https://www.mass.gov/orgs/massachusetts-emergency-management-agency"
+   },
+   "r511": "https://mass511.com/"
+  },
+  "MI": {
+   "ema": {
+    "t": "Michigan State Police Emergency Management & Homeland Security",
+    "u": "https://www.michigan.gov/msp/divisions/emhsd"
+   },
+   "r511": "https://mdotjboss.state.mi.us/MiDrive/map"
+  },
+  "MN": {
+   "ema": {
+    "t": "Minnesota Homeland Security & Emergency Management",
+    "u": "https://dps.mn.gov/divisions/hsem"
+   },
+   "r511": "https://511mn.org/"
+  },
+  "MS": {
+   "ema": {
+    "t": "Mississippi Emergency Management Agency",
+    "u": "https://www.msema.org/"
+   },
+   "r511": "https://www.mdottraffic.com/"
+  },
+  "MO": {
+   "ema": {
+    "t": "Missouri State Emergency Management Agency",
+    "u": "https://sema.dps.mo.gov/"
+   },
+   "r511": "https://traveler.modot.org/map/"
+  },
+  "MT": {
+   "ema": {
+    "t": "Montana Disaster & Emergency Services",
+    "u": "https://des.mt.gov/"
+   },
+   "r511": "https://www.511mt.net/"
+  },
+  "NE": {
+   "ema": {
+    "t": "Nebraska Emergency Management Agency",
+    "u": "https://nema.nebraska.gov/"
+   },
+   "r511": "https://511.nebraska.gov/"
+  },
+  "NV": {
+   "ema": {
+    "t": "Nevada Division of Emergency Management",
+    "u": "https://oem.nv.gov/"
+   },
+   "r511": "https://www.nvroads.com/"
+  },
+  "NH": {
+   "ema": {
+    "t": "New Hampshire Homeland Security & Emergency Management",
+    "u": "https://www.nh.gov/safety/divisions/hsem/"
+   },
+   "r511": "https://newengland511.org/"
+  },
+  "NJ": {
+   "ema": {
+    "t": "New Jersey Office of Emergency Management",
+    "u": "https://www.nj.gov/njoem/"
+   },
+   "r511": "https://511nj.org/"
+  },
+  "NM": {
+   "ema": {
+    "t": "New Mexico Department of Homeland Security & Emergency Management",
+    "u": "https://www.dhsem.nm.gov/"
+   },
+   "r511": "https://nmroads.com/"
+  },
+  "NY": {
+   "ema": {
+    "t": "New York State Division of Homeland Security & Emergency Services",
+    "u": "https://www.dhses.ny.gov/"
+   },
+   "r511": "https://511ny.org/"
+  },
+  "NC": {
+   "ema": {
+    "t": "North Carolina Emergency Management",
+    "u": "https://www.ncdps.gov/our-organization/emergency-management"
+   },
+   "r511": "https://drivenc.gov/"
+  },
+  "ND": {
+   "ema": {
+    "t": "North Dakota Department of Emergency Services",
+    "u": "https://www.des.nd.gov/"
+   },
+   "r511": "https://travelfiles.dot.nd.gov/"
+  },
+  "OH": {
+   "ema": {
+    "t": "Ohio Emergency Management Agency",
+    "u": "https://ema.ohio.gov/"
+   },
+   "r511": "https://ohgo.com/"
+  },
+  "OK": {
+   "ema": {
+    "t": "Oklahoma Department of Emergency Management",
+    "u": "https://oklahoma.gov/oem.html"
+   },
+   "r511": "https://oktraffic.org/"
+  },
+  "OR": {
+   "ema": {
+    "t": "Oregon Department of Emergency Management",
+    "u": "https://www.oregon.gov/oem/"
+   },
+   "r511": "https://tripcheck.com/"
+  },
+  "PA": {
+   "ema": {
+    "t": "Pennsylvania Emergency Management Agency",
+    "u": "https://www.pema.pa.gov/"
+   },
+   "r511": "https://www.511pa.com/"
+  },
+  "RI": {
+   "ema": {
+    "t": "Rhode Island Emergency Management Agency",
+    "u": "https://riema.ri.gov/"
+   },
+   "r511": "https://www.dot.ri.gov/travel/"
+  },
+  "SC": {
+   "ema": {
+    "t": "South Carolina Emergency Management Division",
+    "u": "https://www.scemd.org/"
+   },
+   "r511": "https://www.511sc.org/"
+  },
+  "SD": {
+   "ema": {
+    "t": "South Dakota Office of Emergency Management",
+    "u": "https://dps.sd.gov/emergency-services"
+   },
+   "r511": "https://sd511.org/"
+  },
+  "TN": {
+   "ema": {
+    "t": "Tennessee Emergency Management Agency",
+    "u": "https://www.tn.gov/tema.html"
+   },
+   "r511": "https://smartway.tn.gov/"
+  },
+  "TX": {
+   "ema": {
+    "t": "Texas Division of Emergency Management",
+    "u": "https://tdem.texas.gov/"
+   },
+   "r511": "https://drivetexas.org/"
+  },
+  "UT": {
+   "ema": {
+    "t": "Utah Division of Emergency Management",
+    "u": "https://dem.utah.gov/"
+   },
+   "r511": "https://udottraffic.utah.gov/"
+  },
+  "VT": {
+   "ema": {
+    "t": "Vermont Emergency Management",
+    "u": "https://vem.vermont.gov/"
+   },
+   "r511": "https://newengland511.org/"
+  },
+  "VA": {
+   "ema": {
+    "t": "Virginia Department of Emergency Management",
+    "u": "https://www.vaemergency.gov/"
+   },
+   "r511": "https://511.vdot.virginia.gov/"
+  },
+  "WA": {
+   "ema": {
+    "t": "Washington Emergency Management Division",
+    "u": "https://mil.wa.gov/emergency-management-division"
+   },
+   "r511": "https://wsdot.com/travel/real-time/map/"
+  },
+  "WV": {
+   "ema": {
+    "t": "West Virginia Emergency Management Division",
+    "u": "https://emd.wv.gov/"
+   },
+   "r511": "https://wv511.org/"
+  },
+  "WI": {
+   "ema": {
+    "t": "Wisconsin Emergency Management",
+    "u": "https://wem.wi.gov/"
+   },
+   "r511": "https://511wi.gov/"
+  },
+  "WY": {
+   "ema": {
+    "t": "Wyoming Office of Homeland Security",
+    "u": "https://hls.wyo.gov/"
+   },
+   "r511": "https://map.wyoroad.info/"
+  },
+  "AS": {
+   "ema": {
+    "t": "American Samoa Department of Homeland Security",
+    "u": "https://www.asdhs.as.gov/"
+   }
+  },
+  "GU": {
+   "ema": {
+    "t": "Guam Homeland Security / Office of Civil Defense",
+    "u": "https://ghs.guam.gov/"
+   }
+  },
+  "MP": {
+   "ema": {
+    "t": "CNMI Homeland Security & Emergency Management",
+    "u": "https://www.cnmihsem.gov.mp/"
+   }
+  },
+  "PR": {
+   "ema": {
+    "t": "Puerto Rico Emergency Management Bureau",
+    "u": "https://www.prema.pr.gov/"
+   }
+  },
+  "VI": {
+   "ema": {
+    "t": "U.S. Virgin Islands Territorial Emergency Management Agency",
+    "u": "https://vitema.vi.gov/"
+   }
+  }
+ },
  "nav": [
   {
    "id": "prepare",
@@ -83,7 +472,7 @@
    "id": "local",
    "title": "Local Conditions",
    "url": "/prepared365/local/",
-   "desc": "Live alerts, the forecast and earthquakes for your area.",
+   "desc": "Live alerts, the forecast, earthquakes, roads and your state agency for your area.",
    "subs": [
     {
      "t": "Alerts",
@@ -98,46 +487,16 @@
      "a": "earthquakes"
     },
     {
+     "t": "Roads & travel",
+     "a": "travel"
+    },
+    {
      "t": "Air quality",
-     "a": "air-quality",
-     "planned": true,
-     "d": "EPA AirNow air quality readings for your area."
+     "a": "air-quality"
     },
     {
-     "t": "Transportation",
-     "a": "transportation",
-     "planned": true,
-     "d": "Road closures and travel conditions from state 511 and transportation agencies."
-    },
-    {
-     "t": "Utilities",
-     "a": "utilities",
-     "planned": true,
-     "d": "Power, water and gas outage information through utility partners."
-    },
-    {
-     "t": "School closures",
-     "a": "schools",
-     "planned": true,
-     "d": "School closures and delays from districts and official sources."
-    },
-    {
-     "t": "Local emergency contacts",
-     "a": "local-contacts",
-     "planned": true,
-     "d": "Verified local emergency management, police and fire non-emergency numbers."
-    },
-    {
-     "t": "Community updates",
-     "a": "community",
-     "planned": true,
-     "d": "Official updates from local agencies and community organizations."
-    },
-    {
-     "t": "Local media",
-     "a": "local-media",
-     "planned": true,
-     "d": "Links to local broadcast and radio stations that carry emergency information."
+     "t": "Your state agency",
+     "a": "state-agency"
     }
    ],
    "tier": "secondary"
@@ -170,9 +529,7 @@
     },
     {
      "t": "State emergency management",
-     "a": "state-ema",
-     "planned": true,
-     "d": "Official emergency management links for every state and territory."
+     "a": "state-ema"
     }
    ],
    "tier": "secondary"
@@ -181,7 +538,7 @@
    "id": "learn",
    "title": "Learn",
    "url": "/prepared365/learn/",
-   "desc": "The hazard library A–K, how we source information and what's coming next.",
+   "desc": "The hazard library A–K and how we source and check our information.",
    "subs": [
     {
      "t": "Hazard library A–K",
@@ -190,16 +547,6 @@
     {
      "t": "About & sources",
      "a": "about"
-    },
-    {
-     "t": "Coming soon",
-     "a": "planned"
-    },
-    {
-     "t": "Learning Center",
-     "a": "learning-center",
-     "planned": true,
-     "d": "A page per hazard, built from official guidance."
     }
    ],
    "tier": "secondary"

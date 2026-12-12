@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Local Conditions | Prepared365 | HR + Safety Congress™</title>
-<meta name="description" content="Prepared365 Local Conditions: Live alerts, the forecast and earthquakes for your area.">
+<meta name="description" content="Prepared365 Local Conditions: Live alerts, the forecast, earthquakes, roads and your state agency for your area.">
 <link rel="canonical" href="https://hrandsafetycongress.com/prepared365/local/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="HR + Safety Congress™">
@@ -68,7 +68,12 @@ if(!l){var a=document.createElement('link');a.rel='stylesheet';a.href='https://f
 </div>
 <div class="pnav-panel" id="pn-loc" hidden>
 <div class="wrap pn-loc">
-<div><label for="pn-state">State or territory</label><select id="pn-state" data-state><option value="">Choose…</option></select></div>
+<div class="pn-locq"><form class="locq" data-locq role="search" aria-label="Find a location">
+<label for="pn-q">ZIP code, city or county</label>
+<div class="locq-row"><input type="search" id="pn-q" autocomplete="off" placeholder="e.g. 78701 or Austin, TX" maxlength="60"><button class="btn" type="submit">Go</button></div>
+<div class="locq-out" aria-live="polite"></div>
+</form></div>
+<div><label for="pn-state">Or choose a state</label><select id="pn-state" data-state><option value="">Choose…</option></select></div>
 <div><button class="btn ghost" type="button" data-geo>Use my location</button></div>
 <div><label for="pn-theme">Display</label><select id="pn-theme" data-theme-sel><option value="light">Light</option><option value="dark">Dark</option><option value="contrast">High contrast</option></select></div>
 <div><label class="toggle"><input type="checkbox" data-lowbw> Low-bandwidth mode</label></div>
@@ -76,7 +81,7 @@ if(!l){var a=document.createElement('link');a.rel='stylesheet';a.href='https://f
 </div>
 </div>
 <div class="pnav-panel" id="pn-menu" hidden>
-<div class="wrap"><ul class="pn-groups"><li class="pn-group"><ul class="pn-menu pn-primary"><li><a href="/prepared365/prepare/"><b>Prepare</b><span>Build your kit, make a plan and follow 365 Days of Preparedness.</span></a></li><li><a href="/prepared365/respond/"><b>Respond</b><span>Quick cards for what to do right now, from official guidance.</span></a></li><li><a href="/prepared365/recover/"><b>Recover</b><span>Apply for assistance, find support and rebuild after a disaster.</span></a></li></ul></li><li class="pn-group"><ul class="pn-menu pn-secondary"><li><a href="/prepared365/local/" aria-current="page"><b>Local Conditions</b><span>Live alerts, the forecast and earthquakes for your area.</span></a></li><li><a href="/prepared365/get-help/"><b>Get Help</b><span>911, crisis lines and national help lines you can call, text or chat.</span></a></li><li><a href="/prepared365/learn/"><b>Learn</b><span>The hazard library A–K, how we source information and what&#x27;s coming next.</span></a></li></ul></li><li class="pn-group"><ul class="pn-menu"><li><a href="/prepared365/"><b>Dashboard</b><span>Back to “What do you need today?”</span></a></li></ul></li></ul></div>
+<div class="wrap"><ul class="pn-groups"><li class="pn-group"><ul class="pn-menu pn-primary"><li><a href="/prepared365/prepare/"><b>Prepare</b><span>Build your kit, make a plan and follow 365 Days of Preparedness.</span></a></li><li><a href="/prepared365/respond/"><b>Respond</b><span>Quick cards for what to do right now, from official guidance.</span></a></li><li><a href="/prepared365/recover/"><b>Recover</b><span>Apply for assistance, find support and rebuild after a disaster.</span></a></li></ul></li><li class="pn-group"><ul class="pn-menu pn-secondary"><li><a href="/prepared365/local/" aria-current="page"><b>Local Conditions</b><span>Live alerts, the forecast, earthquakes, roads and your state agency for your area.</span></a></li><li><a href="/prepared365/get-help/"><b>Get Help</b><span>911, crisis lines and national help lines you can call, text or chat.</span></a></li><li><a href="/prepared365/learn/"><b>Learn</b><span>The hazard library A–K and how we source and check our information.</span></a></li></ul></li><li class="pn-group"><ul class="pn-menu"><li><a href="/prepared365/"><b>Dashboard</b><span>Back to “What do you need today?”</span></a></li></ul></li></ul></div>
 </div>
 </nav>
 <main id="main">
@@ -85,8 +90,8 @@ if(!l){var a=document.createElement('link');a.rel='stylesheet';a.href='https://f
 <a class="back" href="/prepared365/">← All topics</a>
 <p class="eyebrow">Prepared365</p>
 <h1 id="pt-h">Local Conditions</h1>
-<p class="lede">Live alerts, the forecast and earthquakes for your area.</p>
-<nav class="subnav" aria-label="Local Conditions topics"><a class="chip" href="#alerts" data-sub="alerts">Alerts</a><a class="chip" href="#forecast" data-sub="forecast">Forecast</a><a class="chip" href="#earthquakes" data-sub="earthquakes">Earthquakes</a><a class="chip planned" href="#air-quality" title="Coming soon">Air quality <small>Soon</small></a><a class="chip planned" href="#transportation" title="Coming soon">Transportation <small>Soon</small></a><a class="chip planned" href="#utilities" title="Coming soon">Utilities <small>Soon</small></a><a class="chip planned" href="#schools" title="Coming soon">School closures <small>Soon</small></a><a class="chip planned" href="#local-contacts" title="Coming soon">Local emergency contacts <small>Soon</small></a><a class="chip planned" href="#community" title="Coming soon">Community updates <small>Soon</small></a><a class="chip planned" href="#local-media" title="Coming soon">Local media <small>Soon</small></a></nav>
+<p class="lede">Live alerts, the forecast, earthquakes, roads and your state agency for your area.</p>
+<nav class="subnav" aria-label="Local Conditions topics"><a class="chip" href="#alerts" data-sub="alerts">Alerts</a><a class="chip" href="#forecast" data-sub="forecast">Forecast</a><a class="chip" href="#earthquakes" data-sub="earthquakes">Earthquakes</a><a class="chip" href="#travel" data-sub="travel">Roads &amp; travel</a><a class="chip" href="#air-quality" data-sub="air-quality">Air quality</a><a class="chip" href="#state-agency" data-sub="state-agency">Your state agency</a></nav>
 </div>
 </section>
 <section class="blk" id="alerts" aria-labelledby="h-alerts">
@@ -94,6 +99,11 @@ if(!l){var a=document.createElement('link');a.rel='stylesheet';a.href='https://f
 <h2 id="h-alerts">Alert Center</h2>
 <p class="lede">Active alerts issued by the National Weather Service for your state or location, shown exactly as issued. Always follow instructions from local officials. Prepared365 does not issue alerts or evacuation orders.</p>
 <div class="loc-row noprint">
+<form class="locq" data-locq role="search" aria-label="Find a location">
+<label for="lc-q">ZIP code, city or county</label>
+<div class="locq-row"><input type="search" id="lc-q" autocomplete="off" placeholder="e.g. 78701 or Austin, TX" maxlength="60"><button class="btn" type="submit">Go</button></div>
+<div class="locq-out" aria-live="polite"></div>
+</form>
 <div><label for="lc-state">State or territory</label><select id="lc-state" data-state><option value="">Choose…</option></select></div>
 <div><button class="btn ghost" type="button" data-geo>Use my location</button></div>
 <p class="src" data-geo-msg>Your location stays in this browser. It is only sent to the National Weather Service and USGS to look up alerts and conditions.</p>
@@ -120,11 +130,15 @@ if(!l){var a=document.createElement('link');a.rel='stylesheet';a.href='https://f
 </div>
 </section>
 
-<section class="blk" id="coming" aria-labelledby="h-coming">
+<section class="blk" id="your-area" aria-labelledby="h-area">
 <div class="wrap">
-<h2 id="h-coming">Coming soon</h2>
-<p class="lede">We’re working on adding these for your area. Until then, your local emergency management office and local news are the best sources.</p>
-<ul class="planned"><li id="air-quality"><b>Air quality</b>EPA AirNow air quality readings for your area.</li><li id="transportation"><b>Transportation</b>Road closures and travel conditions from state 511 and transportation agencies.</li><li id="utilities"><b>Utilities</b>Power, water and gas outage information through utility partners.</li><li id="schools"><b>School closures</b>School closures and delays from districts and official sources.</li><li id="local-contacts"><b>Local emergency contacts</b>Verified local emergency management, police and fire non-emergency numbers.</li><li id="community"><b>Community updates</b>Official updates from local agencies and community organizations.</li><li id="local-media"><b>Local media</b>Links to local broadcast and radio stations that carry emergency information.</li></ul>
+<h2 id="h-area">Roads, air and your state agency</h2>
+<p class="lede" data-area-lede>Official sources for the state you choose. Prepared365 links to them; it doesn't change or summarize what they say.</p>
+<div class="grid g3">
+<div class="card" id="travel"><h3>Roads &amp; travel</h3><div data-area="travel"><p class="src" style="margin:0">Choose a state or search for a place to see official road conditions.</p></div></div>
+<div class="card" id="air-quality"><h3>Air quality</h3><div data-area="air"></div></div>
+<div class="card" id="state-agency"><h3>Your state emergency management agency</h3><div data-area="ema"><p class="src" style="margin:0">Choose a state or search for a place to see your state agency.</p></div></div>
+</div>
 </div>
 </section>
 
