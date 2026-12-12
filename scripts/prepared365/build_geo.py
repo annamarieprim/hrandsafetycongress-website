@@ -39,9 +39,23 @@ def fetch(kind):
     raise SystemExit(f"Could not download Gazetteer {kind}")
 
 
+def col(r, *names):
+    """Find a column whatever its exact case or suffix (the Census renames them now and then)."""
+    for n in names:
+        for k in r:
+            if k.upper() == n:
+                return r[k]
+    for n in names:
+        for k in r:
+            if k.upper().startswith(n):
+                return r[k]
+    raise KeyError(f"{names} not in {list(r)}")
+
+
 def rows(text):
     lines = text.splitlines()
-    head = [h.strip() for h in lines[0].split("\t")]
+    head = [h.strip().lstrip("\ufeff") for h in lines[0].split("\t")]
+    print("  columns:", head)
     for ln in lines[1:]:
         if ln.strip():
             yield dict(zip(head, [c.strip() for c in ln.split("\t")]))
@@ -56,10 +70,10 @@ def main():
     y, url, text = fetch("zcta")
     shards = {}
     for r in rows(text):
-        z = r.get("GEOID", "")
+        z = col(r, "GEOID")
         if len(z) != 5:
             continue
-        shards.setdefault(z[:2], {})[z] = [round(float(r["INTPTLAT"]), 4), round(float(r["INTPTLONG"]), 4)]
+        shards.setdefault(z[:2], {})[z] = [round(float(col(r, "INTPTLAT", "LAT")), 4), round(float(col(r, "INTPTLONG", "INTPTLON", "LON")), 4)]
     (OUT / "zip").mkdir(exist_ok=True)
     for k, v in shards.items():
         (OUT / "zip" / f"{k}.json").write_text(json.dumps(v, separators=(",", ":")))
@@ -76,15 +90,16 @@ def main():
     y, url, text = fetch("place")
     n = 0
     for r in rows(text):
-        name = SUFFIX.sub("", r.get("NAME", "")).strip()
-        kind = "cdp" if r.get("NAME", "").endswith(" CDP") else "place"
-        add(name, r.get("USPS", ""), r["INTPTLAT"], r["INTPTLONG"], kind); n += 1
+        raw = col(r, "NAME")
+        name = SUFFIX.sub("", raw).strip()
+        kind = "cdp" if raw.endswith(" CDP") else "place"
+        add(name, col(r, "USPS", "STATE"), col(r, "INTPTLAT", "LAT"), col(r, "INTPTLONG", "INTPTLON", "LON"), kind); n += 1
     meta["files"]["place"] = {"vintage": y, "url": url, "count": n}
 
     y, url, text = fetch("counties")
     n = 0
     for r in rows(text):
-        add(r.get("NAME", ""), r.get("USPS", ""), r["INTPTLAT"], r["INTPTLONG"], "county"); n += 1
+        add(col(r, "NAME"), col(r, "USPS", "STATE"), col(r, "INTPTLAT", "LAT"), col(r, "INTPTLONG", "INTPTLON", "LON"), "county"); n += 1
     meta["files"]["counties"] = {"vintage": y, "url": url, "count": n}
 
     (OUT / "place").mkdir(exist_ok=True)
