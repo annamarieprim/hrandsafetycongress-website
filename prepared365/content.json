@@ -242,23 +242,6 @@
    "cat": "work"
   },
   {
-   "id": "redcross",
-   "name": "American Red Cross",
-   "primary": "1-800-733-2767",
-   "how": [
-    {
-     "k": "call",
-     "v": "18007332767"
-    }
-   ],
-   "note": "1-800-RED-CROSS. Shelters, disaster relief and help finding family after a disaster.",
-   "src": {
-    "t": "American Red Cross: get help",
-    "u": "https://www.redcross.org/get-help.html"
-   },
-   "cat": "recover"
-  },
-  {
    "id": "211",
    "name": "211",
    "primary": "211",
@@ -608,10 +591,6 @@
     {
      "t": "OSHA: medical and first aid",
      "u": "https://www.osha.gov/medical-first-aid"
-    },
-    {
-     "t": "American Red Cross: classes",
-     "u": "https://www.redcross.org/take-a-class"
     }
    ]
   },
@@ -864,10 +843,6 @@
   {
    "t": "SBA: disaster loans",
    "u": "https://www.sba.gov/funding-programs/disaster-assistance"
-  },
-  {
-   "t": "American Red Cross: get help",
-   "u": "https://www.redcross.org/get-help.html"
   },
   {
    "t": "SAMHSA: Disaster Distress Helpline",
