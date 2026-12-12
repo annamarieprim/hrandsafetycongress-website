@@ -582,6 +582,27 @@
     if ((t = $('[data-tile="get-help"]'))) t.textContent = '911 and ' + (C.contacts.length - 1) + ' national help lines';
     if ((t = $('[data-tile="recover"]'))) t.textContent = C.recover.length + ' official assistance and support resources';
     if ((t = $('[data-tile="learn"]'))) t.textContent = C.hazards.length + ' hazard categories, A–K';
+    if ($('[data-now-day]')) {
+      var nd = new Date(), nm = C.calendar[nd.getMonth()], ntip = (nm.days || [])[nd.getDate() - 1];
+      $('[data-now-m]').textContent = nm.m.slice(0, 3).toUpperCase();
+      $('[data-now-d]').textContent = nd.getDate();
+      $('[data-now-theme]').innerHTML = '<span class="n">365</span> ' + esc(nm.m) + ': ' + esc(nm.theme);
+      if (ntip) {
+        $('[data-now-tip]').textContent = ntip.t;
+        $('[data-now-src]').innerHTML = 'Source: ' + srcLink(ntip.s);
+        var tm = new Date(nd.getTime() + 864e5), tmm = C.calendar[tm.getMonth()], tt = (tmm.days || [])[tm.getDate() - 1];
+        if (tt) $('[data-now-next]').innerHTML = '<b>Tomorrow:</b> ' + esc(tt.t);
+        $('[data-now-more]').setAttribute('href', BASE + 'prepare/#tip-' + (nd.getMonth() + 1) + '-' + nd.getDate());
+        $('[data-now-more]').textContent = 'See every day in ' + nm.m;
+      }
+      var pick = ['911', '988', 'poison', 'ddh', '211', 'dv'];
+      $('[data-now-lines]').innerHTML = pick.map(function (id) {
+        var c = C.contacts.filter(function (x) { return x.id === id; })[0]; if (!c) return '';
+        var call = (c.how.filter(function (h) { return h.k === 'call'; })[0] || {}).v;
+        var label = id === '988' ? 'Call or text 988' : c.primary;
+        return '<li><a class="line' + (id === '911' ? ' l911' : '') + '" href="tel:' + esc(call) + '"><b>' + esc(label) + '</b><span>' + esc(id === '911' ? 'Emergency: police, fire, medical' : id === '211' ? 'Local help: food, housing, utilities' : c.name) + '</span></a></li>';
+      }).join('');
+    }
     var mEl = $('[data-d365-month]');
     if (mEl) {
       var now = new Date().getMonth(), m = C.calendar[now];
