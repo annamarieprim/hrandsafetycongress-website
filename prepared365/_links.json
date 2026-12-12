@@ -1,5 +1,5 @@
 {
- "checked": "2026-12-12T19:43Z",
+ "checked": "2026-12-12T19:45Z",
  "total": 211,
  "ok": 161,
  "blocked": 50,
@@ -845,7 +845,7 @@
    "result": "ok"
   },
   {
-   "url": "https://www.kansastag.gov/203/Emergency-Management",
+   "url": "https://www.kansastag.gov/",
    "status": 403,
    "result": "blocked"
   },
