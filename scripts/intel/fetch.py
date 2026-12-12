@@ -107,7 +107,8 @@ def fema():
         by_state_year.setdefault(x['state'], {}); by_state_year[x['state']][y] = by_state_year[x['state']].get(y, 0) + 1
         by_type_year.setdefault(x['incident'], {}); by_type_year[x['incident']][y] = by_type_year[x['incident']].get(y, 0) + 1
     return ({'declarations_by_year': by_year, 'by_state_year': by_state_year, 'by_incident_year': by_type_year,
-             'latest': d[:15], 'first_date': d[-1]['date'], 'last_date': d[0]['date']},
+             'latest': d[:15], 'first_date': d[-1]['date'], 'last_date': d[0]['date'],
+             'all': [[x['date'], x['state'], x['incident'], x['type']] for x in d]},
             {'reporting_period': f"Declarations dated {d[-1]['date']} to {d[0]['date']}"})
 
 # ---------------------------------------------------------------- CISA KEV
@@ -138,7 +139,10 @@ def fedreg():
     for slug, short in FR_AGENCIES.items():
         q = [('per_page', '8'), ('order', 'newest'), ('conditions[agencies][]', slug)] + \
             [('fields[]', f) for f in ('title', 'type', 'publication_date', 'html_url', 'document_number', 'abstract', 'agencies')]
-        j = jget('https://www.federalregister.gov/api/v1/documents.json?' + urllib.parse.urlencode(q))
+        try:
+            j = jget('https://www.federalregister.gov/api/v1/documents.json?' + urllib.parse.urlencode(q), tries=1)
+        except Exception as e:
+            log(f'  Federal Register: {short} skipped ({e})'); continue
         for r in j.get('results', []):
             it = items.setdefault(r['document_number'], {'id': r['document_number'], 'title': r['title'], 'type': r['type'],
                  'date': r['publication_date'], 'url': r['html_url'], 'abstract': (r.get('abstract') or '')[:400], 'agencies': []})
@@ -147,9 +151,11 @@ def fedreg():
         for y in range(NOW.year - 5, NOW.year + 1):
             q2 = [('per_page', '1'), ('conditions[agencies][]', slug),
                   ('conditions[publication_date][gte]', f'{y}-01-01'), ('conditions[publication_date][lte]', f'{y}-12-31')]
-            c = jget('https://www.federalregister.gov/api/v1/documents.json?' + urllib.parse.urlencode(q2)).get('count', 0)
+            try: c = jget('https://www.federalregister.gov/api/v1/documents.json?' + urllib.parse.urlencode(q2), tries=1).get('count', 0)
+            except Exception as e: log(f'  Federal Register count {short} {y}: {e}'); continue
             counts.setdefault(short, {})[str(y)] = c
     lst = sorted(items.values(), key=lambda x: x['date'], reverse=True)[:30]
+    if not lst: raise RuntimeError('no documents returned for any agency')
     return ({'documents': lst, 'count_by_agency_year': counts},
             {'reporting_period': f"Published through {lst[0]['date'] if lst else 'n/a'}; {NOW.year} counts are year to date"})
 
@@ -162,7 +168,8 @@ def bls_api(series, years=10):
         if BLS_KEY: body['registrationkey'] = BLS_KEY
         j = json.loads(http(url, data=json.dumps(body).encode(), headers={'Content-Type': 'application/json'}))
         if j.get('status') != 'REQUEST_SUCCEEDED': raise RuntimeError('BLS: ' + '; '.join(j.get('message', [])))
-        for m in j.get('message', []): log('  BLS note:', m)
+        notes = [m for m in j.get('message', []) if 'No Data Available' not in m]
+        for m in notes[:10]: log('  BLS note:', m)
         for s in j['Results']['series']:
             pts = []
             for p in s['data']:
@@ -207,7 +214,7 @@ def bls_lookup(survey, want, probe=None):
     return found, header
 
 def cfoi():
-    sids = {'US': 'FAU00X00000080N00'}
+    sids = {'US': 'FAU00X00000080N00', 'US_FW': 'FWU00X00000080N00'}
     sids.update({st: f'FAU00X00000080S{f}' for f, st in STATES.items()})
     cache = os.path.join(OUT, '_bls_series.json')
     known = json.load(open(cache)) if os.path.exists(cache) else {}
@@ -221,8 +228,12 @@ def cfoi():
     series = {inv[s]: [{'year': p['year'], 'value': p['value'], 'preliminary': p['preliminary']} for p in pts if p['period'] == 'A01'] for s, pts in d.items()}
     series = {k: v for k, v in series.items() if v}
     if 'US' not in series: raise RuntimeError('national CFOI series returned no data')
+    hist = series.pop('US_FW', None)
+    if hist:  # 2011-2022 from the earlier CFOI series; never overlaps or replaces FA years
+        have = {p['year'] for p in series['US']}
+        series['US'] = sorted([dict(p, series='FW') for p in hist if p['year'] not in have] + series['US'], key=lambda p: p['year'])
     latest = series['US'][-1]['year']
-    by_state = {k: next((p['value'] for p in v if p['year'] == latest), None) for k, v in series.items() if k not in ('US', 'VIOLENCE')}
+    by_state = {k: next((p['value'] for p in v if p['year'] == latest), None) for k, v in series.items() if k not in ('US', 'VIOLENCE', 'US_FW')}
     return ({'us': series['US'], 'violence': series.get('VIOLENCE'), 'violence_series': known.get('cfoi_violence'),
              'by_state_latest': by_state, 'latest_year': latest, 'series_ids': sids},
             {'reporting_period': f'Calendar years through {latest}', 'status_note': 'CFOI data are released each December and are final for the year shown unless BLS notes a revision.'})
@@ -245,9 +256,9 @@ def soii():
         return None
     d_code = pick(dt, 'data_type_code', 'data_type_text', r'^rate of injur(y|ies) and illness(es)? cases per 100 full-time workers$') or pick(dt, 'data_type_code', 'data_type_text', r'rate.*injur.*illness.*per 100')
     c_code = pick(ct, 'case_type_code', 'case_type_text', r'^total recordable cases$')
-    a_code = pick(ar, 'area_code', 'area_text', r'^all u\.?s\.?|^united states|^national')
+    a_code = pick(ar, 'area_code', 'area_text', r'^private industry, all u\.s\.$') or pick(ar, 'area_code', 'area_text', r'private industry.*all u\.s')
     log('  SOII codes:', d_code, c_code, a_code, '| data_type:', [(r.get('data_type_code'), r.get('data_type_text')) for r in dt][:12],
-        '| case_type:', [(r.get('case_type_code'), r.get('case_type_text')) for r in ct][:12], '| area:', [(r.get('area_code'), r.get('area_text')) for r in ar][:4])
+        '| case_type:', [(r.get('case_type_code'), r.get('case_type_text')) for r in ct][:12], '| area:', [(r.get('area_code'), r.get('area_text')) for r in ar if 'All U.S' in r.get('area_text', '')][:10])
     if not (d_code and c_code and a_code): raise RuntimeError('could not identify SOII codes from BLS mapping files')
     # private industry and its sectors (display_level 0 to 2), from the industry mapping file
     sect = [r for r in ind if r.get('display_level') in ('0', '1', '2')]
