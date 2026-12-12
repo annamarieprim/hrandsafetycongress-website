@@ -764,5 +764,77 @@ h1,h2,h3{font-family:"Playfair Display",Georgia,serif}
   a.addEventListener('pause', function () { ui(false); }); a.addEventListener('play', function () { ui(true); });
 })();
 </script>
+<!-- renew-speaker-flip:start -->
+<style>
+.sp-flip{position:relative;perspective:1200px;cursor:pointer}
+.sp-flip .sp-in{position:absolute;inset:0;transition:transform .7s cubic-bezier(.2,.7,.2,1);transform-style:preserve-3d}
+.sp-flip.on .sp-in{transform:rotateY(180deg)}
+.sp-flip .sp-face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.sp-flip .sp-front{display:block}
+.sp-flip .sp-back{transform:rotateY(180deg);background:#082B1E;color:#FFFFFF;padding:26px 24px 64px;display:flex;flex-direction:column;justify-content:center;gap:6px;font-family:inherit}
+.sp-back .k{font-size:12.5px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#F0CF6E;margin:0}
+.sp-back .t{font-size:26px;font-weight:800;line-height:1.15;margin:2px 0 6px}
+.sp-back .w{font-size:16px;font-weight:700;color:#E3EFE9;margin:0}
+.sp-back .x{font-size:15px;line-height:1.5;color:#CFE0D8;margin:8px 0 0}
+.sp-back a{color:#F0CF6E;font-weight:700;font-size:15px;margin-top:10px}
+.sp-btn{position:absolute;left:14px;bottom:14px;z-index:2;display:inline-flex;align-items:center;gap:8px;background:#D5A939;color:#082B1E;border:0;border-radius:999px;padding:10px 16px;font:inherit;font-size:14px;font-weight:800;cursor:pointer;box-shadow:0 6px 16px rgba(8,43,30,.35)}
+.sp-btn:focus-visible{outline:3px solid #FFFFFF;outline-offset:2px}
+.sp-btn svg{transition:transform .7s}
+.sp-flip.on .sp-btn svg{transform:rotate(180deg)}
+@media (prefers-reduced-motion:reduce){
+  .sp-flip .sp-in,.sp-btn svg{transition:none}
+  .sp-flip .sp-in,.sp-flip.on .sp-in{transform:none}
+  .sp-flip .sp-back{transform:none;opacity:0;transition:opacity .2s}
+  .sp-flip.on .sp-back{opacity:1}
+}
+@media print{.sp-btn{display:none}}
+</style>
+<script>
+(function () {
+  var AGENDA = document.querySelector('a[href*="RENEWAgenda.dc.html"]') ? 'RENEWAgenda.dc.html' : '/renew-agenda/';
+  var S = {
+    'speaker-steve-multer': { k: 'Opening keynote · Your host', t: 'Opening Keynote', w: '8:30–8:50 AM', x: 'Steve hosts the day, weaving communication and storytelling through every session. Book signing for Nothing Gets Sold Until the Story Gets Told.' },
+    'speaker-nicole-bianchi': { k: 'Closing keynote', t: 'Courage & Bravery', w: '12:00–1:00 PM', x: 'Stay after for a meet & greet and book signing.' },
+    'speaker-alan-derek-utley': { k: 'Featured speaker', t: 'Toxic Workplace Culture', w: '8:50–9:10 AM' },
+    'speaker-lauren-costley': { k: 'Featured speaker', t: 'Your Personal Brand', w: '9:15–9:35 AM' },
+    'speaker-laura-suttin': { k: 'Featured speaker', t: 'Burnout', w: '10:20–10:40 AM' }
+  };
+  var ICON = '<svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.34-5.66M20 4v5h-5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  Object.keys(S).forEach(function (id) {
+    var art = document.getElementById(id); if (!art) return;
+    var ph = art.querySelector('[role="img"]'); if (!ph || ph.closest('.sp-flip')) return;
+    var d = S[id], name = ph.getAttribute('aria-label') || '';
+    var box = document.createElement('div');
+    box.className = 'sp-flip';
+    ['flex', 'minWidth', 'minHeight'].forEach(function (p) { box.style[p] = ph.style[p]; });
+    ph.style.flex = ''; ph.style.minWidth = ''; ph.style.minHeight = '';
+    ph.classList.add('sp-face', 'sp-front');
+    var bid = id + '-session';
+    var back = document.createElement('div');
+    back.className = 'sp-face sp-back'; back.id = bid; back.setAttribute('aria-hidden', 'true');
+    back.innerHTML = '<p class="k">' + d.k + '</p><p class="t">' + d.t + '</p><p class="w">Friday, May 21, 2027 · ' + d.w + '</p>' + (d.x ? '<p class="x">' + d.x + '</p>' : '') + '<a href="' + AGENDA + '" tabindex="-1">See the full agenda →</a>';
+    var inner = document.createElement('div'); inner.className = 'sp-in';
+    ph.parentNode.insertBefore(box, ph);
+    inner.appendChild(ph); inner.appendChild(back); box.appendChild(inner);
+    var btn = document.createElement('button');
+    btn.type = 'button'; btn.className = 'sp-btn';
+    btn.setAttribute('aria-expanded', 'false'); btn.setAttribute('aria-controls', bid);
+    btn.innerHTML = ICON + '<span>See ' + name.split(',')[0].split(' ')[name.indexOf('Dr.') === 0 ? 1 : 0] + '’s session</span>';
+    var label = btn.querySelector('span').textContent;
+    box.appendChild(btn);
+    function set(on) {
+      box.classList.toggle('on', on);
+      btn.setAttribute('aria-expanded', on ? 'true' : 'false');
+      back.setAttribute('aria-hidden', on ? 'false' : 'true');
+      back.querySelector('a').tabIndex = on ? 0 : -1;
+      btn.querySelector('span').textContent = on ? 'Back to photo' : label;
+    }
+    btn.addEventListener('click', function (e) { e.stopPropagation(); set(!box.classList.contains('on')); });
+    box.addEventListener('click', function (e) { if (e.target.closest('a')) return; set(!box.classList.contains('on')); });
+  });
+})();
+</script>
+<!-- renew-speaker-flip:end -->
+
 </body>
 </html>
