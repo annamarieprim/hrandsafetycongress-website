@@ -144,7 +144,7 @@ def subnav(sec):
     chips = []
     for s in sec["subs"]:
         if s.get("planned"):
-            chips.append(f'<a class="chip planned" href="#{s["a"]}" title="Planned, not available yet">{E(s["t"])} <small>Planned</small></a>')
+            chips.append(f'<a class="chip planned" href="#{s["a"]}" title="Coming soon">{E(s["t"])} <small>Soon</small></a>')
         else:
             chips.append(f'<a class="chip" href="#{s["a"]}" data-sub="{s["a"]}">{E(s["t"])}</a>')
     return f'<nav class="subnav" aria-label="{E(sec["title"])} topics">{"".join(chips)}</nav>'
