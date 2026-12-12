@@ -128,11 +128,20 @@
     function f(t) { t0 = t0 || t; var k = Math.min(1, (t - t0) / dur), e = 1 - Math.pow(1 - k, 3); el.textContent = num(to * e, dec); if (k < 1) requestAnimationFrame(f); }
     requestAnimationFrame(f);
   }
+  var LINKS = {
+    nws: function () { return { href: 'https://www.weather.gov/alerts', label: 'See all alerts on weather.gov' }; },
+    fema: function () { return { href: 'https://www.fema.gov/disaster/declarations', label: 'Browse declarations on FEMA.gov' }; },
+    kev: function () { return { href: 'https://www.cisa.gov/known-exploited-vulnerabilities-catalog', label: 'Open the CISA catalog' }; },
+    cfoi: function (st) { return st ? { href: 'https://www.bls.gov/iif/state-data.htm', label: 'State fatal injury data at BLS' } : { href: 'https://www.bls.gov/iif/fatal-injuries-tables.htm', label: 'Fatal injury tables at BLS' }; },
+    unemp: function () { return { href: 'https://www.bls.gov/cps/', label: 'Employment situation at BLS' }; },
+    overdose: function () { return { href: 'https://www.cdc.gov/nchs/nvss/vsrr/drug-overdose-data.htm', label: 'CDC overdose dashboard' }; }
+  };
+  function more(l) { return l ? '<a class="ic-more-link" href="' + esc(l.href) + '" target="_blank" rel="noopener">' + esc(l.label) + '<span class="sr"> (opens in a new tab)</span> <span aria-hidden="true">↗</span></a>' : ''; }
   function kpi(o) {
     return '<div class="ic-kpi' + (o.live ? ' is-live' : '') + '"><p class="ic-kpi-k"><span>' + esc(o.k) + '</span>' + o.badge + '</p>' +
       (o.value == null ? '<p class="ic-kpi-n" style="font-size:1.2rem;color:var(--ink-3)">Unavailable</p>' :
         '<p class="ic-kpi-n"><span class="cu" data-to="' + o.value + '" data-dec="' + (o.dec || 0) + '">0</span>' + (o.unit ? '<small>' + esc(o.unit) + '</small>' : '') + '</p>') +
-      '<p class="ic-kpi-s">' + o.sub + '</p><p class="ic-kpi-f">' + o.foot + '</p></div>';
+      '<p class="ic-kpi-s">' + o.sub + '</p><p class="ic-kpi-f">' + o.foot + (o.link ? '<br>' + more(o.link) : '') + '</p></div>';
   }
   function renderKPIs() {
     var out = [], st = S.state, stName = st ? NAMES[st] : 'United States';
@@ -140,35 +149,35 @@
     var c = LIVE.counts, v = null;
     if (c) v = st ? ((c.areas || {})[st] || 0) : c.land;
     out.push(kpi({ k: 'Active weather alerts', badge: badge(LIVE.err ? 'na' : 'live'), live: true, value: LIVE.err ? null : v,
-      sub: st ? 'Watches, warnings and advisories in ' + esc(stName) : 'Watches, warnings and advisories over land', foot: LIVE.at ? 'National Weather Service · checked ' + LIVE.at.toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' }) : 'National Weather Service' }));
+      link: LINKS.nws(st), sub: st ? 'Watches, warnings and advisories in ' + esc(stName) : 'Watches, warnings and advisories over land', foot: LIVE.at ? 'National Weather Service · checked ' + LIVE.at.toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' }) : 'National Weather Service' }));
     // FEMA YTD vs same period last year
     if (has('fema')) {
       var now = new Date(), y = now.getFullYear(), md = (now.toISOString().slice(5, 10));
       var all = D.fema.data.all.filter(function (r) { return !st || r[1] === st; });
       var ytd = all.filter(function (r) { return r[0].slice(0, 4) === String(y); }).length;
       var prev = all.filter(function (r) { return r[0].slice(0, 4) === String(y - 1) && r[0].slice(5) <= md; }).length;
-      out.push(kpi({ k: 'Disaster declarations', badge: badge('pub'), value: ytd, sub: (st ? esc(stName) + ', ' : '') + y + ' to date · ' + yoyChip(ytd, prev, 'vs. same period ' + (y - 1)), foot: 'FEMA · refreshed ' + dateFmt(D.fema.meta.refreshed_at) }));
+      out.push(kpi({ k: 'Disaster declarations', badge: badge('pub'), link: LINKS.fema(st), value: ytd, sub: (st ? esc(stName) + ', ' : '') + y + ' to date · ' + yoyChip(ytd, prev, 'vs. same period ' + (y - 1)), foot: 'FEMA · refreshed ' + dateFmt(D.fema.meta.refreshed_at) }));
     } else out.push(kpi({ k: 'Disaster declarations', badge: badge('na'), value: null, sub: 'FEMA data not yet available', foot: 'FEMA' }));
     // KEV last 30 days
-    if (has('kev')) out.push(kpi({ k: 'New exploited vulnerabilities', badge: badge('pub'), value: D.kev.data.added_last_30_days, sub: 'Added to the CISA catalog in the 30 days since ' + dateFmt(D.kev.data.last_30_from) + ' (national)', foot: 'CISA KEV · ' + num(D.kev.data.total) + ' in catalog' }));
+    if (has('kev')) out.push(kpi({ k: 'New exploited vulnerabilities', badge: badge('pub'), link: LINKS.kev(), value: D.kev.data.added_last_30_days, sub: 'Added to the CISA catalog in the 30 days since ' + dateFmt(D.kev.data.last_30_from) + ' (national)', foot: 'CISA KEV · ' + num(D.kev.data.total) + ' in catalog' }));
     else out.push(kpi({ k: 'New exploited vulnerabilities', badge: badge('na'), value: null, sub: 'CISA data not yet available', foot: 'CISA' }));
     // CFOI
     if (has('cfoi')) {
       var cf = D.cfoi.data, cv, cp, lbl;
       if (st && cf.by_state_latest && cf.by_state_latest[st] != null) { cv = cf.by_state_latest[st]; lbl = esc(stName) + ', ' + cf.latest_year; }
       else { var u = cf.us; cv = u[u.length - 1].value; cp = u.length > 1 ? u[u.length - 2].value : null; lbl = (st ? 'National (no state figure) · ' : 'United States, ') + cf.latest_year + ' · ' + yoyChip(cv, cp, 'vs. ' + (cf.latest_year - 1)); }
-      out.push(kpi({ k: 'Fatal work injuries', badge: badge('final'), value: cv, sub: lbl, foot: 'BLS Census of Fatal Occupational Injuries (annual)' }));
+      out.push(kpi({ k: 'Fatal work injuries', badge: badge('final'), link: LINKS.cfoi(st && cf.by_state_latest && cf.by_state_latest[st] != null ? st : ''), value: cv, sub: lbl, foot: 'BLS Census of Fatal Occupational Injuries (annual)' }));
     } else out.push(kpi({ k: 'Fatal work injuries', badge: badge('na'), value: null, sub: 'BLS data not yet available', foot: 'BLS CFOI' }));
     // unemployment
     if (has('workforce') && D.workforce.data.LNS14000000) {
       var p = D.workforce.data.LNS14000000.points, l = p[p.length - 1], a = p.length > 12 ? p[p.length - 13] : null;
-      out.push(kpi({ k: 'Unemployment rate', badge: badge(l.preliminary ? 'prelim' : 'pub'), value: l.value, dec: 1, unit: '%', sub: 'National, ' + esc(l.label + ' ' + l.year) + ' · ' + yoyChip(l.value, a && a.value, 'vs. a year earlier', true), foot: 'BLS Current Population Survey (monthly)' }));
+      out.push(kpi({ k: 'Unemployment rate', badge: badge(l.preliminary ? 'prelim' : 'pub'), link: LINKS.unemp(), value: l.value, dec: 1, unit: '%', sub: 'National, ' + esc(l.label + ' ' + l.year) + ' · ' + yoyChip(l.value, a && a.value, 'vs. a year earlier', true), foot: 'BLS Current Population Survey (monthly)' }));
     } else out.push(kpi({ k: 'Unemployment rate', badge: badge('na'), value: null, sub: 'BLS data not yet available', foot: 'BLS' }));
     // overdose
     if (has('overdose')) {
       var od = D.overdose.data, row = st ? od.by_state_latest[st] : od.us[od.us.length - 1];
       var val = row ? (row.predicted != null ? row.predicted : row.reported) : null;
-      out.push(kpi({ k: 'Drug overdose deaths', badge: badge('prov'), value: val, sub: (st ? esc(stName) : 'United States') + ', 12 months ending ' + ym(od.latest_month) + (row && row.predicted != null ? ' (CDC predicted provisional)' : ' (reported, provisional)'), foot: 'CDC NCHS Vital Statistics Rapid Release' }));
+      out.push(kpi({ k: 'Drug overdose deaths', badge: badge('prov'), link: LINKS.overdose(), value: val, sub: (st ? esc(stName) : 'United States') + ', 12 months ending ' + ym(od.latest_month) + (row && row.predicted != null ? ' (CDC predicted provisional)' : ' (reported, provisional)'), foot: 'CDC NCHS Vital Statistics Rapid Release' }));
     } else out.push(kpi({ k: 'Drug overdose deaths', badge: badge('na'), value: null, sub: 'CDC data not yet available', foot: 'CDC NCHS' }));
     $('#kpis').innerHTML = out.join('');
     $$('#kpis .cu').forEach(countUp);
@@ -231,12 +240,12 @@
   }
   function renderSide() {
     var st = S.state, out = '<h3>' + (st ? esc(NAMES[st]) : 'United States') + '</h3>';
-    function row(label, val, note, b) { out += '<div class="ic-statrow"><span>' + label + '</span><b>' + val + '</b>' + (note || b ? '<em>' + (b || '') + ' ' + (note || '') + '</em>' : '') + '</div>'; }
+    function row(label, val, note, b, l) { out += '<div class="ic-statrow"><span>' + label + '</span><b>' + val + '</b>' + (note || b ? '<em>' + (b || '') + ' ' + (note || '') + (l ? ' · ' + more(l) : '') + '</em>' : '') + '</div>'; }
     var c = LIVE.counts;
-    row('Active weather alerts', c ? num(st ? ((c.areas || {})[st] || 0) : c.land) : 'Unavailable', 'National Weather Service', badge(c ? 'live' : 'na'));
-    if (has('fema')) { var y = new Date().getFullYear(); var n = D.fema.data.all.filter(function (r) { return (!st || r[1] === st) && r[0].slice(0, 4) === String(y); }).length; row('Disaster declarations, ' + y + ' to date', num(n), 'FEMA', badge('pub')); }
-    if (has('cfoi')) { var cf = D.cfoi.data, v = st ? (cf.by_state_latest || {})[st] : cf.us[cf.us.length - 1].value; row('Fatal work injuries, ' + cf.latest_year, v == null ? 'No data' : num(v), 'BLS CFOI', badge('final')); }
-    if (has('overdose')) { var od = D.overdose.data, r = st ? od.by_state_latest[st] : od.us[od.us.length - 1]; row('Drug overdose deaths, 12 mo. to ' + ym(od.latest_month), r ? num(r.predicted != null ? r.predicted : r.reported) : 'No data', 'CDC NCHS', badge('prov')); }
+    row('Active weather alerts', c ? num(st ? ((c.areas || {})[st] || 0) : c.land) : 'Unavailable', 'National Weather Service', badge(c ? 'live' : 'na'), LINKS.nws(st));
+    if (has('fema')) { var y = new Date().getFullYear(); var n = D.fema.data.all.filter(function (r) { return (!st || r[1] === st) && r[0].slice(0, 4) === String(y); }).length; row('Disaster declarations, ' + y + ' to date', num(n), 'FEMA', badge('pub'), LINKS.fema(st)); }
+    if (has('cfoi')) { var cf = D.cfoi.data, v = st ? (cf.by_state_latest || {})[st] : cf.us[cf.us.length - 1].value; row('Fatal work injuries, ' + cf.latest_year, v == null ? 'No data' : num(v), 'BLS CFOI', badge('final'), LINKS.cfoi(st)); }
+    if (has('overdose')) { var od = D.overdose.data, r = st ? od.by_state_latest[st] : od.us[od.us.length - 1]; row('Drug overdose deaths, 12 mo. to ' + ym(od.latest_month), r ? num(r.predicted != null ? r.predicted : r.reported) : 'No data', 'CDC NCHS', badge('prov'), LINKS.overdose()); }
     out += st ? '<button class="ic-btn" type="button" id="clear-state">Show all states</button>' : '<p style="margin:0;font-size:13px;color:var(--ink-3)">Select a state on the map or in the filter to focus the dashboard. National-only measures are labeled.</p>';
     $('#side').innerHTML = out;
     var cb = $('#clear-state'); if (cb) cb.addEventListener('click', function () { setState(''); });
@@ -342,12 +351,12 @@
   }
   function renderRisk() {
     var y = new Date().getFullYear(), st = S.state, rows = [];
-    var item = function (label, val, srcName, b, note) { rows.push('<li><div class="meta">' + b + '<span>' + esc(srcName) + '</span></div><span class="t" style="font-weight:700">' + esc(label) + ': ' + val + '</span>' + (note ? '<p>' + esc(note) + '</p>' : '') + '</li>'); };
-    if (LIVE.counts) item('Active weather alerts' + (st ? ' in ' + NAMES[st] : ' (land)'), num(st ? (LIVE.counts.areas || {})[st] || 0 : LIVE.counts.land), 'National Weather Service', badge('live'));
-    if (has('fema')) item('Disaster declarations ' + y + ' to date' + (st ? ' in ' + NAMES[st] : ''), num(D.fema.data.all.filter(function (r) { return (!st || r[1] === st) && r[0].slice(0, 4) === String(y); }).length), 'FEMA', badge('pub'));
-    if (has('kev')) item('Exploited vulnerabilities added in the last 30 days', num(D.kev.data.added_last_30_days), 'CISA', badge('pub'), 'National');
-    if (has('federal_register')) { var c = D.federal_register.data.count_by_agency_year, t = 0; Object.keys(c).forEach(function (a) { t += c[a][String(y)] || 0; }); item('Federal Register documents from ' + Object.keys(c).sort().join(', ') + ' in ' + y, num(t), 'Federal Register', badge('pub'), 'Rules, proposed rules, notices and presidential documents; national'); }
-    if (has('workforce') && D.workforce.data.JTS000000000000000QUR) { var q = D.workforce.data.JTS000000000000000QUR.points, l = q[q.length - 1]; item('Quits rate, ' + l.label + ' ' + l.year, l.value.toFixed(1) + '%', 'BLS JOLTS', badge(l.preliminary ? 'prelim' : 'pub'), 'National'); }
+    var item = function (label, val, srcName, b, note, l) { rows.push('<li><div class="meta">' + b + '<span>' + esc(srcName) + '</span></div><span class="t" style="font-weight:700">' + esc(label) + ': ' + val + '</span>' + (note ? '<p>' + esc(note) + '</p>' : '') + (l ? '<p>' + more(l) + '</p>' : '') + '</li>'); };
+    if (LIVE.counts) item('Active weather alerts' + (st ? ' in ' + NAMES[st] : ' (land)'), num(st ? (LIVE.counts.areas || {})[st] || 0 : LIVE.counts.land), 'National Weather Service', badge('live'), '', LINKS.nws(st));
+    if (has('fema')) item('Disaster declarations ' + y + ' to date' + (st ? ' in ' + NAMES[st] : ''), num(D.fema.data.all.filter(function (r) { return (!st || r[1] === st) && r[0].slice(0, 4) === String(y); }).length), 'FEMA', badge('pub'), '', LINKS.fema(st));
+    if (has('kev')) item('Exploited vulnerabilities added in the last 30 days', num(D.kev.data.added_last_30_days), 'CISA', badge('pub'), 'National', LINKS.kev());
+    if (has('federal_register')) { var c = D.federal_register.data.count_by_agency_year, t = 0; Object.keys(c).forEach(function (a) { t += c[a][String(y)] || 0; }); item('Federal Register documents from ' + Object.keys(c).sort().join(', ') + ' in ' + y, num(t), 'Federal Register', badge('pub'), 'Rules, proposed rules, notices and presidential documents; national', { href: 'https://www.federalregister.gov/', label: 'Search the Federal Register' }); }
+    if (has('workforce') && D.workforce.data.JTS000000000000000QUR) { var q = D.workforce.data.JTS000000000000000QUR.points, l = q[q.length - 1]; item('Quits rate, ' + l.label + ' ' + l.year, l.value.toFixed(1) + '%', 'BLS JOLTS', badge(l.preliminary ? 'prelim' : 'pub'), 'National', { href: 'https://www.bls.gov/jlt/', label: 'Job openings and turnover at BLS' }); }
     $('#risk-cards').innerHTML = card({ id: 'risk', kicker: 'Risk indicators' + (st ? ' · ' + NAMES[st] : ''), badge: '', title: 'Exposure indicators at a glance',
       body: '<p class="ic-more" style="padding-top:8px;margin:0">These are the underlying published indicators only. The dashboard does not combine them into a risk score, because no official methodology supports one.</p><ul class="ic-list">' + (rows.join('') || '<li>No indicators are available yet.</li>') + '</ul>' });
   }
@@ -369,14 +378,16 @@
       var latest = f.all.filter(function (r) { return !st || r[1] === st; }).slice(0, 8);
       var byId = {}; f.latest.forEach(function (x) { byId[x.date + x.state + x.incident] = x; });
       out.push(card({ id: 'fema-latest', kicker: 'Latest declarations', badge: badge('pub'), title: 'Most recent FEMA declarations' + (st ? ' in ' + NAMES[st] : ''),
-        body: '<ul class="ic-list">' + (latest.map(function (r) { var x = byId[r[0] + r[1] + r[2]]; return '<li><div class="meta"><span class="ic-agency">' + esc(r[1]) + '</span><span>' + esc(dateFmt(r[0])) + '</span><span>' + esc(r[3] === 'DR' ? 'Major disaster' : r[3] === 'EM' ? 'Emergency' : r[3] === 'FM' ? 'Fire management' : r[3]) + '</span></div><span class="t" style="font-weight:700">' + esc(x ? x.title : r[2]) + '</span><p>' + esc(r[2]) + '</p></li>'; }).join('') || '<li>No declarations on record for this filter.</li>') + '</ul>', meta: D.fema.meta }));
+        body: '<ul class="ic-list">' + (latest.map(function (r) { var x = byId[r[0] + r[1] + r[2]]; return '<li><div class="meta"><span class="ic-agency">' + esc(r[1]) + '</span><span>' + esc(dateFmt(r[0])) + '</span><span>' + esc(r[3] === 'DR' ? 'Major disaster' : r[3] === 'EM' ? 'Emergency' : r[3] === 'FM' ? 'Fire management' : r[3]) + '</span></div>' + (function () { var id = r[4] || (x && x.id), t = esc(x ? x.title : r[2]); return id ? '<a class="t" href="https://www.fema.gov/disaster/' + esc(id) + '" target="_blank" rel="noopener">' + t + '<span class="sr"> (FEMA disaster ' + esc(id) + ', opens in a new tab)</span><span aria-hidden="true">↗</span></a>' : '<span class="t" style="font-weight:700">' + t + '</span>'; })() + '<p>' + esc(r[2]) + ((r[4] || (x && x.id)) ? ' · FEMA-' + esc(r[4] || x.id) : '') + '</p></li>'; }).join('') || '<li>No declarations on record for this filter.</li>') + '</ul>', meta: D.fema.meta }));
     } else out.push(card({ id: 'fema', kicker: 'Disaster declarations', badge: badge('na'), title: 'Federal disaster declarations', body: unavailable('fema') }));
     var live = '';
     if (LIVE.err) live = '<div class="ic-na"><b>Live alerts unavailable.</b> The National Weather Service could not be reached from your browser. No older alerts are shown as live.</div>';
     else if (LIVE.alerts) {
       var a = LIVE.alerts.slice(0, 8);
-      live = '<ul class="ic-list">' + (a.map(function (fe) { var p = fe.properties; return '<li><div class="meta"><span class="b" style="background:' + (SEV[p.severity] || 'var(--sev-unknown)') + ';color:#000A33">' + esc(p.severity) + '</span><span>Expires ' + esc(p.expires ? dtFmt(p.expires) : '—') + '</span></div><span class="t" style="font-weight:700">' + esc(p.headline || p.event) + '</span><p>' + esc((p.areaDesc || '').slice(0, 180)) + '</p></li>'; }).join('') || '<li>No extreme or severe alerts' + (S.state ? ' in ' + esc(NAMES[S.state]) : '') + ' right now.</li>') + '</ul>';
+      live = '<ul class="ic-list">' + (a.map(function (fe) { var p = fe.properties; return '<li><div class="meta"><span class="b" style="background:' + (SEV[p.severity] || 'var(--sev-unknown)') + ';color:#000A33">' + esc(p.severity) + '</span><span>Expires ' + esc(p.expires ? dtFmt(p.expires) : '—') + '</span>' + (p.senderName ? '<span>' + esc(p.senderName) + '</span>' : '') + '</div><span class="t" style="font-weight:700">' + esc(p.headline || p.event) + '</span><p>' + esc((p.areaDesc || '').slice(0, 180)) + '</p>' +
+        ((p.description || p.instruction) ? '<details class="ic-alert"><summary>Read the full alert</summary>' + (p.description ? '<p class="ic-pre">' + esc(p.description) + '</p>' : '') + (p.instruction ? '<p class="ic-pre"><b>What to do:</b> ' + esc(p.instruction) + '</p>' : '') + '<p style="color:var(--ink-3)">Official text from the National Weather Service.</p></details>' : '') + '</li>'; }).join('') || '<li>No extreme or severe alerts' + (S.state ? ' in ' + esc(NAMES[S.state]) : '') + ' right now.</li>') + '</ul>';
     } else live = '<div class="ic-na">Checking the National Weather Service…</div>';
+    live += '<p class="ic-more" style="padding-top:8px">' + more(LINKS.nws(S.state)) + ' · ' + more({ href: 'https://www.ready.gov/', label: 'Preparedness guidance at Ready.gov' }) + '</p>';
     out.push(card({ id: 'nws', kicker: 'Live · National Weather Service', badge: badge(LIVE.err ? 'na' : 'live'), title: 'Extreme and severe weather alerts' + (S.state ? ' in ' + NAMES[S.state] : ''), body: live,
       meta: { source: 'National Weather Service API (api.weather.gov)', source_url: 'https://www.weather.gov/documentation/services-web-api', reporting_period: 'Live: alerts in effect now', refreshed_at: LIVE.at ? LIVE.at.toISOString() : null, ok: !LIVE.err, status_note: 'Fetched by your browser every 5 minutes. For official warnings, always follow your local NWS office and emergency officials.' } }));
     $('#ep-cards').innerHTML = out.join('');

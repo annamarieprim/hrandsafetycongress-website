@@ -116,7 +116,7 @@ def fema():
         by_type_year.setdefault(x['incident'], {}); by_type_year[x['incident']][y] = by_type_year[x['incident']].get(y, 0) + 1
     return ({'declarations_by_year': by_year, 'by_state_year': by_state_year, 'by_incident_year': by_type_year,
              'latest': d[:15], 'first_date': d[-1]['date'], 'last_date': d[0]['date'],
-             'all': [[x['date'], x['state'], x['incident'], x['type']] for x in d]},
+             'all': [[x['date'], x['state'], x['incident'], x['type'], x['id']] for x in d]},
             {'reporting_period': f"Declarations dated {d[-1]['date']} to {d[0]['date']}"})
 
 # ---------------------------------------------------------------- CISA KEV
