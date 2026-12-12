@@ -521,3 +521,14 @@ footer.ft .wrap{display:grid;gap:10px}
 .now-go{margin-top:auto;font-weight:800;color:var(--link);text-decoration:underline;text-underline-offset:3px}
 .now-help:hover,.now-help:focus-visible{background:var(--bg2)}
 .now-help .now-h{font-weight:800;color:var(--accent);font-size:22px;line-height:1.25}
+/* primary pillars: solid navy, red icons */
+.tiles-primary .tile{background:#001257;border-color:#001257}
+.tiles-primary .tile h3 a,.tiles-primary .t-desc,.tiles-primary .t-live,.tiles-primary .t-live a{color:#FFFFFF}
+.tiles-primary .t-subs{color:#DDE4FF}
+.tiles-primary .t-ico{background:#BD2024;color:#FFFFFF}
+.tiles-primary .tile:hover{border-color:#BD2024}
+.tiles-primary .tile:focus-within{outline-color:#BD2024}
+[data-theme="dark"] .tiles-primary .tile{border-color:#3A4A8A}
+[data-theme="contrast"] .tiles-primary .tile{background:#000000;border-color:#000000}
+[data-theme="contrast"] .tiles-primary .t-subs{color:#FFFFFF}
+@media print{.tiles-primary .tile{background:#fff;border-color:#000}.tiles-primary .tile h3 a,.tiles-primary .t-desc,.tiles-primary .t-live,.tiles-primary .t-subs{color:#000}}
