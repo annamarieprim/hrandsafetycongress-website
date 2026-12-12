@@ -1,0 +1,493 @@
+{
+ "checked": "2026-12-12T17:58Z",
+ "total": 84,
+ "ok": 64,
+ "blocked": 19,
+ "broken": 1,
+ "results": [
+  {
+   "url": "https://988lifeline.org/",
+   "status": 200,
+   "final": "https://988lifeline.org/",
+   "result": "ok"
+  },
+  {
+   "url": "https://988lifeline.org/chat/",
+   "status": 200,
+   "final": "https://chat.988lifeline.org/",
+   "result": "ok"
+  },
+  {
+   "url": "https://api.weather.gov",
+   "status": 200,
+   "final": "https://api.weather.gov",
+   "result": "ok"
+  },
+  {
+   "url": "https://cpr.heart.org/en/course-catalog-search",
+   "status": 403,
+   "result": "blocked"
+  },
+  {
+   "url": "https://cpr.heart.org/en/cpr-courses-and-kits/hands-only-cpr",
+   "status": 403,
+   "result": "blocked"
+  },
+  {
+   "url": "https://findtreatment.gov/",
+   "status": 200,
+   "final": "https://findtreatment.gov/",
+   "result": "ok"
+  },
+  {
+   "url": "https://humantraffickinghotline.org/",
+   "status": 200,
+   "final": "https://humantraffickinghotline.org/en",
+   "result": "ok"
+  },
+  {
+   "url": "https://humantraffickinghotline.org/chat",
+   "status": 200,
+   "final": "https://humantraffickinghotline.org/en/chat",
+   "result": "ok"
+  },
+  {
+   "url": "https://namus.nij.ojp.gov/",
+   "status": 200,
+   "final": "https://namus.nij.ojp.gov/",
+   "result": "ok"
+  },
+  {
+   "url": "https://ops.fhwa.dot.gov/511/",
+   "status": 200,
+   "final": "https://ops.fhwa.dot.gov/511/",
+   "result": "ok"
+  },
+  {
+   "url": "https://poisonhelp.hrsa.gov/",
+   "status": 403,
+   "result": "blocked"
+  },
+  {
+   "url": "https://www.211.org/",
+   "status": 200,
+   "final": "https://211.org/",
+   "result": "ok"
+  },
+  {
+   "url": "https://www.airnow.gov/",
+   "status": 200,
+   "final": "https://www.airnow.gov/",
+   "result": "ok"
+  },
+  {
+   "url": "https://www.cdc.gov/carbon-monoxide/",
+   "status": 403,
+   "result": "blocked"
+  },
+  {
+   "url": "https://www.cdc.gov/emergency-preparedness/",
+   "status": 403,
+   "result": "blocked"
+  },
+  {
+   "url": "https://www.cdc.gov/epilepsy/first-aid-for-seizures/index.html",
+   "status": 403,
+   "result": "blocked"
+  },
+  {
+   "url": "https://www.cdc.gov/mold-health/",
+   "status": 403,
+   "result": "blocked"
+  },
+  {
+   "url": "https://www.cdc.gov/niosh/",
+   "status": 403,
+   "result": "blocked"
+  },
+  {
+   "url": "https://www.cdc.gov/niosh/fentanyl/index.html",
+   "status": 403,
+   "result": "blocked"
+  },
+  {
+   "url": "https://www.cdc.gov/niosh/twh/",
+   "status": 403,
+   "result": "blocked"
+  },
+  {
+   "url": "https://www.cdc.gov/overdose-prevention/reversing-overdose/about-Naloxone.html",
+   "status": 403,
+   "result": "blocked"
+  },
+  {
+   "url": "https://www.cdc.gov/stop-overdose/response/index.html",
+   "status": 403,
+   "result": "blocked"
+  },
+  {
+   "url": "https://www.cdc.gov/stroke/signs-symptoms/index.html",
+   "status": 403,
+   "result": "blocked"
+  },
+  {
+   "url": "https://www.cdc.gov/tornadoes/safety/stay-safe-during-a-tornado-safety.html",
+   "status": 403,
+   "result": "blocked"
+  },
+  {
+   "url": "https://www.cisa.gov/report",
+   "status": 200,
+   "final": "https://myservices.cisa.gov/irf",
+   "result": "ok"
+  },
+  {
+   "url": "https://www.cisa.gov/secure-our-world",
+   "status": 200,
+   "final": "https://www.cisa.gov/cybersecurity-awareness-month",
+   "result": "ok"
+  },
+  {
+   "url": "https://www.cisa.gov/stopransomware",
+   "status": 200,
+   "final": "https://www.cisa.gov/stopransomware",
+   "result": "ok"
+  },
+  {
+   "url": "https://www.cisa.gov/topics/physical-security/active-shooter-preparedness",
+   "status": 200,
+   "final": "https://www.cisa.gov/topics/physical-security/active-shooter-preparedness",
+   "result": "ok"
+  },
+  {
+   "url": "https://www.cisa.gov/topics/physical-security/bombing-prevention/bomb-threats",
+   "status": 200,
+   "final": "https://www.cisa.gov/topics/physical-security/bombing-prevention/bomb-threats",
+   "result": "ok"
+  },
+  {
+   "url": "https://www.dhs.gov/see-something-say-something",
+   "status": 200,
+   "final": "https://www.dhs.gov/see-something-say-something",
+   "result": "ok"
+  },
+  {
+   "url": "https://www.disasterassistance.gov/",
+   "status": 200,
+   "final": "https://www.disasterassistance.gov/",
+   "result": "ok"
+  },
+  {
+   "url": "https://www.disasterassistance.gov/help/contact-us",
+   "status": 200,
+   "final": "https://www.disasterassistance.gov/help/contact-us",
+   "result": "ok"
+  },
+  {
+   "url": "https://www.epa.gov/ground-water-and-drinking-water",
+   "status": 200,
+   "final": "https://www.epa.gov/ground-water-and-drinking-water",
+   "result": "ok"
+  },
+  {
+   "url": "https://www.fcc.gov/consumers/guides/dial-211-essential-community-services",
+   "status": 403,
+   "result": "blocked"
+  },
+  {
+   "url": "https://www.fcc.gov/emergency",
+   "status": 403,
+   "result": "blocked"
+  },
+  {
+   "url": "https://www.fcc.gov/general/9-1-1-and-e9-1-1-services",
+   "status": 403,
+   "result": "blocked"
+  },
+  {
+   "url": "https://www.fema.gov/assistance/individual",
+   "status": 403,
+   "result": "blocked"
+  },
+  {
+   "url": "https://www.foodsafety.gov/",
+   "status": 403,
+   "result": "blocked"
+  },
+  {
+   "url": "https://www.ic3.gov/",
+   "status": 200,
+   "final": "https://www.ic3.gov/",
+   "result": "ok"
+  },
+  {
+   "url": "https://www.identitytheft.gov/",
+   "status": 200,
+   "final": "https://www.identitytheft.gov/",
+   "result": "ok"
+  },
+  {
+   "url": "https://www.missingkids.org/",
+   "status": 200,
+   "final": "https://www.missingkids.org/home",
+   "result": "ok"
+  },
+  {
+   "url": "https://www.nimh.nih.gov/health",
+   "status": 200,
+   "final": "https://www.nimh.nih.gov/health",
+   "result": "ok"
+  },
+  {
+   "url": "https://www.osha.gov/confined-spaces",
+   "status": 200,
+   "final": "https://www.osha.gov/confined-spaces",
+   "result": "ok"
+  },
+  {
+   "url": "https://www.osha.gov/etools/evacuation-plans-procedures/eap",
+   "status": 200,
+   "final": "https://www.osha.gov/etools/evacuation-plans-procedures/eap",
+   "result": "ok"
+  },
+  {
+   "url": "https://www.osha.gov/fire-safety",
+   "status": 200,
+   "final": "https://www.osha.gov/fire-safety",
+   "result": "ok"
+  },
+  {
+   "url": "https://www.osha.gov/hazcom",
+   "status": 200,
+   "final": "https://www.osha.gov/hazcom",
+   "result": "ok"
+  },
+  {
+   "url": "https://www.osha.gov/heat-exposure",
+   "status": 200,
+   "final": "https://www.osha.gov/heat-exposure",
+   "result": "ok"
+  },
+  {
+   "url": "https://www.osha.gov/medical-first-aid",
+   "status": 200,
+   "final": "https://www.osha.gov/medical-first-aid",
+   "result": "ok"
+  },
+  {
+   "url": "https://www.osha.gov/report",
+   "status": 200,
+   "final": "https://www.osha.gov/report",
+   "result": "ok"
+  },
+  {
+   "url": "https://www.osha.gov/workplace-violence",
+   "status": 200,
+   "final": "https://www.osha.gov/workplace-violence",
+   "result": "ok"
+  },
+  {
+   "url": "https://www.ready.gov/",
+   "status": 200,
+   "final": "https://www.ready.gov/",
+   "result": "ok"
+  },
+  {
+   "url": "https://www.ready.gov/alerts",
+   "status": 200,
+   "final": "https://www.ready.gov/alerts",
+   "result": "ok"
+  },
+  {
+   "url": "https://www.ready.gov/business",
+   "status": 200,
+   "final": "https://www.ready.gov/business",
+   "result": "ok"
+  },
+  {
+   "url": "https://www.ready.gov/cybersecurity",
+   "status": 200,
+   "final": "https://www.ready.gov/cybersecurity",
+   "result": "ok"
+  },
+  {
+   "url": "https://www.ready.gov/earthquakes",
+   "status": 200,
+   "final": "https://www.ready.gov/earthquakes",
+   "result": "ok"
+  },
+  {
+   "url": "https://www.ready.gov/floods",
+   "status": 200,
+   "final": "https://www.ready.gov/floods",
+   "result": "ok"
+  },
+  {
+   "url": "https://www.ready.gov/heat",
+   "status": 200,
+   "final": "https://www.ready.gov/heat",
+   "result": "ok"
+  },
+  {
+   "url": "https://www.ready.gov/home-fires",
+   "status": 200,
+   "final": "https://www.ready.gov/home-fires",
+   "result": "ok"
+  },
+  {
+   "url": "https://www.ready.gov/hurricanes",
+   "status": 200,
+   "final": "https://www.ready.gov/hurricanes",
+   "result": "ok"
+  },
+  {
+   "url": "https://www.ready.gov/kids",
+   "status": 200,
+   "final": "https://www.ready.gov/kids",
+   "result": "ok"
+  },
+  {
+   "url": "https://www.ready.gov/kit",
+   "status": 200,
+   "final": "https://www.ready.gov/kit",
+   "result": "ok"
+  },
+  {
+   "url": "https://www.ready.gov/plan",
+   "status": 200,
+   "final": "https://www.ready.gov/plan",
+   "result": "ok"
+  },
+  {
+   "url": "https://www.ready.gov/power-outages",
+   "status": 200,
+   "final": "https://www.ready.gov/power-outages",
+   "result": "ok"
+  },
+  {
+   "url": "https://www.ready.gov/public-spaces",
+   "status": 200,
+   "final": "https://www.ready.gov/mass-gatherings-incidents",
+   "result": "ok"
+  },
+  {
+   "url": "https://www.ready.gov/radiation",
+   "status": 200,
+   "final": "https://www.ready.gov/radiation",
+   "result": "ok"
+  },
+  {
+   "url": "https://www.ready.gov/recovering-disaster",
+   "status": 200,
+   "final": "https://www.ready.gov/recovering-disaster",
+   "result": "ok"
+  },
+  {
+   "url": "https://www.ready.gov/september",
+   "status": 200,
+   "final": "https://www.ready.gov/stand-ready",
+   "result": "ok"
+  },
+  {
+   "url": "https://www.ready.gov/tornadoes",
+   "status": 200,
+   "final": "https://www.ready.gov/tornadoes",
+   "result": "ok"
+  },
+  {
+   "url": "https://www.ready.gov/until-help-arrives",
+   "status": 404,
+   "result": "broken"
+  },
+  {
+   "url": "https://www.ready.gov/wildfires",
+   "status": 200,
+   "final": "https://www.ready.gov/wildfires",
+   "result": "ok"
+  },
+  {
+   "url": "https://www.ready.gov/winter-weather",
+   "status": 200,
+   "final": "https://www.ready.gov/winter-weather",
+   "result": "ok"
+  },
+  {
+   "url": "https://www.redcross.org/get-help.html",
+   "status": 200,
+   "final": "https://www.redcross.org/get-help.html",
+   "result": "ok"
+  },
+  {
+   "url": "https://www.redcross.org/take-a-class",
+   "status": 200,
+   "final": "https://www.redcross.org/take-a-class",
+   "result": "ok"
+  },
+  {
+   "url": "https://www.samhsa.gov/find-help/helplines/disaster-distress-helpline",
+   "status": 200,
+   "final": "https://www.samhsa.gov/find-help/helplines/disaster-distress-helpline",
+   "result": "ok"
+  },
+  {
+   "url": "https://www.samhsa.gov/find-help/helplines/national-helpline",
+   "status": 200,
+   "final": "https://www.samhsa.gov/find-help/helplines/national-helpline",
+   "result": "ok"
+  },
+  {
+   "url": "https://www.sba.gov/funding-programs/disaster-assistance",
+   "status": 200,
+   "final": "https://www.sba.gov/disaster/",
+   "result": "ok"
+  },
+  {
+   "url": "https://www.stopthebleed.org/",
+   "status": 200,
+   "final": "https://www.stopthebleed.org/",
+   "result": "ok"
+  },
+  {
+   "url": "https://www.thehotline.org/",
+   "status": 200,
+   "final": "https://www.thehotline.org/",
+   "result": "ok"
+  },
+  {
+   "url": "https://www.usfa.fema.gov/prevention/",
+   "status": 200,
+   "final": "https://www.usfa.fema.gov/prevention/",
+   "result": "ok"
+  },
+  {
+   "url": "https://www.usgs.gov/programs/earthquake-hazards",
+   "status": 200,
+   "final": "https://www.usgs.gov/programs/earthquake-hazards",
+   "result": "ok"
+  },
+  {
+   "url": "https://www.weather.gov/safety/",
+   "status": 200,
+   "final": "https://www.weather.gov/safety/",
+   "result": "ok"
+  },
+  {
+   "url": "https://www.weather.gov/safety/flood-during",
+   "status": 200,
+   "final": "https://www.weather.gov/safety/flood-during",
+   "result": "ok"
+  },
+  {
+   "url": "https://www.weather.gov/safety/flood-turn-around-dont-drown",
+   "status": 200,
+   "final": "https://www.weather.gov/safety/flood-turn-around-dont-drown",
+   "result": "ok"
+  },
+  {
+   "url": "https://www.weather.gov/safety/tornado",
+   "status": 200,
+   "final": "https://www.weather.gov/safety/tornado",
+   "result": "ok"
+  }
+ ]
+}
