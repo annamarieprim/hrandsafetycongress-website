@@ -420,8 +420,8 @@
     }
    ],
    "train": {
-    "t": "Ready.gov: You Are the Help Until Help Arrives",
-    "u": "https://www.ready.gov/until-help-arrives"
+    "t": "FEMA: You Are the Help Until Help Arrives",
+    "u": "https://community.fema.gov/until-help-arrives"
    }
   },
   {
@@ -567,8 +567,8 @@
      "u": "https://www.cdc.gov/overdose-prevention/reversing-overdose/about-Naloxone.html"
     },
     {
-     "t": "NIOSH: fentanyl and workers",
-     "u": "https://www.cdc.gov/niosh/fentanyl/index.html"
+     "t": "NIOSH: fentanyl and emergency responders",
+     "u": "https://www.cdc.gov/niosh/substance-use/fentanyl-emergency-responders"
     },
     {
      "t": "SAMHSA National Helpline",
