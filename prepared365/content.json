@@ -22,7 +22,8 @@
      "t": "365 Days of Preparedness",
      "a": "calendar"
     }
-   ]
+   ],
+   "tier": "primary"
   },
   {
    "id": "respond",
@@ -46,7 +47,25 @@
      "t": "Mental health",
      "a": "mental-health"
     }
-   ]
+   ],
+   "tier": "primary"
+  },
+  {
+   "id": "recover",
+   "title": "Recover",
+   "url": "/prepared365/recover/",
+   "desc": "Apply for assistance, find support and rebuild after a disaster.",
+   "subs": [
+    {
+     "t": "Assistance",
+     "a": "assistance"
+    },
+    {
+     "t": "Support lines",
+     "a": "support"
+    }
+   ],
+   "tier": "primary"
   },
   {
    "id": "local",
@@ -69,39 +88,47 @@
     {
      "t": "Air quality",
      "a": "air-quality",
-     "planned": true
+     "planned": true,
+     "d": "EPA AirNow air quality readings for your area."
     },
     {
      "t": "Transportation",
      "a": "transportation",
-     "planned": true
+     "planned": true,
+     "d": "Road closures and travel conditions from state 511 and transportation agencies."
     },
     {
      "t": "Utilities",
      "a": "utilities",
-     "planned": true
+     "planned": true,
+     "d": "Power, water and gas outage information through utility partners."
     },
     {
      "t": "School closures",
      "a": "schools",
-     "planned": true
+     "planned": true,
+     "d": "School closures and delays from districts and official sources."
     },
     {
      "t": "Local emergency contacts",
      "a": "local-contacts",
-     "planned": true
+     "planned": true,
+     "d": "Verified local emergency management, police and fire non-emergency numbers."
     },
     {
      "t": "Community updates",
      "a": "community",
-     "planned": true
+     "planned": true,
+     "d": "Official updates from local agencies and community organizations."
     },
     {
      "t": "Local media",
      "a": "local-media",
-     "planned": true
+     "planned": true,
+     "d": "Links to local broadcast and radio stations that carry emergency information."
     }
-   ]
+   ],
+   "tier": "secondary"
   },
   {
    "id": "get-help",
@@ -132,25 +159,11 @@
     {
      "t": "State emergency management",
      "a": "state-ema",
-     "planned": true
+     "planned": true,
+     "d": "Official emergency management links for every state and territory."
     }
-   ]
-  },
-  {
-   "id": "recover",
-   "title": "Recover",
-   "url": "/prepared365/recover/",
-   "desc": "Apply for assistance, find support and rebuild after a disaster.",
-   "subs": [
-    {
-     "t": "Assistance",
-     "a": "assistance"
-    },
-    {
-     "t": "Support lines",
-     "a": "support"
-    }
-   ]
+   ],
+   "tier": "secondary"
   },
   {
    "id": "learn",
@@ -173,9 +186,11 @@
     {
      "t": "Learning Center",
      "a": "learning-center",
-     "planned": true
+     "planned": true,
+     "d": "A page per hazard, built from official guidance."
     }
-   ]
+   ],
+   "tier": "secondary"
   }
  ],
  "verified": "2026-12-12",

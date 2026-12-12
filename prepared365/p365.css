@@ -420,3 +420,40 @@ footer.ft .wrap{display:grid;gap:10px}
 .d365-year a{flex:1}
 .p365-cross{background:var(--bg2);padding:22px 0;border-top:1px solid var(--line)}
 .p365-cross p{margin:0;font-size:16px}
+/* three pillars: Prepare, Respond, Recover */
+.pnav-groups{display:flex;gap:22px;flex:1;min-width:0}
+.pnav-groups .pnav-links{flex:none}
+.pnav-primary a{font-size:15.5px;font-weight:800}
+.pnav-secondary a{font-weight:600}
+.pn-groups{list-style:none;margin:0;padding:0;display:grid;gap:16px}
+.pn-primary b{font-size:18px}
+.tiles-primary{grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.tiles-primary .tile{padding:26px 24px 22px;border-width:1.5px}
+.tiles-primary .t-ico{width:56px;height:56px;border-radius:14px}
+.tiles-primary .t-ico svg{width:32px;height:32px}
+.tiles-primary .tile h3{font-size:clamp(26px,2.6vw,32px);letter-spacing:-.02em}
+.tiles-primary .t-desc{font-size:17px}
+.tiles-secondary{margin-top:16px;gap:14px}
+.tiles-secondary .tile{padding:14px 16px;display:grid;grid-template-columns:auto 1fr;column-gap:12px;row-gap:2px;align-content:start}
+.tiles-secondary .t-ico{width:36px;height:36px;border-radius:10px;margin:0;grid-row:1/span 2}
+.tiles-secondary .t-ico svg{width:20px;height:20px}
+.tiles-secondary .tile h3{font-size:18px;align-self:center}
+.tiles-secondary .t-desc{font-size:14.5px;color:var(--muted)}
+.tiles-secondary .t-subs{display:none}
+.tiles-secondary .t-live,.tiles-secondary .t-call{grid-column:1/-1}
+.tiles-secondary .t-live{font-size:13.5px}
+@media (max-width:980px){.tiles-primary{grid-template-columns:1fr 1fr 1fr}.tiles-secondary{grid-template-columns:1fr 1fr 1fr}}
+@media (max-width:760px){.tiles-primary,.tiles-secondary{grid-template-columns:1fr}.tiles-secondary .t-desc{grid-column:2}}
+@media (max-width:1180px) and (min-width:981px){.pnav-groups{gap:10px}.pnav-links a{padding:8px 8px;font-size:14px}}
+/* section pages */
+.ct-groups{display:grid;gap:14px}
+.ct-group>h3{font-size:20px;margin:0 0 10px;color:var(--accent)}
+.ct-group summary h3{margin:0;font-size:17px;display:inline}
+.ct-count{margin-left:auto;font-size:14px;font-weight:600;color:var(--muted)}
+.hz.ct-group summary::after{margin-left:12px}
+.ct-group .in{padding:0 16px 16px}
+.ct h4{font-size:16px;margin:0 0 4px}
+.loc-row{display:grid;grid-template-columns:minmax(200px,320px) auto 1fr;gap:12px;align-items:end;margin:0 0 18px}
+.loc-row label{font-size:14px;font-weight:700;display:block;margin-bottom:4px}
+.loc-row .src{margin:0;align-self:center}
+@media (max-width:640px){.loc-row{grid-template-columns:1fr}}

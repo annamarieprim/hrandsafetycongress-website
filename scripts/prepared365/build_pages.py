@@ -20,7 +20,7 @@ NAV = C["nav"]
 E = html.escape
 
 # Which pages to build. Each section page is added here once it is approved.
-BUILD = ["index", "respond"]
+BUILD = ["index", "prepare", "respond", "recover", "local", "get-help", "learn"]
 
 PIN = '<svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12 2a7 7 0 0 0-7 7c0 5.25 7 13 7 13s7-7.75 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>'
 LENS = '<svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M10 2a8 8 0 0 1 6.32 12.9l5.39 5.4-1.42 1.4-5.39-5.38A8 8 0 1 1 10 2zm0 2a6 6 0 1 0 0 12 6 6 0 0 0 0-12z"/></svg>'
@@ -86,21 +86,23 @@ def crumbs(trail):
 
 
 def pnav(current):
-    links = []
-    for s in NAV:
+    def link(s):
         cur = ' aria-current="page"' if s["id"] == current else ''
         bell = ' <b class="pbell" data-bell hidden></b>' if s["id"] == "local" else ''
-        links.append(f'<li><a href="{s["url"]}"{cur}>{E(s["title"])}{bell}</a></li>')
+        return f'<li><a href="{s["url"]}"{cur}>{E(s["title"])}{bell}</a></li>'
+    prim = "".join(link(s) for s in NAV if s.get("tier") == "primary")
+    sec = "".join(link(s) for s in NAV if s.get("tier") != "primary")
     cur_attr = ' aria-current="page"'
-    menu = "".join(
-        f'<li><a href="{s["url"]}"{cur_attr if s["id"] == current else ""}><b>{E(s["title"])}</b><span>{E(s["desc"])}</span></a></li>'
-        for s in NAV)
+    def mitem(s):
+        return f'<li><a href="{s["url"]}"{cur_attr if s["id"] == current else ""}><b>{E(s["title"])}</b><span>{E(s["desc"])}</span></a></li>'
+    menu = ('<li class="pn-group"><ul class="pn-menu pn-primary">' + "".join(mitem(s) for s in NAV if s.get("tier") == "primary") + '</ul></li>'
+            '<li class="pn-group"><ul class="pn-menu pn-secondary">' + "".join(mitem(s) for s in NAV if s.get("tier") != "primary") + '</ul></li>')
     cur_title = next((s["title"] for s in NAV if s["id"] == current), "Dashboard")
     return f'''<nav class="pnav" aria-label="Prepared365">
 <div class="wrap pnav-bar">
 <a class="pnav-home" href="/prepared365/" title="Prepared365 dashboard"><span class="pm">Prepared<span>365</span></span><span class="sr"> dashboard</span></a>
 <span class="pnav-cur" aria-hidden="true">{E(cur_title)}</span>
-<ul class="pnav-links">{"".join(links)}</ul>
+<div class="pnav-groups"><ul class="pnav-links pnav-primary">{prim}</ul><ul class="pnav-links pnav-secondary">{sec}</ul></div>
 <div class="pnav-tools">
 <button class="pnav-btn" type="button" data-panel="pn-search" aria-expanded="false" aria-controls="pn-search">{LENS}<span class="lbl">Search</span></button>
 <button class="pnav-btn" type="button" data-panel="pn-loc" aria-expanded="false" aria-controls="pn-loc">{PIN}<span class="lbl" data-loc-label>Set location</span></button>
@@ -126,7 +128,7 @@ def pnav(current):
 </div>
 </div>
 <div class="pnav-panel" id="pn-menu" hidden>
-<div class="wrap"><ul class="pn-menu">{menu}<li><a href="/prepared365/"><b>Dashboard</b><span>Back to “What do you need today?”</span></a></li></ul></div>
+<div class="wrap"><ul class="pn-groups">{menu}<li class="pn-group"><ul class="pn-menu"><li><a href="/prepared365/"><b>Dashboard</b><span>Back to “What do you need today?”</span></a></li></ul></li></ul></div>
 </div>
 </nav>'''
 
@@ -144,7 +146,7 @@ def subnav(sec):
     chips = []
     for s in sec["subs"]:
         if s.get("planned"):
-            chips.append(f'<span class="chip planned" title="Planned, not available yet">{E(s["t"])} <small>Planned</small></span>')
+            chips.append(f'<a class="chip planned" href="#{s["a"]}" title="Planned, not available yet">{E(s["t"])} <small>Planned</small></a>')
         else:
             chips.append(f'<a class="chip" href="#{s["a"]}" data-sub="{s["a"]}">{E(s["t"])}</a>')
     return f'<nav class="subnav" aria-label="{E(sec["title"])} topics">{"".join(chips)}</nav>'
@@ -187,8 +189,9 @@ ICONS = {
 
 
 def tiles():
-    out = []
+    rows = {"primary": [], "secondary": []}
     for s in NAV:
+        out = rows["primary" if s.get("tier") == "primary" else "secondary"]
         subs = " · ".join(E(x["t"]) for x in s["subs"] if not x.get("planned"))
         extra = ""
         if s["id"] == "get-help":
@@ -201,7 +204,8 @@ def tiles():
             f'<p class="t-desc">{E(s["desc"])}</p>'
             f'<p class="t-subs">{subs}</p>'
             f'<p class="t-live" data-tile="{s["id"]}"></p>{extra}</li>')
-    return '<ul class="tiles">' + "\n".join(out) + "</ul>"
+    return ('<ul class="tiles tiles-primary">' + "\n".join(rows["primary"]) + "</ul>"
+            '<ul class="tiles tiles-secondary">' + "\n".join(rows["secondary"]) + "</ul>")
 
 
 def dashboard(body):
@@ -218,10 +222,21 @@ def dashboard(body):
 '''
 
 
+def planned(sec_id):
+    sec = next(s for s in NAV if s["id"] == sec_id)
+    items = "".join(f'<li id="{x["a"]}"><b>{E(x["t"])}</b>{E(x.get("d", ""))}</li>' for x in sec["subs"] if x.get("planned"))
+    return f'<ul class="planned">{items}</ul>'
+
+
+def fill(body):
+    import re
+    return re.sub(r"<!--PLANNED:([\w-]+)-->", lambda m: planned(m.group(1)), body)
+
+
 def main():
     by_id = {s["id"]: s for s in NAV}
     for slug in BUILD:
-        body = (PAGES / f"{slug}.html").read_text()
+        body = fill((PAGES / f"{slug}.html").read_text())
         if slug == "index":
             (OUT / "index.html").write_text(dashboard(body))
             print("built prepared365/index.html")

@@ -7,7 +7,7 @@ on:
     branches: [main]
     paths:
       - "prepared365/content.json"
-      - "prepared365/index.html"
+      - "prepared365/**/index.html"
       - "scripts/prepared365/**"
       - ".github/workflows/prepared365-links.yml"
 permissions:

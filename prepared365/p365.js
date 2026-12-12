@@ -318,16 +318,31 @@
     }
     return '<a href="tel:' + esc(w.v) + '">' + WAY[w.k] + (w.k === 'tty' ? ' ' + esc(w.v.length > 4 ? w.v.replace(/^1?(\d{3})(\d{3})(\d{4})$/, '1-$1-$2-$3') : w.v) : '') + '</a>';
   }
+  function contactCard(c, tag) {
+    var call = c.how.filter(function (w) { return w.k === 'call'; })[0];
+    return '<div class="ct' + (c.id === '911' || c.id === '988' ? ' hot' : '') + '" id="' + esc(c.id === '911' ? 'call-911' : c.id) + '"><' + tag + '>' + esc(c.name) + '</' + tag + '>' +
+      (call ? '<a class="num" href="tel:' + esc(call.v) + '">' + esc(c.primary) + '</a>' : '<span class="num">' + esc(c.primary) + '</span>') +
+      '<div class="ways">' + c.how.map(wayLink).join('') + '</div><p>' + esc(c.note) + '</p>' +
+      '<p class="src">Source: ' + srcLink(c.src) + '</p></div>';
+  }
   function renderContacts() {
-    var box = $('#contacts'); if (!box) return;
-    box.innerHTML = C.contacts.map(function (c) {
-      var call = c.how.filter(function (w) { return w.k === 'call'; })[0];
-      return '<div class="ct' + (c.id === '911' || c.id === '988' ? ' hot' : '') + '" id="' + esc(c.id === '911' ? 'call-911' : c.id) + '"><h3>' + esc(c.name) + '</h3>' +
-        (call ? '<a class="num" href="tel:' + esc(call.v) + '">' + esc(c.primary) + '</a>' : '<span class="num">' + esc(c.primary) + '</span>') +
-        '<div class="ways">' + c.how.map(wayLink).join('') + '</div><p>' + esc(c.note) + '</p>' +
-        '<p class="src">Source: ' + srcLink(c.src) + '</p></div>';
-    }).join('');
+    var box = $('#contacts');
+    if (box && PAGE === 'get-help') {
+      var subs = C.nav.filter(function (n) { return n.id === 'get-help'; })[0].subs.filter(function (x) { return !x.planned; });
+      box.className = 'ct-groups';
+      box.innerHTML = subs.map(function (g, gi) {
+        var list = C.contacts.filter(function (c) { return c.group === g.a; });
+        if (!list.length) return '';
+        var cards = '<div class="contacts">' + list.map(function (c) { return contactCard(c, 'h4'); }).join('') + '</div>';
+        if (gi === 0) return '<div class="ct-group" id="' + esc(g.a) + '"><h3>' + esc(g.t) + '</h3>' + cards + '</div>';
+        return '<details class="hz ct-group" id="' + esc(g.a) + '"><summary><span class="k" aria-hidden="true">' + list.length + '</span><h3>' + esc(g.t) + '</h3><span class="ct-count">' + list.length + ' help line' + (list.length === 1 ? '' : 's') + '</span></summary><div class="in">' + cards + '</div></details>';
+      }).join('');
+    } else if (box) {
+      box.innerHTML = C.contacts.map(function (c) { return contactCard(c, 'h3'); }).join('');
+    }
     if ($('#ct-verified')) $('#ct-verified').textContent = 'Numbers last verified ' + longDate(C.verified) + '.';
+    var sup = $('#support-lines');
+    if (sup) sup.innerHTML = ['fema', 'sba', '211', 'ddh'].map(function (id) { return C.contacts.filter(function (c) { return c.id === id; })[0]; }).filter(Boolean).map(function (c) { return contactCard(c, 'h3'); }).join('');
   }
   function renderCards() {
     var box = $('#qcards'); if (!box) return;
@@ -650,6 +665,20 @@
   })();
   window.P365Print = P365Print;
 
+  /* ---------- direct links: open the right tab or section, then scroll ---------- */
+  var TAB_FOR = { kit: 't-kit', checklists: 't-plan', 'contact-sheet': 't-sheet' };
+  function goToHash() {
+    var h = location.hash.slice(1); if (!h) return;
+    $$('.subnav [href]').forEach(function (a) { a.classList.toggle('on', a.getAttribute('href') === '#' + h); });
+    var el;
+    if (TAB_FOR[h] && $('#' + TAB_FOR[h])) { $('#' + TAB_FOR[h]).click(); el = $('#tools'); }
+    else el = document.getElementById(h);
+    if (!el) return;
+    for (var d = el; d; d = d.parentElement) if (d.tagName === 'DETAILS') d.open = true;
+    if (/^calendar-/.test(h) && el.tagName === 'BUTTON') el.click();
+    el.scrollIntoView({ block: 'start' });
+  }
+
   /* ---------- boot ---------- */
   locChanged();
   fetch(BASE + 'content.json', { cache: 'no-cache' }).then(function (r) { return r.json(); }).then(function (j) {
@@ -657,10 +686,7 @@
     renderContacts(); renderCards(); renderKit(); renderChecklists(); initSheet(); renderHazards(); renderRecover(); renderCalendar(); renderAbout();
     renderDashboard(); initRespond(); buildIndex();
     searchBoxes.forEach(function (b) { if (b._run) b._run(); });
-    if (PAGE !== 'respond' && location.hash) {
-      var el = document.getElementById(location.hash.slice(1));
-      if (el) { if (el.tagName === 'DETAILS') el.open = true; el.scrollIntoView({ block: 'start' }); }
-    }
+    if (PAGE !== 'respond') { goToHash(); window.addEventListener('hashchange', goToHash); }
   }).catch(function () {
     var c = $('#contacts') || $('#qcards');
     if (c) c.innerHTML = '<div class="empty"><strong>This section could not load.</strong>In an emergency call 911. Crisis: call or text 988. Poison Help: 1-800-222-1222.</div>';
