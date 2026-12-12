@@ -40,7 +40,13 @@ def http(url, data=None, headers=None, timeout=90, tries=3):
             last = e; time.sleep(3 * (i + 1))
     raise last
 
-def jget(url, **kw): return json.loads(http(url, **kw))
+def jget(url, **kw):
+    for i in range(3):
+        b = http(url, **kw)
+        try: return json.loads(b)
+        except ValueError:
+            if i == 2: raise RuntimeError(f'invalid JSON from {url.split("?")[0]} ({len(b)} bytes)')
+            time.sleep(10 * (i + 1))
 
 def stream_lines(url):
     """Yield text lines from a (possibly large) download without holding it all in memory."""
@@ -243,9 +249,9 @@ def cfoi():
                 if c and row.get('event_code') == c and row.get('area_code') == 'N00': cands.setdefault(k, []).append(row)
         log('  CFOI base row:', base, '| candidates:', {k: [(r['series_id'], r.get('category_code'), r.get('datatype_code'), r.get('case_code')) for r in v][:6] for k, v in cands.items()})
         if base:
-            same = ('datatype_code', 'industry_code', 'source_code', 'occupation_code', 'seasonal')
+            same = ('category_code', 'datatype_code', 'seasonal')  # all workers, fatal injury count
             for k, rows in cands.items():
-                pick = [r for r in rows if all(r.get(f) == base.get(f) for f in same if f in base)]
+                pick = [r for r in rows if all(r.get(f) == base.get(f) for f in same)]
                 if pick: known[k] = (pick[0]['series_id'], 'Fatal injuries (count), all workers, event: ' + TARGETS[k] + ', All U.S.')
             json.dump(known, open(cache, 'w'), indent=1)
     for k in TARGETS:
