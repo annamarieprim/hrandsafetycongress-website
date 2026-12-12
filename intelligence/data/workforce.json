@@ -1,0 +1,1729 @@
+{
+ "meta": {
+  "title": "Workforce indicators",
+  "source": "U.S. Bureau of Labor Statistics (CPS, JOLTS, CES)",
+  "source_url": "https://www.bls.gov/bls/api_features.htm",
+  "kind": "published",
+  "finality": "Mixed: recent months preliminary",
+  "reporting_period": "Monthly through 2026-11",
+  "status_note": "Recent months are preliminary and are revised by BLS.",
+  "refreshed_at": "2026-12-12T15:46:38Z",
+  "last_attempt": "2026-12-12T15:46:38Z",
+  "ok": true,
+  "error": null
+ },
+ "data": {
+  "LNS14000000": {
+   "name": "Unemployment rate",
+   "unit": "%",
+   "description": "Current Population Survey, seasonally adjusted",
+   "points": [
+    {
+     "year": "2021",
+     "period": "M11",
+     "label": "November",
+     "value": 4.1,
+     "preliminary": false
+    },
+    {
+     "year": "2021",
+     "period": "M12",
+     "label": "December",
+     "value": 3.9,
+     "preliminary": false
+    },
+    {
+     "year": "2022",
+     "period": "M01",
+     "label": "January",
+     "value": 4.0,
+     "preliminary": false
+    },
+    {
+     "year": "2022",
+     "period": "M02",
+     "label": "February",
+     "value": 3.9,
+     "preliminary": false
+    },
+    {
+     "year": "2022",
+     "period": "M03",
+     "label": "March",
+     "value": 3.7,
+     "preliminary": false
+    },
+    {
+     "year": "2022",
+     "period": "M04",
+     "label": "April",
+     "value": 3.7,
+     "preliminary": false
+    },
+    {
+     "year": "2022",
+     "period": "M05",
+     "label": "May",
+     "value": 3.6,
+     "preliminary": false
+    },
+    {
+     "year": "2022",
+     "period": "M06",
+     "label": "June",
+     "value": 3.6,
+     "preliminary": false
+    },
+    {
+     "year": "2022",
+     "period": "M07",
+     "label": "July",
+     "value": 3.5,
+     "preliminary": false
+    },
+    {
+     "year": "2022",
+     "period": "M08",
+     "label": "August",
+     "value": 3.6,
+     "preliminary": false
+    },
+    {
+     "year": "2022",
+     "period": "M09",
+     "label": "September",
+     "value": 3.5,
+     "preliminary": false
+    },
+    {
+     "year": "2022",
+     "period": "M10",
+     "label": "October",
+     "value": 3.6,
+     "preliminary": false
+    },
+    {
+     "year": "2022",
+     "period": "M11",
+     "label": "November",
+     "value": 3.6,
+     "preliminary": false
+    },
+    {
+     "year": "2022",
+     "period": "M12",
+     "label": "December",
+     "value": 3.5,
+     "preliminary": false
+    },
+    {
+     "year": "2023",
+     "period": "M01",
+     "label": "January",
+     "value": 3.5,
+     "preliminary": false
+    },
+    {
+     "year": "2023",
+     "period": "M02",
+     "label": "February",
+     "value": 3.6,
+     "preliminary": false
+    },
+    {
+     "year": "2023",
+     "period": "M03",
+     "label": "March",
+     "value": 3.5,
+     "preliminary": false
+    },
+    {
+     "year": "2023",
+     "period": "M04",
+     "label": "April",
+     "value": 3.4,
+     "preliminary": false
+    },
+    {
+     "year": "2023",
+     "period": "M05",
+     "label": "May",
+     "value": 3.6,
+     "preliminary": false
+    },
+    {
+     "year": "2023",
+     "period": "M06",
+     "label": "June",
+     "value": 3.6,
+     "preliminary": false
+    },
+    {
+     "year": "2023",
+     "period": "M07",
+     "label": "July",
+     "value": 3.5,
+     "preliminary": false
+    },
+    {
+     "year": "2023",
+     "period": "M08",
+     "label": "August",
+     "value": 3.7,
+     "preliminary": false
+    },
+    {
+     "year": "2023",
+     "period": "M09",
+     "label": "September",
+     "value": 3.7,
+     "preliminary": false
+    },
+    {
+     "year": "2023",
+     "period": "M10",
+     "label": "October",
+     "value": 3.9,
+     "preliminary": false
+    },
+    {
+     "year": "2023",
+     "period": "M11",
+     "label": "November",
+     "value": 3.7,
+     "preliminary": false
+    },
+    {
+     "year": "2023",
+     "period": "M12",
+     "label": "December",
+     "value": 3.8,
+     "preliminary": false
+    },
+    {
+     "year": "2024",
+     "period": "M01",
+     "label": "January",
+     "value": 3.7,
+     "preliminary": false
+    },
+    {
+     "year": "2024",
+     "period": "M02",
+     "label": "February",
+     "value": 3.9,
+     "preliminary": false
+    },
+    {
+     "year": "2024",
+     "period": "M03",
+     "label": "March",
+     "value": 3.9,
+     "preliminary": false
+    },
+    {
+     "year": "2024",
+     "period": "M04",
+     "label": "April",
+     "value": 3.9,
+     "preliminary": false
+    },
+    {
+     "year": "2024",
+     "period": "M05",
+     "label": "May",
+     "value": 3.9,
+     "preliminary": false
+    },
+    {
+     "year": "2024",
+     "period": "M06",
+     "label": "June",
+     "value": 4.1,
+     "preliminary": false
+    },
+    {
+     "year": "2024",
+     "period": "M07",
+     "label": "July",
+     "value": 4.2,
+     "preliminary": false
+    },
+    {
+     "year": "2024",
+     "period": "M08",
+     "label": "August",
+     "value": 4.2,
+     "preliminary": false
+    },
+    {
+     "year": "2024",
+     "period": "M09",
+     "label": "September",
+     "value": 4.1,
+     "preliminary": false
+    },
+    {
+     "year": "2024",
+     "period": "M10",
+     "label": "October",
+     "value": 4.1,
+     "preliminary": false
+    },
+    {
+     "year": "2024",
+     "period": "M11",
+     "label": "November",
+     "value": 4.2,
+     "preliminary": false
+    },
+    {
+     "year": "2024",
+     "period": "M12",
+     "label": "December",
+     "value": 4.1,
+     "preliminary": false
+    },
+    {
+     "year": "2025",
+     "period": "M01",
+     "label": "January",
+     "value": 4.0,
+     "preliminary": false
+    },
+    {
+     "year": "2025",
+     "period": "M02",
+     "label": "February",
+     "value": 4.2,
+     "preliminary": false
+    },
+    {
+     "year": "2025",
+     "period": "M03",
+     "label": "March",
+     "value": 4.2,
+     "preliminary": false
+    },
+    {
+     "year": "2025",
+     "period": "M04",
+     "label": "April",
+     "value": 4.2,
+     "preliminary": false
+    },
+    {
+     "year": "2025",
+     "period": "M05",
+     "label": "May",
+     "value": 4.3,
+     "preliminary": false
+    },
+    {
+     "year": "2025",
+     "period": "M06",
+     "label": "June",
+     "value": 4.1,
+     "preliminary": false
+    },
+    {
+     "year": "2025",
+     "period": "M07",
+     "label": "July",
+     "value": 4.3,
+     "preliminary": false
+    },
+    {
+     "year": "2025",
+     "period": "M08",
+     "label": "August",
+     "value": 4.3,
+     "preliminary": false
+    },
+    {
+     "year": "2025",
+     "period": "M09",
+     "label": "September",
+     "value": 4.4,
+     "preliminary": false
+    },
+    {
+     "year": "2025",
+     "period": "M11",
+     "label": "November",
+     "value": 4.5,
+     "preliminary": false
+    },
+    {
+     "year": "2025",
+     "period": "M12",
+     "label": "December",
+     "value": 4.4,
+     "preliminary": false
+    },
+    {
+     "year": "2026",
+     "period": "M01",
+     "label": "January",
+     "value": 4.3,
+     "preliminary": false
+    },
+    {
+     "year": "2026",
+     "period": "M02",
+     "label": "February",
+     "value": 4.4,
+     "preliminary": false
+    },
+    {
+     "year": "2026",
+     "period": "M03",
+     "label": "March",
+     "value": 4.3,
+     "preliminary": false
+    },
+    {
+     "year": "2026",
+     "period": "M04",
+     "label": "April",
+     "value": 4.3,
+     "preliminary": false
+    },
+    {
+     "year": "2026",
+     "period": "M05",
+     "label": "May",
+     "value": 4.3,
+     "preliminary": false
+    },
+    {
+     "year": "2026",
+     "period": "M06",
+     "label": "June",
+     "value": 4.2,
+     "preliminary": false
+    },
+    {
+     "year": "2026",
+     "period": "M07",
+     "label": "July",
+     "value": 4.1,
+     "preliminary": false
+    },
+    {
+     "year": "2026",
+     "period": "M08",
+     "label": "August",
+     "value": 4.1,
+     "preliminary": false
+    },
+    {
+     "year": "2026",
+     "period": "M09",
+     "label": "September",
+     "value": 4.2,
+     "preliminary": false
+    },
+    {
+     "year": "2026",
+     "period": "M10",
+     "label": "October",
+     "value": 4.1,
+     "preliminary": false
+    },
+    {
+     "year": "2026",
+     "period": "M11",
+     "label": "November",
+     "value": 4.0,
+     "preliminary": false
+    }
+   ],
+   "url": "https://data.bls.gov/timeseries/LNS14000000"
+  },
+  "JTS000000000000000QUR": {
+   "name": "Quits rate",
+   "unit": "%",
+   "description": "JOLTS, total nonfarm, seasonally adjusted",
+   "points": [
+    {
+     "year": "2021",
+     "period": "M11",
+     "label": "November",
+     "value": 3.0,
+     "preliminary": false
+    },
+    {
+     "year": "2021",
+     "period": "M12",
+     "label": "December",
+     "value": 2.9,
+     "preliminary": false
+    },
+    {
+     "year": "2022",
+     "period": "M01",
+     "label": "January",
+     "value": 2.9,
+     "preliminary": false
+    },
+    {
+     "year": "2022",
+     "period": "M02",
+     "label": "February",
+     "value": 2.8,
+     "preliminary": false
+    },
+    {
+     "year": "2022",
+     "period": "M03",
+     "label": "March",
+     "value": 2.9,
+     "preliminary": false
+    },
+    {
+     "year": "2022",
+     "period": "M04",
+     "label": "April",
+     "value": 3.0,
+     "preliminary": false
+    },
+    {
+     "year": "2022",
+     "period": "M05",
+     "label": "May",
+     "value": 2.8,
+     "preliminary": false
+    },
+    {
+     "year": "2022",
+     "period": "M06",
+     "label": "June",
+     "value": 2.7,
+     "preliminary": false
+    },
+    {
+     "year": "2022",
+     "period": "M07",
+     "label": "July",
+     "value": 2.6,
+     "preliminary": false
+    },
+    {
+     "year": "2022",
+     "period": "M08",
+     "label": "August",
+     "value": 2.8,
+     "preliminary": false
+    },
+    {
+     "year": "2022",
+     "period": "M09",
+     "label": "September",
+     "value": 2.7,
+     "preliminary": false
+    },
+    {
+     "year": "2022",
+     "period": "M10",
+     "label": "October",
+     "value": 2.6,
+     "preliminary": false
+    },
+    {
+     "year": "2022",
+     "period": "M11",
+     "label": "November",
+     "value": 2.6,
+     "preliminary": false
+    },
+    {
+     "year": "2022",
+     "period": "M12",
+     "label": "December",
+     "value": 2.7,
+     "preliminary": false
+    },
+    {
+     "year": "2023",
+     "period": "M01",
+     "label": "January",
+     "value": 2.5,
+     "preliminary": false
+    },
+    {
+     "year": "2023",
+     "period": "M02",
+     "label": "February",
+     "value": 2.5,
+     "preliminary": false
+    },
+    {
+     "year": "2023",
+     "period": "M03",
+     "label": "March",
+     "value": 2.4,
+     "preliminary": false
+    },
+    {
+     "year": "2023",
+     "period": "M04",
+     "label": "April",
+     "value": 2.3,
+     "preliminary": false
+    },
+    {
+     "year": "2023",
+     "period": "M05",
+     "label": "May",
+     "value": 2.6,
+     "preliminary": false
+    },
+    {
+     "year": "2023",
+     "period": "M06",
+     "label": "June",
+     "value": 2.4,
+     "preliminary": false
+    },
+    {
+     "year": "2023",
+     "period": "M07",
+     "label": "July",
+     "value": 2.3,
+     "preliminary": false
+    },
+    {
+     "year": "2023",
+     "period": "M08",
+     "label": "August",
+     "value": 2.3,
+     "preliminary": false
+    },
+    {
+     "year": "2023",
+     "period": "M09",
+     "label": "September",
+     "value": 2.3,
+     "preliminary": false
+    },
+    {
+     "year": "2023",
+     "period": "M10",
+     "label": "October",
+     "value": 2.3,
+     "preliminary": false
+    },
+    {
+     "year": "2023",
+     "period": "M11",
+     "label": "November",
+     "value": 2.3,
+     "preliminary": false
+    },
+    {
+     "year": "2023",
+     "period": "M12",
+     "label": "December",
+     "value": 2.2,
+     "preliminary": false
+    },
+    {
+     "year": "2024",
+     "period": "M01",
+     "label": "January",
+     "value": 2.1,
+     "preliminary": false
+    },
+    {
+     "year": "2024",
+     "period": "M02",
+     "label": "February",
+     "value": 2.2,
+     "preliminary": false
+    },
+    {
+     "year": "2024",
+     "period": "M03",
+     "label": "March",
+     "value": 2.1,
+     "preliminary": false
+    },
+    {
+     "year": "2024",
+     "period": "M04",
+     "label": "April",
+     "value": 2.2,
+     "preliminary": false
+    },
+    {
+     "year": "2024",
+     "period": "M05",
+     "label": "May",
+     "value": 2.1,
+     "preliminary": false
+    },
+    {
+     "year": "2024",
+     "period": "M06",
+     "label": "June",
+     "value": 2.1,
+     "preliminary": false
+    },
+    {
+     "year": "2024",
+     "period": "M07",
+     "label": "July",
+     "value": 2.1,
+     "preliminary": false
+    },
+    {
+     "year": "2024",
+     "period": "M08",
+     "label": "August",
+     "value": 2.1,
+     "preliminary": false
+    },
+    {
+     "year": "2024",
+     "period": "M09",
+     "label": "September",
+     "value": 2.0,
+     "preliminary": false
+    },
+    {
+     "year": "2024",
+     "period": "M10",
+     "label": "October",
+     "value": 2.0,
+     "preliminary": false
+    },
+    {
+     "year": "2024",
+     "period": "M11",
+     "label": "November",
+     "value": 1.9,
+     "preliminary": false
+    },
+    {
+     "year": "2024",
+     "period": "M12",
+     "label": "December",
+     "value": 1.9,
+     "preliminary": false
+    },
+    {
+     "year": "2025",
+     "period": "M01",
+     "label": "January",
+     "value": 2.0,
+     "preliminary": false
+    },
+    {
+     "year": "2025",
+     "period": "M02",
+     "label": "February",
+     "value": 2.0,
+     "preliminary": false
+    },
+    {
+     "year": "2025",
+     "period": "M03",
+     "label": "March",
+     "value": 2.2,
+     "preliminary": false
+    },
+    {
+     "year": "2025",
+     "period": "M04",
+     "label": "April",
+     "value": 2.0,
+     "preliminary": false
+    },
+    {
+     "year": "2025",
+     "period": "M05",
+     "label": "May",
+     "value": 2.1,
+     "preliminary": false
+    },
+    {
+     "year": "2025",
+     "period": "M06",
+     "label": "June",
+     "value": 2.1,
+     "preliminary": false
+    },
+    {
+     "year": "2025",
+     "period": "M07",
+     "label": "July",
+     "value": 2.0,
+     "preliminary": false
+    },
+    {
+     "year": "2025",
+     "period": "M08",
+     "label": "August",
+     "value": 2.0,
+     "preliminary": false
+    },
+    {
+     "year": "2025",
+     "period": "M09",
+     "label": "September",
+     "value": 1.9,
+     "preliminary": false
+    },
+    {
+     "year": "2025",
+     "period": "M10",
+     "label": "October",
+     "value": 1.9,
+     "preliminary": false
+    },
+    {
+     "year": "2025",
+     "period": "M11",
+     "label": "November",
+     "value": 2.0,
+     "preliminary": false
+    },
+    {
+     "year": "2025",
+     "period": "M12",
+     "label": "December",
+     "value": 2.0,
+     "preliminary": false
+    },
+    {
+     "year": "2026",
+     "period": "M01",
+     "label": "January",
+     "value": 2.0,
+     "preliminary": false
+    },
+    {
+     "year": "2026",
+     "period": "M02",
+     "label": "February",
+     "value": 1.9,
+     "preliminary": false
+    },
+    {
+     "year": "2026",
+     "period": "M03",
+     "label": "March",
+     "value": 2.0,
+     "preliminary": false
+    },
+    {
+     "year": "2026",
+     "period": "M04",
+     "label": "April",
+     "value": 1.9,
+     "preliminary": false
+    },
+    {
+     "year": "2026",
+     "period": "M05",
+     "label": "May",
+     "value": 2.0,
+     "preliminary": false
+    },
+    {
+     "year": "2026",
+     "period": "M06",
+     "label": "June",
+     "value": 2.0,
+     "preliminary": false
+    },
+    {
+     "year": "2026",
+     "period": "M07",
+     "label": "July",
+     "value": 1.9,
+     "preliminary": false
+    },
+    {
+     "year": "2026",
+     "period": "M08",
+     "label": "August",
+     "value": 1.9,
+     "preliminary": false
+    },
+    {
+     "year": "2026",
+     "period": "M09",
+     "label": "September",
+     "value": 2.2,
+     "preliminary": false
+    },
+    {
+     "year": "2026",
+     "period": "M10",
+     "label": "October",
+     "value": 2.1,
+     "preliminary": true
+    }
+   ],
+   "url": "https://data.bls.gov/timeseries/JTS000000000000000QUR"
+  },
+  "JTS000000000000000JOR": {
+   "name": "Job openings rate",
+   "unit": "%",
+   "description": "JOLTS, total nonfarm, seasonally adjusted",
+   "points": [
+    {
+     "year": "2021",
+     "period": "M11",
+     "label": "November",
+     "value": 7.0,
+     "preliminary": false
+    },
+    {
+     "year": "2021",
+     "period": "M12",
+     "label": "December",
+     "value": 7.1,
+     "preliminary": false
+    },
+    {
+     "year": "2022",
+     "period": "M01",
+     "label": "January",
+     "value": 7.0,
+     "preliminary": false
+    },
+    {
+     "year": "2022",
+     "period": "M02",
+     "label": "February",
+     "value": 7.2,
+     "preliminary": false
+    },
+    {
+     "year": "2022",
+     "period": "M03",
+     "label": "March",
+     "value": 7.5,
+     "preliminary": false
+    },
+    {
+     "year": "2022",
+     "period": "M04",
+     "label": "April",
+     "value": 7.3,
+     "preliminary": false
+    },
+    {
+     "year": "2022",
+     "period": "M05",
+     "label": "May",
+     "value": 7.1,
+     "preliminary": false
+    },
+    {
+     "year": "2022",
+     "period": "M06",
+     "label": "June",
+     "value": 6.9,
+     "preliminary": false
+    },
+    {
+     "year": "2022",
+     "period": "M07",
+     "label": "July",
+     "value": 7.0,
+     "preliminary": false
+    },
+    {
+     "year": "2022",
+     "period": "M08",
+     "label": "August",
+     "value": 6.2,
+     "preliminary": false
+    },
+    {
+     "year": "2022",
+     "period": "M09",
+     "label": "September",
+     "value": 6.6,
+     "preliminary": false
+    },
+    {
+     "year": "2022",
+     "period": "M10",
+     "label": "October",
+     "value": 6.4,
+     "preliminary": false
+    },
+    {
+     "year": "2022",
+     "period": "M11",
+     "label": "November",
+     "value": 6.4,
+     "preliminary": false
+    },
+    {
+     "year": "2022",
+     "period": "M12",
+     "label": "December",
+     "value": 6.6,
+     "preliminary": false
+    },
+    {
+     "year": "2023",
+     "period": "M01",
+     "label": "January",
+     "value": 6.2,
+     "preliminary": false
+    },
+    {
+     "year": "2023",
+     "period": "M02",
+     "label": "February",
+     "value": 6.0,
+     "preliminary": false
+    },
+    {
+     "year": "2023",
+     "period": "M03",
+     "label": "March",
+     "value": 5.9,
+     "preliminary": false
+    },
+    {
+     "year": "2023",
+     "period": "M04",
+     "label": "April",
+     "value": 6.0,
+     "preliminary": false
+    },
+    {
+     "year": "2023",
+     "period": "M05",
+     "label": "May",
+     "value": 5.7,
+     "preliminary": false
+    },
+    {
+     "year": "2023",
+     "period": "M06",
+     "label": "June",
+     "value": 5.6,
+     "preliminary": false
+    },
+    {
+     "year": "2023",
+     "period": "M07",
+     "label": "July",
+     "value": 5.3,
+     "preliminary": false
+    },
+    {
+     "year": "2023",
+     "period": "M08",
+     "label": "August",
+     "value": 5.6,
+     "preliminary": false
+    },
+    {
+     "year": "2023",
+     "period": "M09",
+     "label": "September",
+     "value": 5.6,
+     "preliminary": false
+    },
+    {
+     "year": "2023",
+     "period": "M10",
+     "label": "October",
+     "value": 5.2,
+     "preliminary": false
+    },
+    {
+     "year": "2023",
+     "period": "M11",
+     "label": "November",
+     "value": 5.2,
+     "preliminary": false
+    },
+    {
+     "year": "2023",
+     "period": "M12",
+     "label": "December",
+     "value": 5.2,
+     "preliminary": false
+    },
+    {
+     "year": "2024",
+     "period": "M01",
+     "label": "January",
+     "value": 5.1,
+     "preliminary": false
+    },
+    {
+     "year": "2024",
+     "period": "M02",
+     "label": "February",
+     "value": 5.1,
+     "preliminary": false
+    },
+    {
+     "year": "2024",
+     "period": "M03",
+     "label": "March",
+     "value": 5.0,
+     "preliminary": false
+    },
+    {
+     "year": "2024",
+     "period": "M04",
+     "label": "April",
+     "value": 4.6,
+     "preliminary": false
+    },
+    {
+     "year": "2024",
+     "period": "M05",
+     "label": "May",
+     "value": 4.7,
+     "preliminary": false
+    },
+    {
+     "year": "2024",
+     "period": "M06",
+     "label": "June",
+     "value": 4.5,
+     "preliminary": false
+    },
+    {
+     "year": "2024",
+     "period": "M07",
+     "label": "July",
+     "value": 4.5,
+     "preliminary": false
+    },
+    {
+     "year": "2024",
+     "period": "M08",
+     "label": "August",
+     "value": 4.6,
+     "preliminary": false
+    },
+    {
+     "year": "2024",
+     "period": "M09",
+     "label": "September",
+     "value": 4.2,
+     "preliminary": false
+    },
+    {
+     "year": "2024",
+     "period": "M10",
+     "label": "October",
+     "value": 4.5,
+     "preliminary": false
+    },
+    {
+     "year": "2024",
+     "period": "M11",
+     "label": "November",
+     "value": 4.6,
+     "preliminary": false
+    },
+    {
+     "year": "2024",
+     "period": "M12",
+     "label": "December",
+     "value": 4.4,
+     "preliminary": false
+    },
+    {
+     "year": "2025",
+     "period": "M01",
+     "label": "January",
+     "value": 4.5,
+     "preliminary": false
+    },
+    {
+     "year": "2025",
+     "period": "M02",
+     "label": "February",
+     "value": 4.4,
+     "preliminary": false
+    },
+    {
+     "year": "2025",
+     "period": "M03",
+     "label": "March",
+     "value": 4.2,
+     "preliminary": false
+    },
+    {
+     "year": "2025",
+     "period": "M04",
+     "label": "April",
+     "value": 4.3,
+     "preliminary": false
+    },
+    {
+     "year": "2025",
+     "period": "M05",
+     "label": "May",
+     "value": 4.4,
+     "preliminary": false
+    },
+    {
+     "year": "2025",
+     "period": "M06",
+     "label": "June",
+     "value": 4.3,
+     "preliminary": false
+    },
+    {
+     "year": "2025",
+     "period": "M07",
+     "label": "July",
+     "value": 4.3,
+     "preliminary": false
+    },
+    {
+     "year": "2025",
+     "period": "M08",
+     "label": "August",
+     "value": 4.2,
+     "preliminary": false
+    },
+    {
+     "year": "2025",
+     "period": "M09",
+     "label": "September",
+     "value": 4.3,
+     "preliminary": false
+    },
+    {
+     "year": "2025",
+     "period": "M10",
+     "label": "October",
+     "value": 4.3,
+     "preliminary": false
+    },
+    {
+     "year": "2025",
+     "period": "M11",
+     "label": "November",
+     "value": 4.1,
+     "preliminary": false
+    },
+    {
+     "year": "2025",
+     "period": "M12",
+     "label": "December",
+     "value": 4.0,
+     "preliminary": false
+    },
+    {
+     "year": "2026",
+     "period": "M01",
+     "label": "January",
+     "value": 4.4,
+     "preliminary": false
+    },
+    {
+     "year": "2026",
+     "period": "M02",
+     "label": "February",
+     "value": 4.2,
+     "preliminary": false
+    },
+    {
+     "year": "2026",
+     "period": "M03",
+     "label": "March",
+     "value": 4.2,
+     "preliminary": false
+    },
+    {
+     "year": "2026",
+     "period": "M04",
+     "label": "April",
+     "value": 4.6,
+     "preliminary": false
+    },
+    {
+     "year": "2026",
+     "period": "M05",
+     "label": "May",
+     "value": 4.5,
+     "preliminary": false
+    },
+    {
+     "year": "2026",
+     "period": "M06",
+     "label": "June",
+     "value": 4.3,
+     "preliminary": false
+    },
+    {
+     "year": "2026",
+     "period": "M07",
+     "label": "July",
+     "value": 4.4,
+     "preliminary": false
+    },
+    {
+     "year": "2026",
+     "period": "M08",
+     "label": "August",
+     "value": 4.3,
+     "preliminary": false
+    },
+    {
+     "year": "2026",
+     "period": "M09",
+     "label": "September",
+     "value": 4.5,
+     "preliminary": false
+    },
+    {
+     "year": "2026",
+     "period": "M10",
+     "label": "October",
+     "value": 4.6,
+     "preliminary": true
+    }
+   ],
+   "url": "https://data.bls.gov/timeseries/JTS000000000000000JOR"
+  },
+  "CES0000000001": {
+   "name": "Total nonfarm employment",
+   "unit": "thousands",
+   "description": "Current Employment Statistics, seasonally adjusted",
+   "points": [
+    {
+     "year": "2021",
+     "period": "M12",
+     "label": "December",
+     "value": 149816.0,
+     "preliminary": false
+    },
+    {
+     "year": "2022",
+     "period": "M01",
+     "label": "January",
+     "value": 150006.0,
+     "preliminary": false
+    },
+    {
+     "year": "2022",
+     "period": "M02",
+     "label": "February",
+     "value": 150825.0,
+     "preliminary": false
+    },
+    {
+     "year": "2022",
+     "period": "M03",
+     "label": "March",
+     "value": 151315.0,
+     "preliminary": false
+    },
+    {
+     "year": "2022",
+     "period": "M04",
+     "label": "April",
+     "value": 151623.0,
+     "preliminary": false
+    },
+    {
+     "year": "2022",
+     "period": "M05",
+     "label": "May",
+     "value": 151924.0,
+     "preliminary": false
+    },
+    {
+     "year": "2022",
+     "period": "M06",
+     "label": "June",
+     "value": 152358.0,
+     "preliminary": false
+    },
+    {
+     "year": "2022",
+     "period": "M07",
+     "label": "July",
+     "value": 153072.0,
+     "preliminary": false
+    },
+    {
+     "year": "2022",
+     "period": "M08",
+     "label": "August",
+     "value": 153362.0,
+     "preliminary": false
+    },
+    {
+     "year": "2022",
+     "period": "M09",
+     "label": "September",
+     "value": 153582.0,
+     "preliminary": false
+    },
+    {
+     "year": "2022",
+     "period": "M10",
+     "label": "October",
+     "value": 153939.0,
+     "preliminary": false
+    },
+    {
+     "year": "2022",
+     "period": "M11",
+     "label": "November",
+     "value": 154242.0,
+     "preliminary": false
+    },
+    {
+     "year": "2022",
+     "period": "M12",
+     "label": "December",
+     "value": 154342.0,
+     "preliminary": false
+    },
+    {
+     "year": "2023",
+     "period": "M01",
+     "label": "January",
+     "value": 154776.0,
+     "preliminary": false
+    },
+    {
+     "year": "2023",
+     "period": "M02",
+     "label": "February",
+     "value": 155066.0,
+     "preliminary": false
+    },
+    {
+     "year": "2023",
+     "period": "M03",
+     "label": "March",
+     "value": 155134.0,
+     "preliminary": false
+    },
+    {
+     "year": "2023",
+     "period": "M04",
+     "label": "April",
+     "value": 155375.0,
+     "preliminary": false
+    },
+    {
+     "year": "2023",
+     "period": "M05",
+     "label": "May",
+     "value": 155655.0,
+     "preliminary": false
+    },
+    {
+     "year": "2023",
+     "period": "M06",
+     "label": "June",
+     "value": 155880.0,
+     "preliminary": false
+    },
+    {
+     "year": "2023",
+     "period": "M07",
+     "label": "July",
+     "value": 156043.0,
+     "preliminary": false
+    },
+    {
+     "year": "2023",
+     "period": "M08",
+     "label": "August",
+     "value": 156261.0,
+     "preliminary": false
+    },
+    {
+     "year": "2023",
+     "period": "M09",
+     "label": "September",
+     "value": 156417.0,
+     "preliminary": false
+    },
+    {
+     "year": "2023",
+     "period": "M10",
+     "label": "October",
+     "value": 156576.0,
+     "preliminary": false
+    },
+    {
+     "year": "2023",
+     "period": "M11",
+     "label": "November",
+     "value": 156703.0,
+     "preliminary": false
+    },
+    {
+     "year": "2023",
+     "period": "M12",
+     "label": "December",
+     "value": 156857.0,
+     "preliminary": false
+    },
+    {
+     "year": "2024",
+     "period": "M01",
+     "label": "January",
+     "value": 157032.0,
+     "preliminary": false
+    },
+    {
+     "year": "2024",
+     "period": "M02",
+     "label": "February",
+     "value": 157238.0,
+     "preliminary": false
+    },
+    {
+     "year": "2024",
+     "period": "M03",
+     "label": "March",
+     "value": 157466.0,
+     "preliminary": false
+    },
+    {
+     "year": "2024",
+     "period": "M04",
+     "label": "April",
+     "value": 157530.0,
+     "preliminary": false
+    },
+    {
+     "year": "2024",
+     "period": "M05",
+     "label": "May",
+     "value": 157608.0,
+     "preliminary": false
+    },
+    {
+     "year": "2024",
+     "period": "M06",
+     "label": "June",
+     "value": 157695.0,
+     "preliminary": false
+    },
+    {
+     "year": "2024",
+     "period": "M07",
+     "label": "July",
+     "value": 157748.0,
+     "preliminary": false
+    },
+    {
+     "year": "2024",
+     "period": "M08",
+     "label": "August",
+     "value": 157757.0,
+     "preliminary": false
+    },
+    {
+     "year": "2024",
+     "period": "M09",
+     "label": "September",
+     "value": 157912.0,
+     "preliminary": false
+    },
+    {
+     "year": "2024",
+     "period": "M10",
+     "label": "October",
+     "value": 157945.0,
+     "preliminary": false
+    },
+    {
+     "year": "2024",
+     "period": "M11",
+     "label": "November",
+     "value": 158079.0,
+     "preliminary": false
+    },
+    {
+     "year": "2024",
+     "period": "M12",
+     "label": "December",
+     "value": 158316.0,
+     "preliminary": false
+    },
+    {
+     "year": "2025",
+     "period": "M01",
+     "label": "January",
+     "value": 158268.0,
+     "preliminary": false
+    },
+    {
+     "year": "2025",
+     "period": "M02",
+     "label": "February",
+     "value": 158310.0,
+     "preliminary": false
+    },
+    {
+     "year": "2025",
+     "period": "M03",
+     "label": "March",
+     "value": 158377.0,
+     "preliminary": false
+    },
+    {
+     "year": "2025",
+     "period": "M04",
+     "label": "April",
+     "value": 158485.0,
+     "preliminary": false
+    },
+    {
+     "year": "2025",
+     "period": "M05",
+     "label": "May",
+     "value": 158498.0,
+     "preliminary": false
+    },
+    {
+     "year": "2025",
+     "period": "M06",
+     "label": "June",
+     "value": 158478.0,
+     "preliminary": false
+    },
+    {
+     "year": "2025",
+     "period": "M07",
+     "label": "July",
+     "value": 158542.0,
+     "preliminary": false
+    },
+    {
+     "year": "2025",
+     "period": "M08",
+     "label": "August",
+     "value": 158472.0,
+     "preliminary": false
+    },
+    {
+     "year": "2025",
+     "period": "M09",
+     "label": "September",
+     "value": 158548.0,
+     "preliminary": false
+    },
+    {
+     "year": "2025",
+     "period": "M10",
+     "label": "October",
+     "value": 158408.0,
+     "preliminary": false
+    },
+    {
+     "year": "2025",
+     "period": "M11",
+     "label": "November",
+     "value": 158449.0,
+     "preliminary": false
+    },
+    {
+     "year": "2025",
+     "period": "M12",
+     "label": "December",
+     "value": 158432.0,
+     "preliminary": false
+    },
+    {
+     "year": "2026",
+     "period": "M01",
+     "label": "January",
+     "value": 158592.0,
+     "preliminary": false
+    },
+    {
+     "year": "2026",
+     "period": "M02",
+     "label": "February",
+     "value": 158436.0,
+     "preliminary": false
+    },
+    {
+     "year": "2026",
+     "period": "M03",
+     "label": "March",
+     "value": 158650.0,
+     "preliminary": false
+    },
+    {
+     "year": "2026",
+     "period": "M04",
+     "label": "April",
+     "value": 158798.0,
+     "preliminary": false
+    },
+    {
+     "year": "2026",
+     "period": "M05",
+     "label": "May",
+     "value": 158861.0,
+     "preliminary": false
+    },
+    {
+     "year": "2026",
+     "period": "M06",
+     "label": "June",
+     "value": 158892.0,
+     "preliminary": false
+    },
+    {
+     "year": "2026",
+     "period": "M07",
+     "label": "July",
+     "value": 158882.0,
+     "preliminary": false
+    },
+    {
+     "year": "2026",
+     "period": "M08",
+     "label": "August",
+     "value": 159068.0,
+     "preliminary": false
+    },
+    {
+     "year": "2026",
+     "period": "M09",
+     "label": "September",
+     "value": 159071.0,
+     "preliminary": false
+    },
+    {
+     "year": "2026",
+     "period": "M10",
+     "label": "October",
+     "value": 159215.0,
+     "preliminary": true
+    },
+    {
+     "year": "2026",
+     "period": "M11",
+     "label": "November",
+     "value": 159209.0,
+     "preliminary": true
+    }
+   ],
+   "url": "https://data.bls.gov/timeseries/CES0000000001"
+  }
+ }
+}

@@ -1,0 +1,14 @@
+{
+ "meta": {
+  "title": "Regulatory and safety developments",
+  "source": "Federal Register API (National Archives)",
+  "source_url": "https://www.federalregister.gov/developers/documentation/api/v1",
+  "kind": "published",
+  "finality": "Official publications",
+  "refreshed_at": null,
+  "last_attempt": "2026-12-12T15:46:38Z",
+  "ok": false,
+  "error": "HTTP Error 400: Bad Request"
+ },
+ "data": null
+}

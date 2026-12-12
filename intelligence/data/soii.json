@@ -1,0 +1,14 @@
+{
+ "meta": {
+  "title": "Nonfatal injury and illness rates",
+  "source": "U.S. Bureau of Labor Statistics, Survey of Occupational Injuries and Illnesses",
+  "source_url": "https://www.bls.gov/iif/nonfatal-injuries-and-illnesses-tables.htm",
+  "kind": "published",
+  "finality": "Annual estimates",
+  "refreshed_at": null,
+  "last_attempt": "2026-12-12T15:46:38Z",
+  "ok": false,
+  "error": "could not identify SOII codes from BLS mapping files"
+ },
+ "data": null
+}

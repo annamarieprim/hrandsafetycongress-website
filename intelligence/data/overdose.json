@@ -1,0 +1,897 @@
+{
+ "meta": {
+  "title": "Provisional drug overdose deaths",
+  "source": "CDC National Center for Health Statistics, Vital Statistics Rapid Release",
+  "source_url": "https://www.cdc.gov/nchs/nvss/vsrr/drug-overdose-data.htm",
+  "kind": "published",
+  "finality": "Provisional",
+  "reporting_period": "12-month periods ending 2020-01 to 2026-06",
+  "status_note": "Provisional counts. Reported values are incomplete for recent months; CDC also publishes predicted values that adjust for reporting delays.",
+  "refreshed_at": "2026-12-12T15:46:38Z",
+  "last_attempt": "2026-12-12T15:46:38Z",
+  "ok": true,
+  "error": null
+ },
+ "data": {
+  "us": [
+   {
+    "ym": "2020-07",
+    "reported": 85236.0,
+    "predicted": 85861.0,
+    "pct_complete": "100",
+    "name": "United States"
+   },
+   {
+    "ym": "2020-08",
+    "reported": 87293.0,
+    "predicted": 87918.0,
+    "pct_complete": "100",
+    "name": "United States"
+   },
+   {
+    "ym": "2020-09",
+    "reported": 88879.0,
+    "predicted": 89504.0,
+    "pct_complete": "100",
+    "name": "United States"
+   },
+   {
+    "ym": "2020-10",
+    "reported": 90093.0,
+    "predicted": 90735.0,
+    "pct_complete": "100",
+    "name": "United States"
+   },
+   {
+    "ym": "2020-11",
+    "reported": 91200.0,
+    "predicted": 91847.0,
+    "pct_complete": "100",
+    "name": "United States"
+   },
+   {
+    "ym": "2020-12",
+    "reported": 92478.0,
+    "predicted": 93129.0,
+    "pct_complete": "100",
+    "name": "United States"
+   },
+   {
+    "ym": "2021-01",
+    "reported": 94788.0,
+    "predicted": 95418.0,
+    "pct_complete": "100",
+    "name": "United States"
+   },
+   {
+    "ym": "2021-02",
+    "reported": 96118.0,
+    "predicted": 96747.0,
+    "pct_complete": "100",
+    "name": "United States"
+   },
+   {
+    "ym": "2021-03",
+    "reported": 98211.0,
+    "predicted": 98876.0,
+    "pct_complete": "100",
+    "name": "United States"
+   },
+   {
+    "ym": "2021-04",
+    "reported": 99772.0,
+    "predicted": 100508.0,
+    "pct_complete": "100",
+    "name": "United States"
+   },
+   {
+    "ym": "2021-05",
+    "reported": 99679.0,
+    "predicted": 100427.0,
+    "pct_complete": "100",
+    "name": "United States"
+   },
+   {
+    "ym": "2021-06",
+    "reported": 100569.0,
+    "predicted": 101358.0,
+    "pct_complete": "100",
+    "name": "United States"
+   },
+   {
+    "ym": "2021-07",
+    "reported": 101477.0,
+    "predicted": 102288.0,
+    "pct_complete": "100",
+    "name": "United States"
+   },
+   {
+    "ym": "2021-08",
+    "reported": 102612.0,
+    "predicted": 103447.0,
+    "pct_complete": "100",
+    "name": "United States"
+   },
+   {
+    "ym": "2021-09",
+    "reported": 104099.0,
+    "predicted": 104962.0,
+    "pct_complete": "100",
+    "name": "United States"
+   },
+   {
+    "ym": "2021-10",
+    "reported": 105528.0,
+    "predicted": 106405.0,
+    "pct_complete": "100",
+    "name": "United States"
+   },
+   {
+    "ym": "2021-11",
+    "reported": 106554.0,
+    "predicted": 107460.0,
+    "pct_complete": "100",
+    "name": "United States"
+   },
+   {
+    "ym": "2021-12",
+    "reported": 107573.0,
+    "predicted": 108553.0,
+    "pct_complete": "100",
+    "name": "United States"
+   },
+   {
+    "ym": "2022-01",
+    "reported": 107800.0,
+    "predicted": 108795.0,
+    "pct_complete": "100",
+    "name": "United States"
+   },
+   {
+    "ym": "2022-02",
+    "reported": 108636.0,
+    "predicted": 109649.0,
+    "pct_complete": "100",
+    "name": "United States"
+   },
+   {
+    "ym": "2022-03",
+    "reported": 108604.0,
+    "predicted": 109622.0,
+    "pct_complete": "100",
+    "name": "United States"
+   },
+   {
+    "ym": "2022-04",
+    "reported": 107785.0,
+    "predicted": 108785.0,
+    "pct_complete": "100",
+    "name": "United States"
+   },
+   {
+    "ym": "2022-05",
+    "reported": 107429.0,
+    "predicted": 108429.0,
+    "pct_complete": "100",
+    "name": "United States"
+   },
+   {
+    "ym": "2022-06",
+    "reported": 107370.0,
+    "predicted": 108326.0,
+    "pct_complete": "100",
+    "name": "United States"
+   },
+   {
+    "ym": "2022-07",
+    "reported": 107583.0,
+    "predicted": 108538.0,
+    "pct_complete": "100",
+    "name": "United States"
+   },
+   {
+    "ym": "2022-08",
+    "reported": 107474.0,
+    "predicted": 108444.0,
+    "pct_complete": "100",
+    "name": "United States"
+   },
+   {
+    "ym": "2022-09",
+    "reported": 107432.0,
+    "predicted": 108407.0,
+    "pct_complete": "100",
+    "name": "United States"
+   },
+   {
+    "ym": "2022-10",
+    "reported": 107819.0,
+    "predicted": 108799.0,
+    "pct_complete": "100",
+    "name": "United States"
+   },
+   {
+    "ym": "2022-11",
+    "reported": 108429.0,
+    "predicted": 109431.0,
+    "pct_complete": "100",
+    "name": "United States"
+   },
+   {
+    "ym": "2022-12",
+    "reported": 109413.0,
+    "predicted": 110393.0,
+    "pct_complete": "100",
+    "name": "United States"
+   },
+   {
+    "ym": "2023-01",
+    "reported": 109745.0,
+    "predicted": 110751.0,
+    "pct_complete": "100",
+    "name": "United States"
+   },
+   {
+    "ym": "2023-02",
+    "reported": 109714.0,
+    "predicted": 110720.0,
+    "pct_complete": "100",
+    "name": "United States"
+   },
+   {
+    "ym": "2023-03",
+    "reported": 110084.0,
+    "predicted": 111058.0,
+    "pct_complete": "100",
+    "name": "United States"
+   },
+   {
+    "ym": "2023-04",
+    "reported": 110774.0,
+    "predicted": 111739.0,
+    "pct_complete": "100",
+    "name": "United States"
+   },
+   {
+    "ym": "2023-05",
+    "reported": 111422.0,
+    "predicted": 112357.0,
+    "pct_complete": "100",
+    "name": "United States"
+   },
+   {
+    "ym": "2023-06",
+    "reported": 111466.0,
+    "predicted": 112412.0,
+    "pct_complete": "100",
+    "name": "United States"
+   },
+   {
+    "ym": "2023-07",
+    "reported": 111382.0,
+    "predicted": 112360.0,
+    "pct_complete": "100",
+    "name": "United States"
+   },
+   {
+    "ym": "2023-08",
+    "reported": 111451.0,
+    "predicted": 112418.0,
+    "pct_complete": "100",
+    "name": "United States"
+   },
+   {
+    "ym": "2023-09",
+    "reported": 110716.0,
+    "predicted": 111700.0,
+    "pct_complete": "100",
+    "name": "United States"
+   },
+   {
+    "ym": "2023-10",
+    "reported": 109703.0,
+    "predicted": 110748.0,
+    "pct_complete": "100",
+    "name": "United States"
+   },
+   {
+    "ym": "2023-11",
+    "reported": 108529.0,
+    "predicted": 109576.0,
+    "pct_complete": "100",
+    "name": "United States"
+   },
+   {
+    "ym": "2023-12",
+    "reported": 106881.0,
+    "predicted": 107966.0,
+    "pct_complete": "100",
+    "name": "United States"
+   },
+   {
+    "ym": "2024-01",
+    "reported": 105522.0,
+    "predicted": 106587.0,
+    "pct_complete": "100",
+    "name": "United States"
+   },
+   {
+    "ym": "2024-02",
+    "reported": 104361.0,
+    "predicted": 105405.0,
+    "pct_complete": "100",
+    "name": "United States"
+   },
+   {
+    "ym": "2024-03",
+    "reported": 102174.0,
+    "predicted": 103192.0,
+    "pct_complete": "100",
+    "name": "United States"
+   },
+   {
+    "ym": "2024-04",
+    "reported": 100052.0,
+    "predicted": 101049.0,
+    "pct_complete": "100",
+    "name": "United States"
+   },
+   {
+    "ym": "2024-05",
+    "reported": 97687.0,
+    "predicted": 98685.0,
+    "pct_complete": "100",
+    "name": "United States"
+   },
+   {
+    "ym": "2024-06",
+    "reported": 95741.0,
+    "predicted": 96726.0,
+    "pct_complete": "100",
+    "name": "United States"
+   },
+   {
+    "ym": "2024-07",
+    "reported": 93193.0,
+    "predicted": 94100.0,
+    "pct_complete": "100",
+    "name": "United States"
+   },
+   {
+    "ym": "2024-08",
+    "reported": 90202.0,
+    "predicted": 91043.0,
+    "pct_complete": "100",
+    "name": "United States"
+   },
+   {
+    "ym": "2024-09",
+    "reported": 87654.0,
+    "predicted": 88406.0,
+    "pct_complete": "100",
+    "name": "United States"
+   },
+   {
+    "ym": "2024-10",
+    "reported": 85178.0,
+    "predicted": 85835.0,
+    "pct_complete": "100",
+    "name": "United States"
+   },
+   {
+    "ym": "2024-11",
+    "reported": 82946.0,
+    "predicted": 83512.0,
+    "pct_complete": "100",
+    "name": "United States"
+   },
+   {
+    "ym": "2024-12",
+    "reported": 80860.0,
+    "predicted": 81313.0,
+    "pct_complete": "100",
+    "name": "United States"
+   },
+   {
+    "ym": "2025-01",
+    "reported": 79332.0,
+    "predicted": 79626.0,
+    "pct_complete": "100",
+    "name": "United States"
+   },
+   {
+    "ym": "2025-02",
+    "reported": 77831.0,
+    "predicted": 78056.0,
+    "pct_complete": "100",
+    "name": "United States"
+   },
+   {
+    "ym": "2025-03",
+    "reported": 77064.0,
+    "predicted": 77306.0,
+    "pct_complete": "100",
+    "name": "United States"
+   },
+   {
+    "ym": "2025-04",
+    "reported": 75967.0,
+    "predicted": 76176.0,
+    "pct_complete": "100",
+    "name": "United States"
+   },
+   {
+    "ym": "2025-05",
+    "reported": 74878.0,
+    "predicted": 75094.0,
+    "pct_complete": "100",
+    "name": "United States"
+   },
+   {
+    "ym": "2025-06",
+    "reported": 73905.0,
+    "predicted": 74120.0,
+    "pct_complete": "100",
+    "name": "United States"
+   },
+   {
+    "ym": "2025-07",
+    "reported": 72987.0,
+    "predicted": 73240.0,
+    "pct_complete": "100",
+    "name": "United States"
+   },
+   {
+    "ym": "2025-08",
+    "reported": 72373.0,
+    "predicted": 72889.0,
+    "pct_complete": "100",
+    "name": "United States"
+   },
+   {
+    "ym": "2025-09",
+    "reported": 71892.0,
+    "predicted": 72368.0,
+    "pct_complete": "100",
+    "name": "United States"
+   },
+   {
+    "ym": "2025-10",
+    "reported": 71384.0,
+    "predicted": 71779.0,
+    "pct_complete": "100",
+    "name": "United States"
+   },
+   {
+    "ym": "2025-11",
+    "reported": 71017.0,
+    "predicted": 71293.0,
+    "pct_complete": "100",
+    "name": "United States"
+   },
+   {
+    "ym": "2025-12",
+    "reported": 70646.0,
+    "predicted": 70735.0,
+    "pct_complete": "100",
+    "name": "United States"
+   },
+   {
+    "ym": "2026-01",
+    "reported": 69682.0,
+    "predicted": 69832.0,
+    "pct_complete": "100",
+    "name": "United States"
+   },
+   {
+    "ym": "2026-02",
+    "reported": 68992.0,
+    "predicted": 69217.0,
+    "pct_complete": "100",
+    "name": "United States"
+   },
+   {
+    "ym": "2026-03",
+    "reported": 67670.0,
+    "predicted": 68093.0,
+    "pct_complete": "100",
+    "name": "United States"
+   },
+   {
+    "ym": "2026-04",
+    "reported": 66636.0,
+    "predicted": 67243.0,
+    "pct_complete": "100",
+    "name": "United States"
+   },
+   {
+    "ym": "2026-05",
+    "reported": 65720.0,
+    "predicted": 66601.0,
+    "pct_complete": "100",
+    "name": "United States"
+   },
+   {
+    "ym": "2026-06",
+    "reported": 64433.0,
+    "predicted": 65724.0,
+    "pct_complete": "99.5",
+    "name": "United States"
+   }
+  ],
+  "by_state_latest": {
+   "AK": {
+    "ym": "2026-06",
+    "reported": 295.0,
+    "predicted": 295.0,
+    "pct_complete": "100",
+    "name": "Alaska"
+   },
+   "AL": {
+    "ym": "2026-06",
+    "reported": 749.0,
+    "predicted": 757.0,
+    "pct_complete": "99.5",
+    "name": "Alabama"
+   },
+   "AR": {
+    "ym": "2026-06",
+    "reported": 384.0,
+    "predicted": 384.0,
+    "pct_complete": "100",
+    "name": "Arkansas"
+   },
+   "AZ": {
+    "ym": "2026-06",
+    "reported": 2762.0,
+    "predicted": 2777.0,
+    "pct_complete": "99.5",
+    "name": "Arizona"
+   },
+   "CA": {
+    "ym": "2026-06",
+    "reported": 8132.0,
+    "predicted": 8471.0,
+    "pct_complete": "99.5",
+    "name": "California"
+   },
+   "CO": {
+    "ym": "2026-06",
+    "reported": 1865.0,
+    "predicted": 1865.0,
+    "pct_complete": "100",
+    "name": "Colorado"
+   },
+   "CT": {
+    "ym": "2026-06",
+    "reported": 775.0,
+    "predicted": 775.0,
+    "pct_complete": "100",
+    "name": "Connecticut"
+   },
+   "DC": {
+    "ym": "2026-06",
+    "reported": 320.0,
+    "predicted": 321.0,
+    "pct_complete": "100",
+    "name": "District of Columbia"
+   },
+   "DE": {
+    "ym": "2026-06",
+    "reported": 240.0,
+    "predicted": 240.0,
+    "pct_complete": "100",
+    "name": "Delaware"
+   },
+   "FL": {
+    "ym": "2026-06",
+    "reported": 3917.0,
+    "predicted": 3950.0,
+    "pct_complete": "99.5",
+    "name": "Florida"
+   },
+   "GA": {
+    "ym": "2026-06",
+    "reported": 1496.0,
+    "predicted": 1529.0,
+    "pct_complete": "99.5",
+    "name": "Georgia"
+   },
+   "HI": {
+    "ym": "2026-06",
+    "reported": 284.0,
+    "predicted": 291.0,
+    "pct_complete": "100",
+    "name": "Hawaii"
+   },
+   "IA": {
+    "ym": "2026-06",
+    "reported": 354.0,
+    "predicted": 354.0,
+    "pct_complete": "100",
+    "name": "Iowa"
+   },
+   "ID": {
+    "ym": "2026-06",
+    "reported": 269.0,
+    "predicted": 271.0,
+    "pct_complete": "100",
+    "name": "Idaho"
+   },
+   "IL": {
+    "ym": "2026-06",
+    "reported": 1849.0,
+    "predicted": 1871.0,
+    "pct_complete": "100",
+    "name": "Illinois"
+   },
+   "IN": {
+    "ym": "2026-06",
+    "reported": 1185.0,
+    "predicted": 1185.0,
+    "pct_complete": "100",
+    "name": "Indiana"
+   },
+   "KS": {
+    "ym": "2026-06",
+    "reported": 461.0,
+    "predicted": 462.0,
+    "pct_complete": "100",
+    "name": "Kansas"
+   },
+   "KY": {
+    "ym": "2026-06",
+    "reported": 1008.0,
+    "predicted": 1008.0,
+    "pct_complete": "100",
+    "name": "Kentucky"
+   },
+   "LA": {
+    "ym": "2026-06",
+    "reported": 1157.0,
+    "predicted": 1157.0,
+    "pct_complete": "100",
+    "name": "Louisiana"
+   },
+   "MA": {
+    "ym": "2026-06",
+    "reported": 1297.0,
+    "predicted": 1297.0,
+    "pct_complete": "100",
+    "name": "Massachusetts"
+   },
+   "MD": {
+    "ym": "2026-06",
+    "reported": 1293.0,
+    "predicted": 1295.0,
+    "pct_complete": "100",
+    "name": "Maryland"
+   },
+   "ME": {
+    "ym": "2026-06",
+    "reported": 347.0,
+    "predicted": 349.0,
+    "pct_complete": "100",
+    "name": "Maine"
+   },
+   "MI": {
+    "ym": "2026-06",
+    "reported": 1670.0,
+    "predicted": 1690.0,
+    "pct_complete": "100",
+    "name": "Michigan"
+   },
+   "MN": {
+    "ym": "2026-06",
+    "reported": 948.0,
+    "predicted": 948.0,
+    "pct_complete": "100",
+    "name": "Minnesota"
+   },
+   "MO": {
+    "ym": "2026-06",
+    "reported": 1173.0,
+    "predicted": 1173.0,
+    "pct_complete": "99.5",
+    "name": "Missouri"
+   },
+   "MS": {
+    "ym": "2026-06",
+    "reported": 400.0,
+    "predicted": 405.0,
+    "pct_complete": "100",
+    "name": "Mississippi"
+   },
+   "MT": {
+    "ym": "2026-06",
+    "reported": 164.0,
+    "predicted": 165.0,
+    "pct_complete": "100",
+    "name": "Montana"
+   },
+   "NC": {
+    "ym": "2026-06",
+    "reported": 1974.0,
+    "predicted": 2084.0,
+    "pct_complete": "100",
+    "name": "North Carolina"
+   },
+   "ND": {
+    "ym": "2026-06",
+    "reported": 104.0,
+    "predicted": 105.0,
+    "pct_complete": "100",
+    "name": "North Dakota"
+   },
+   "NE": {
+    "ym": "2026-06",
+    "reported": 169.0,
+    "predicted": 171.0,
+    "pct_complete": "100",
+    "name": "Nebraska"
+   },
+   "NH": {
+    "ym": "2026-06",
+    "reported": 229.0,
+    "predicted": 233.0,
+    "pct_complete": "99.5",
+    "name": "New Hampshire"
+   },
+   "NJ": {
+    "ym": "2026-06",
+    "reported": 1414.0,
+    "predicted": 1441.0,
+    "pct_complete": "99.2",
+    "name": "New Jersey"
+   },
+   "NM": {
+    "ym": "2026-06",
+    "reported": 1122.0,
+    "predicted": 1152.0,
+    "pct_complete": "100",
+    "name": "New Mexico"
+   },
+   "NV": {
+    "ym": "2026-06",
+    "reported": 1179.0,
+    "predicted": 1314.0,
+    "pct_complete": "100",
+    "name": "Nevada"
+   },
+   "NY": {
+    "ym": "2026-06",
+    "reported": 1693.0,
+    "predicted": 1767.0,
+    "pct_complete": "100",
+    "name": "New York"
+   },
+   "OH": {
+    "ym": "2026-06",
+    "reported": 2312.0,
+    "predicted": 2312.0,
+    "pct_complete": "100",
+    "name": "Ohio"
+   },
+   "OK": {
+    "ym": "2026-06",
+    "reported": 743.0,
+    "predicted": 762.0,
+    "pct_complete": "99.5",
+    "name": "Oklahoma"
+   },
+   "OR": {
+    "ym": "2026-06",
+    "reported": 535.0,
+    "predicted": 758.0,
+    "pct_complete": "100",
+    "name": "Oregon"
+   },
+   "PA": {
+    "ym": "2026-06",
+    "reported": 2496.0,
+    "predicted": 2559.0,
+    "pct_complete": "100",
+    "name": "Pennsylvania"
+   },
+   "PR": {
+    "ym": "2026-06",
+    "reported": 388.0,
+    "predicted": 401.0,
+    "pct_complete": "100",
+    "name": "Puerto Rico"
+   },
+   "RI": {
+    "ym": "2026-06",
+    "reported": 182.0,
+    "predicted": 190.0,
+    "pct_complete": "100",
+    "name": "Rhode Island"
+   },
+   "SC": {
+    "ym": "2026-06",
+    "reported": 1176.0,
+    "predicted": 1187.0,
+    "pct_complete": "100",
+    "name": "South Carolina"
+   },
+   "SD": {
+    "ym": "2026-06",
+    "reported": 82.0,
+    "predicted": 82.0,
+    "pct_complete": "100",
+    "name": "South Dakota"
+   },
+   "TN": {
+    "ym": "2026-06",
+    "reported": 1930.0,
+    "predicted": 1941.0,
+    "pct_complete": "100",
+    "name": "Tennessee"
+   },
+   "TX": {
+    "ym": "2026-06",
+    "reported": 4383.0,
+    "predicted": 4471.0,
+    "pct_complete": "100",
+    "name": "Texas"
+   },
+   "UT": {
+    "ym": "2026-06",
+    "reported": 636.0,
+    "predicted": 644.0,
+    "pct_complete": "100",
+    "name": "Utah"
+   },
+   "VA": {
+    "ym": "2026-06",
+    "reported": 1214.0,
+    "predicted": 1216.0,
+    "pct_complete": "100",
+    "name": "Virginia"
+   },
+   "VT": {
+    "ym": "2026-06",
+    "reported": 153.0,
+    "predicted": 153.0,
+    "pct_complete": "100",
+    "name": "Vermont"
+   },
+   "WA": {
+    "ym": "2026-06",
+    "reported": 2495.0,
+    "predicted": 2522.0,
+    "pct_complete": "100",
+    "name": "Washington"
+   },
+   "WI": {
+    "ym": "2026-06",
+    "reported": 940.0,
+    "predicted": 989.0,
+    "pct_complete": "100",
+    "name": "Wisconsin"
+   },
+   "WV": {
+    "ym": "2026-06",
+    "reported": 609.0,
+    "predicted": 635.0,
+    "pct_complete": "100",
+    "name": "West Virginia"
+   },
+   "WY": {
+    "ym": "2026-06",
+    "reported": 92.0,
+    "predicted": 92.0,
+    "pct_complete": "100",
+    "name": "Wyoming"
+   },
+   "YC": {
+    "ym": "2026-06",
+    "reported": 1777.0,
+    "predicted": 1842.0,
+    "pct_complete": "100",
+    "name": "New York City"
+   }
+  },
+  "latest_month": "2026-06"
+ }
+}
