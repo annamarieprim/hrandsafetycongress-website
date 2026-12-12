@@ -557,3 +557,21 @@ footer.ft .wrap{display:grid;gap:10px}
 .d365-bg i.t{width:62%;max-width:22px}
 .d365-bg{-webkit-mask-image:linear-gradient(90deg,rgba(0,0,0,.4) 0,rgba(0,0,0,.4) 50%,#000 56%);mask-image:linear-gradient(90deg,rgba(0,0,0,.4) 0,rgba(0,0,0,.4) 50%,#000 56%)}
 @media (max-width:860px){.d365-bg{-webkit-mask-image:none;mask-image:none;opacity:.45}}
+/* Prepare calendar section: navy band with 365 squares behind the month grid and daily list */
+#calendar{position:relative;overflow:hidden;background:#001257}
+#calendar .wrap{position:relative;z-index:1}
+#calendar h2{color:#FFFFFF}
+#calendar .lede{color:#DDE4FF}
+#calendar .d365-bg{-webkit-mask-image:none;mask-image:none;inset:16px}
+#calendar .d365-bg i{max-width:22px;width:40%}
+#calendar .d365-bg i.t{max-width:28px;width:52%}
+#calendar .modetail{box-shadow:0 10px 30px rgba(0,0,0,.25)}
+[data-theme="dark"] #calendar{background:#0B1433}
+[data-theme="contrast"] #calendar{background:#000}
+[data-theme="contrast"] #calendar .d365-bg{display:none}
+@media print{#calendar{background:#fff}#calendar h2{color:#000}#calendar .lede{color:#000}}
+/* squares fade away once the sweep is over */
+.d365-bg{transition:opacity 1.2s ease}
+.d365-bg.done{opacity:0}
+@media (prefers-reduced-motion:reduce){.d365-bg{display:none}}
+.paused .d365-bg{display:none}
