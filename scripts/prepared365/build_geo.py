@@ -54,11 +54,12 @@ def col(r, *names):
 
 def rows(text):
     lines = text.splitlines()
-    head = [h.strip().lstrip("\ufeff") for h in lines[0].split("\t")]
+    sep = "|" if lines[0].count("|") > lines[0].count("\t") else "\t"
+    head = [h.strip().lstrip("\ufeff") for h in lines[0].split(sep)]
     print("  columns:", head)
     for ln in lines[1:]:
         if ln.strip():
-            yield dict(zip(head, [c.strip() for c in ln.split("\t")]))
+            yield dict(zip(head, [c.strip() for c in ln.split(sep)]))
 
 
 def main():
