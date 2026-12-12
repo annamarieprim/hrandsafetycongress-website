@@ -26,6 +26,9 @@ PIN = '<svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" focusa
 LENS = '<svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M10 2a8 8 0 0 1 6.32 12.9l5.39 5.4-1.42 1.4-5.39-5.38A8 8 0 1 1 10 2zm0 2a6 6 0 1 0 0 12 6 6 0 0 0 0-12z"/></svg>'
 
 
+OGIMG = {'/prepared365/prepare/': 'og-p365-prepare.png', '/prepared365/respond/': 'og-p365-respond.png', '/prepared365/recover/': 'og-p365-recover.png',
+         '/prepared365/local/': 'og-p365-local.png', '/prepared365/get-help/': 'og-p365-get-help.png', '/prepared365/learn/': 'og-p365-learn.png'}
+
 def head(title, desc, canonical):
     return f'''<!doctype html>
 <html lang="en" data-theme="light">
@@ -38,9 +41,14 @@ def head(title, desc, canonical):
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="HR + Safety Congress™">
 <meta property="og:title" content="{E(title)}">
-<meta property="og:description" content="Building Prepared Workforces &amp; Resilient Communities. Creating Safer Workplaces and Communities Together™.">
+<meta property="og:description" content="{E(desc)}">
 <meta property="og:url" content="https://hrandsafetycongress.com{canonical}">
-<meta name="twitter:card" content="summary">
+<meta property="og:image" content="https://hrandsafetycongress.com/assets/og/{OGIMG.get(canonical, 'og-prepared365.png')}">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="{E(title.split(' | ')[0])}, Prepared365, powered by HR + Safety Congress™">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://hrandsafetycongress.com/assets/og/{OGIMG.get(canonical, 'og-prepared365.png')}">
 <meta name="theme-color" content="#001257">
 <link rel="icon" type="image/png" href="/assets/hrsc-logo.png">
 <link rel="preconnect" href="https://api.weather.gov">
