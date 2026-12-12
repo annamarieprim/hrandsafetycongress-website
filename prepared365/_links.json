@@ -1,10 +1,78 @@
 {
- "checked": "2026-12-12T19:26Z",
- "total": 106,
- "ok": 77,
- "blocked": 29,
- "broken": 0,
+ "checked": "2026-12-12T19:41Z",
+ "total": 211,
+ "ok": 159,
+ "blocked": 48,
+ "broken": 4,
  "results": [
+  {
+   "url": "https://511.alaska.gov/",
+   "status": 403,
+   "result": "blocked"
+  },
+  {
+   "url": "https://511.idaho.gov/",
+   "status": 403,
+   "result": "blocked"
+  },
+  {
+   "url": "https://511.nebraska.gov/",
+   "status": 200,
+   "final": "https://511.nebraska.gov/",
+   "result": "ok"
+  },
+  {
+   "url": "https://511.vdot.virginia.gov/",
+   "status": 200,
+   "final": "https://511.vdot.virginia.gov/",
+   "result": "ok"
+  },
+  {
+   "url": "https://511ga.org/",
+   "status": 403,
+   "result": "blocked"
+  },
+  {
+   "url": "https://511ia.org/",
+   "status": 200,
+   "final": "https://511ia.org/",
+   "result": "ok"
+  },
+  {
+   "url": "https://511in.org/",
+   "status": 200,
+   "final": "https://511in.org/",
+   "result": "ok"
+  },
+  {
+   "url": "https://511la.org/",
+   "status": 403,
+   "result": "blocked"
+  },
+  {
+   "url": "https://511mn.org/",
+   "status": 200,
+   "final": "https://511mn.org/",
+   "result": "ok"
+  },
+  {
+   "url": "https://511nj.org/",
+   "status": 200,
+   "final": "https://511nj.org/",
+   "result": "ok"
+  },
+  {
+   "url": "https://511ny.org/",
+   "status": 200,
+   "final": "https://511ny.org/",
+   "result": "ok"
+  },
+  {
+   "url": "https://511wi.gov/",
+   "status": 200,
+   "final": "https://511wi.gov/",
+   "result": "ok"
+  },
   {
    "url": "https://988lifeline.org/",
    "status": 200,
@@ -18,9 +86,26 @@
    "result": "ok"
   },
   {
+   "url": "https://algotraffic.com/",
+   "status": 200,
+   "final": "https://algotraffic.com/",
+   "result": "ok"
+  },
+  {
    "url": "https://api.weather.gov",
    "status": 200,
    "final": "https://api.weather.gov",
+   "result": "ok"
+  },
+  {
+   "url": "https://az511.gov/",
+   "status": 403,
+   "result": "blocked"
+  },
+  {
+   "url": "https://chart.maryland.gov/",
+   "status": 200,
+   "final": "https://chart.maryland.gov/",
    "result": "ok"
   },
   {
@@ -34,9 +119,155 @@
    "result": "blocked"
   },
   {
+   "url": "https://ctroads.org/",
+   "status": 403,
+   "result": "blocked"
+  },
+  {
+   "url": "https://ddot.dc.gov/",
+   "status": 200,
+   "final": "https://ddot.dc.gov/",
+   "result": "ok"
+  },
+  {
+   "url": "https://deldot.gov/map/",
+   "status": 200,
+   "final": "https://deldot.gov/map/",
+   "result": "ok"
+  },
+  {
+   "url": "https://dem.utah.gov/",
+   "status": 200,
+   "final": "https://dem.utah.gov/",
+   "result": "ok"
+  },
+  {
+   "url": "https://dema.az.gov/emergency-management",
+   "status": 403,
+   "result": "blocked"
+  },
+  {
+   "url": "https://dema.delaware.gov/",
+   "status": 200,
+   "final": "https://dema.delaware.gov/",
+   "result": "ok"
+  },
+  {
+   "url": "https://des.mt.gov/",
+   "status": 200,
+   "final": "https://des.mt.gov/",
+   "result": "ok"
+  },
+  {
+   "url": "https://dhsem.colorado.gov/",
+   "status": 200,
+   "final": "https://dhsem.colorado.gov/",
+   "result": "ok"
+  },
+  {
+   "url": "https://dod.hawaii.gov/hiema/",
+   "status": 200,
+   "final": "https://dod.hawaii.gov/hiema/",
+   "result": "ok"
+  },
+  {
+   "url": "https://dps.mn.gov/divisions/hsem",
+   "status": 200,
+   "final": "https://dps.mn.gov/divisions/hsem",
+   "result": "ok"
+  },
+  {
+   "url": "https://dps.sd.gov/emergency-services",
+   "status": 200,
+   "final": "https://www.sd.gov/dps",
+   "result": "ok"
+  },
+  {
+   "url": "https://drivenc.gov/",
+   "status": 403,
+   "result": "blocked"
+  },
+  {
+   "url": "https://drivetexas.org/",
+   "status": 200,
+   "final": "https://drivetexas.org/",
+   "result": "ok"
+  },
+  {
+   "url": "https://ema.alabama.gov/",
+   "status": 200,
+   "final": "https://ema.alabama.gov/",
+   "result": "ok"
+  },
+  {
+   "url": "https://ema.ohio.gov/",
+   "status": 200,
+   "final": "https://ema.ohio.gov/",
+   "result": "ok"
+  },
+  {
+   "url": "https://emd.wv.gov/",
+   "status": 200,
+   "final": "https://emd.wv.gov/",
+   "result": "ok"
+  },
+  {
    "url": "https://findtreatment.gov/",
    "status": 200,
    "final": "https://findtreatment.gov/",
+   "result": "ok"
+  },
+  {
+   "url": "https://fl511.com/",
+   "status": 403,
+   "result": "blocked"
+  },
+  {
+   "url": "https://gema.georgia.gov/",
+   "status": 200,
+   "final": "https://gema.georgia.gov/",
+   "result": "ok"
+  },
+  {
+   "url": "https://ghs.guam.gov/",
+   "status": 200,
+   "final": "https://ghs.guam.gov/",
+   "result": "ok"
+  },
+  {
+   "url": "https://gohsep.la.gov/",
+   "status": 200,
+   "final": "https://gohsep.la.gov/",
+   "result": "ok"
+  },
+  {
+   "url": "https://goky.ky.gov/",
+   "status": 200,
+   "final": "https://goky.ky.gov/",
+   "result": "ok"
+  },
+  {
+   "url": "https://hidot.hawaii.gov/highways/",
+   "status": 200,
+   "final": "https://hidot.hawaii.gov/highways/",
+   "result": "ok"
+  },
+  {
+   "url": "https://hls.wyo.gov/",
+   "status": 200,
+   "final": "https://hls.wyo.gov/",
+   "result": "ok"
+  },
+  {
+   "url": "https://homelandsecurity.iowa.gov/",
+   "status": 200,
+   "final": "https://homelandsecurity.iowa.gov/",
+   "result": "ok"
+  },
+  {
+   "url": "https://hsema.dc.gov/",
+   "status": 200,
+   "final": "https://hsema.dc.gov/",
    "result": "ok"
   },
   {
@@ -52,6 +283,46 @@
    "result": "ok"
   },
   {
+   "url": "https://iemma.illinois.gov/",
+   "status": "URLError",
+   "result": "broken"
+  },
+  {
+   "url": "https://ioem.idaho.gov/",
+   "status": 200,
+   "final": "https://ioem.idaho.gov/",
+   "result": "ok"
+  },
+  {
+   "url": "https://kyem.ky.gov/",
+   "status": 403,
+   "result": "blocked"
+  },
+  {
+   "url": "https://map.wyoroad.info/",
+   "status": 200,
+   "final": "https://map.wyoroad.info/",
+   "result": "ok"
+  },
+  {
+   "url": "https://mass511.com/",
+   "status": 200,
+   "final": "https://mass511.com/",
+   "result": "ok"
+  },
+  {
+   "url": "https://mdem.maryland.gov/",
+   "status": 200,
+   "final": "https://mdem.maryland.gov/Pages/home-12345.aspx",
+   "result": "ok"
+  },
+  {
+   "url": "https://mdotjboss.state.mi.us/MiDrive/map",
+   "status": 200,
+   "final": "https://mdotjboss.state.mi.us/MiDrive/map",
+   "result": "ok"
+  },
+  {
    "url": "https://medlineplus.gov/ency/article/000047.htm",
    "status": 200,
    "final": "https://medlineplus.gov/ency/article/000047.htm",
@@ -64,9 +335,56 @@
    "result": "ok"
   },
   {
+   "url": "https://mil.wa.gov/emergency-management-division",
+   "status": 200,
+   "final": "https://mil.wa.gov/emergency-management-division",
+   "result": "ok"
+  },
+  {
    "url": "https://namus.nij.ojp.gov/",
    "status": 200,
    "final": "https://namus.nij.ojp.gov/",
+   "result": "ok"
+  },
+  {
+   "url": "https://nema.nebraska.gov/",
+   "status": 200,
+   "final": "https://nema.nebraska.gov/",
+   "result": "ok"
+  },
+  {
+   "url": "https://newengland511.org/",
+   "status": 403,
+   "result": "blocked"
+  },
+  {
+   "url": "https://nmroads.com/",
+   "status": 200,
+   "final": "https://nmroads.com/",
+   "result": "ok"
+  },
+  {
+   "url": "https://oem.nv.gov/",
+   "status": 200,
+   "final": "https://www.oem.nv.gov/",
+   "result": "ok"
+  },
+  {
+   "url": "https://ohgo.com/",
+   "status": 200,
+   "final": "https://ohgo.com/not-found",
+   "result": "ok"
+  },
+  {
+   "url": "https://oklahoma.gov/oem.html",
+   "status": 200,
+   "final": "https://oklahoma.gov/oem.html",
+   "result": "ok"
+  },
+  {
+   "url": "https://oktraffic.org/",
+   "status": 200,
+   "final": "https://oktraffic.org/",
    "result": "ok"
   },
   {
@@ -81,9 +399,127 @@
    "result": "blocked"
   },
   {
+   "url": "https://portal.ct.gov/demhs",
+   "status": 200,
+   "final": "https://portal.ct.gov/despp/services/emergency-management-and-homeland-security",
+   "result": "ok"
+  },
+  {
+   "url": "https://quickmap.dot.ca.gov/",
+   "status": 200,
+   "final": "https://quickmap.dot.ca.gov/",
+   "result": "ok"
+  },
+  {
+   "url": "https://ready.alaska.gov/",
+   "status": 200,
+   "final": "https://ready.alaska.gov/",
+   "result": "ok"
+  },
+  {
+   "url": "https://riema.ri.gov/",
+   "status": 200,
+   "final": "https://riema.ri.gov/",
+   "result": "ok"
+  },
+  {
+   "url": "https://sd511.org/",
+   "status": 200,
+   "final": "https://www.sd511.org/",
+   "result": "ok"
+  },
+  {
+   "url": "https://sema.dps.mo.gov/",
+   "status": 200,
+   "final": "https://sema.dps.mo.gov/",
+   "result": "ok"
+  },
+  {
+   "url": "https://smartway.tn.gov/",
+   "status": 200,
+   "final": "https://smartway.tn.gov/",
+   "result": "ok"
+  },
+  {
+   "url": "https://tdem.texas.gov/",
+   "status": 200,
+   "final": "https://tdem.texas.gov/",
+   "result": "ok"
+  },
+  {
+   "url": "https://traveler.modot.org/map/",
+   "status": 200,
+   "final": "https://traveler.modot.org/map/",
+   "result": "ok"
+  },
+  {
+   "url": "https://travelfiles.dot.nd.gov/",
+   "status": 404,
+   "result": "broken"
+  },
+  {
+   "url": "https://tripcheck.com/",
+   "status": 200,
+   "final": "https://tripcheck.com/",
+   "result": "ok"
+  },
+  {
+   "url": "https://udottraffic.utah.gov/",
+   "status": 200,
+   "final": "https://udottraffic.utah.gov/",
+   "result": "ok"
+  },
+  {
+   "url": "https://vem.vermont.gov/",
+   "status": 200,
+   "final": "https://vem.vermont.gov/",
+   "result": "ok"
+  },
+  {
+   "url": "https://vitema.vi.gov/",
+   "status": 200,
+   "final": "https://vitema.vi.gov/",
+   "result": "ok"
+  },
+  {
+   "url": "https://wem.wi.gov/",
+   "status": 200,
+   "final": "https://wem.wi.gov/",
+   "result": "ok"
+  },
+  {
+   "url": "https://wsdot.com/travel/real-time/map/",
+   "status": 200,
+   "final": "https://wsdot.com/travel/real-time/map/",
+   "result": "ok"
+  },
+  {
+   "url": "https://wv511.org/",
+   "status": 200,
+   "final": "https://wv511.org/",
+   "result": "ok"
+  },
+  {
    "url": "https://www.211.org/",
    "status": 200,
    "final": "https://211.org/",
+   "result": "ok"
+  },
+  {
+   "url": "https://www.511mt.net/",
+   "status": 200,
+   "final": "https://www.511mt.net/",
+   "result": "ok"
+  },
+  {
+   "url": "https://www.511pa.com/",
+   "status": 403,
+   "result": "blocked"
+  },
+  {
+   "url": "https://www.511sc.org/",
+   "status": 200,
+   "final": "https://www.511sc.org/",
    "result": "ok"
   },
   {
@@ -102,6 +538,18 @@
    "url": "https://www.airnow.gov/",
    "status": 200,
    "final": "https://www.airnow.gov/",
+   "result": "ok"
+  },
+  {
+   "url": "https://www.asdhs.as.gov/",
+   "status": 200,
+   "final": "https://asdhs.as.gov/",
+   "result": "ok"
+  },
+  {
+   "url": "https://www.caloes.ca.gov/",
+   "status": 200,
+   "final": "https://www.caloes.ca.gov/",
    "result": "ok"
   },
   {
@@ -238,9 +686,26 @@
    "result": "ok"
   },
   {
+   "url": "https://www.cnmihsem.gov.mp/",
+   "status": 403,
+   "result": "blocked"
+  },
+  {
+   "url": "https://www.cotrip.org/",
+   "status": 200,
+   "final": "https://www.cotrip.org/",
+   "result": "ok"
+  },
+  {
    "url": "https://www.cpsc.gov/Safety-Education/Safety-Education-Centers/Carbon-Monoxide-Information-Center/Carbon-Monoxide-Questions-and-Answers",
    "status": 403,
    "result": "blocked"
+  },
+  {
+   "url": "https://www.des.nd.gov/",
+   "status": 200,
+   "final": "https://www.des.nd.gov/",
+   "result": "ok"
   },
   {
    "url": "https://www.dhs.gov/see-something-say-something",
@@ -255,6 +720,17 @@
    "result": "ok"
   },
   {
+   "url": "https://www.dhsem.nm.gov/",
+   "status": 200,
+   "final": "https://www.dhsem.nm.gov/",
+   "result": "ok"
+  },
+  {
+   "url": "https://www.dhses.ny.gov/",
+   "status": 403,
+   "result": "blocked"
+  },
+  {
    "url": "https://www.disasterassistance.gov/",
    "status": 200,
    "final": "https://www.disasterassistance.gov/",
@@ -265,6 +741,17 @@
    "status": 200,
    "final": "https://www.disasterassistance.gov/help/contact-us",
    "result": "ok"
+  },
+  {
+   "url": "https://www.dot.ri.gov/travel/",
+   "status": 200,
+   "final": "https://www.dot.ri.gov/travel/",
+   "result": "ok"
+  },
+  {
+   "url": "https://www.dps.arkansas.gov/emergency-management/adem/",
+   "status": 403,
+   "result": "blocked"
   },
   {
    "url": "https://www.epa.gov/ground-water-and-drinking-water",
@@ -298,9 +785,21 @@
    "result": "blocked"
   },
   {
+   "url": "https://www.floridadisaster.org/",
+   "status": 200,
+   "final": "https://www.floridadisaster.org/",
+   "result": "ok"
+  },
+  {
    "url": "https://www.foodsafety.gov/",
    "status": 403,
    "result": "blocked"
+  },
+  {
+   "url": "https://www.gettingaroundillinois.com/",
+   "status": 200,
+   "final": "https://www.gettingaroundillinois.com/",
+   "result": "ok"
   },
   {
    "url": "https://www.heart.org/en/health-topics/heart-attack/warning-signs-of-a-heart-attack",
@@ -320,15 +819,95 @@
    "result": "ok"
   },
   {
+   "url": "https://www.idrivearkansas.com/",
+   "status": 200,
+   "final": "https://www.idrivearkansas.com/",
+   "result": "ok"
+  },
+  {
+   "url": "https://www.in.gov/dhs/",
+   "status": 200,
+   "final": "https://www.in.gov/dhs/",
+   "result": "ok"
+  },
+  {
+   "url": "https://www.kandrive.gov/",
+   "status": 200,
+   "final": "https://www.kandrive.gov/",
+   "result": "ok"
+  },
+  {
+   "url": "https://www.kansastag.gov/203/Emergency-Management",
+   "status": 403,
+   "result": "blocked"
+  },
+  {
+   "url": "https://www.maine.gov/mema/",
+   "status": 200,
+   "final": "https://www.maine.gov/mema/",
+   "result": "ok"
+  },
+  {
+   "url": "https://www.mass.gov/orgs/massachusetts-emergency-management-agency",
+   "status": 403,
+   "result": "blocked"
+  },
+  {
+   "url": "https://www.mdottraffic.com/",
+   "status": 200,
+   "final": "https://www.mdottraffic.com/landing.aspx",
+   "result": "ok"
+  },
+  {
+   "url": "https://www.michigan.gov/msp/divisions/emhsd",
+   "status": 200,
+   "final": "https://www.michigan.gov/msp/divisions/emhsd",
+   "result": "ok"
+  },
+  {
    "url": "https://www.missingkids.org/",
    "status": 200,
    "final": "https://www.missingkids.org/home",
    "result": "ok"
   },
   {
+   "url": "https://www.msema.org/",
+   "status": 200,
+   "final": "https://www.msema.org/",
+   "result": "ok"
+  },
+  {
+   "url": "https://www.ncdps.gov/our-organization/emergency-management",
+   "status": 200,
+   "final": "https://www.ncdps.gov/our-organization/emergency-management",
+   "result": "ok"
+  },
+  {
+   "url": "https://www.nh.gov/safety/divisions/hsem/",
+   "status": 403,
+   "result": "blocked"
+  },
+  {
    "url": "https://www.nimh.nih.gov/health",
    "status": 200,
    "final": "https://www.nimh.nih.gov/health",
+   "result": "ok"
+  },
+  {
+   "url": "https://www.nj.gov/njoem/",
+   "status": 200,
+   "final": "https://www.nj.gov/njoem/",
+   "result": "ok"
+  },
+  {
+   "url": "https://www.nvroads.com/",
+   "status": 403,
+   "result": "blocked"
+  },
+  {
+   "url": "https://www.oregon.gov/oem/",
+   "status": 200,
+   "final": "https://www.oregon.gov/oem/Pages/default.aspx",
    "result": "ok"
   },
   {
@@ -392,9 +971,20 @@
    "result": "ok"
   },
   {
+   "url": "https://www.pema.pa.gov/",
+   "status": 200,
+   "final": "https://www.pa.gov/agencies/pema",
+   "result": "ok"
+  },
+  {
    "url": "https://www.phmsa.dot.gov/safety-awareness/pipeline/pipeline-leak-recognition-and-what-do",
    "status": 403,
    "result": "blocked"
+  },
+  {
+   "url": "https://www.prema.pr.gov/",
+   "status": "URLError",
+   "result": "broken"
   },
   {
    "url": "https://www.ready.gov/",
@@ -559,6 +1149,12 @@
    "result": "ok"
   },
   {
+   "url": "https://www.scemd.org/",
+   "status": 200,
+   "final": "https://www.scemd.org/",
+   "result": "ok"
+  },
+  {
    "url": "https://www.stopthebleed.org/",
    "status": 200,
    "final": "https://www.stopthebleed.org/",
@@ -568,6 +1164,12 @@
    "url": "https://www.thehotline.org/",
    "status": 200,
    "final": "https://www.thehotline.org/",
+   "result": "ok"
+  },
+  {
+   "url": "https://www.tn.gov/tema.html",
+   "status": 200,
+   "final": "https://www.tn.gov/tema.html",
    "result": "ok"
   },
   {
@@ -581,6 +1183,11 @@
    "status": 200,
    "final": "https://www.usgs.gov/programs/earthquake-hazards",
    "result": "ok"
+  },
+  {
+   "url": "https://www.vaemergency.gov/",
+   "status": "URLError",
+   "result": "broken"
   },
   {
    "url": "https://www.weather.gov/safety/",
