@@ -18,6 +18,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://hrandsafetycongress.com/assets/og-renew.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&amp;family=Playfair+Display:wght@600;700&amp;display=swap" rel="stylesheet">
 <style>
 body{margin:0}
@@ -227,7 +228,7 @@ h1,h2,h3{font-family:"Playfair Display",Georgia,serif}
 #hsc-chat form{display:flex;gap:8px;padding:10px;border-top:1px solid #DDE2EE;background:#fff}
 #hsc-chat input{flex:1;min-width:0;font:inherit;padding:10px 12px;border:1px solid #9AA3B8;border-radius:8px}
 #hsc-chat form button{font:700 14px 'Public Sans',system-ui,sans-serif;color:#fff;background:var(--hc-main,#14246B);border:0;border-radius:8px;padding:0 14px;cursor:pointer}
-#hsc-chat .hc-note{font-size:11px;color:#6B7488;text-align:center;padding:0 10px 8px;background:#fff}
+#hsc-chat .hc-note{font-size:11px;color:#5D667A;text-align:center;padding:0 10px 8px;background:#fff}
 @media (max-width:600px){#hsc-chat-btn{right:12px;bottom:12px;width:52px;height:52px;padding:0;justify-content:center}#hsc-chat-btn span{position:absolute;left:-9999px}#hsc-chat{right:12px;bottom:72px}}
 </style>
 <script>
@@ -343,7 +344,7 @@ h1,h2,h3{font-family:"Playfair Display",Georgia,serif}
 .rt-legend .rt-note { font-size: 13px; color: #BFD3CA; }
 .rt-h { margin: 18px 0 0; max-width: 460px; padding: 14px 16px; border-radius: 6px; background: #F5F7FB; color: #14246B; font-size: 14px; }
 .rt-h .rt-row { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 2px 12px; align-items: baseline; }
-.rt-h .rt-k { font-size: 11px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: #6B7488; }
+.rt-h .rt-k { font-size: 11px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: #5D667A; }
 .rt-h .rt-bar { position: relative; margin: 8px 0 6px; height: 12px; border-radius: 6px; background: #DDE2EE; overflow: hidden; }
 .rt-h .rt-fill.p { background: repeating-linear-gradient(135deg, rgba(20,36,107,.42) 0 6px, rgba(20,36,107,.26) 6px 12px); }
 .rt-h .rt-fill { top: 0; bottom: 0; left: 0; right: auto; height: auto; transition: width 1.8s cubic-bezier(.22,.8,.3,1); }
@@ -376,8 +377,10 @@ h1,h2,h3{font-family:"Playfair Display",Georgia,serif}
 })();
 </script>
 <!-- renew-thermo:css:end -->
+<script defer src="/assets/analytics.js"></script>
 </head>
 <body>
+<style>.hsc-skip{position:absolute;left:-9999px;top:8px;z-index:100;background:#FFFFFF;color:#14246B;font:700 16px/1.2 system-ui,sans-serif;padding:12px 18px;border-radius:6px;box-shadow:0 6px 18px rgba(0,0,0,.25);text-decoration:none}.hsc-skip:focus{left:12px}</style><a class="hsc-skip" href="#main">Skip to main content</a>
 <div style="font-family: 'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif; color: #1A2621; background: #FFFFFF; font-size: 18px; line-height: 1.6;">
 
 <header style="background: #FFFFFF; border-bottom: 3px solid #D5A939;">
@@ -400,6 +403,7 @@ h1,h2,h3{font-family:"Playfair Display",Georgia,serif}
 </nav>
 </div>
 </header>
+<main id="main" tabindex="-1" style="outline: none;">
 
 <section style="background: linear-gradient(rgba(15, 62, 45, 0.86), rgba(8, 43, 30, 0.9)), url(/assets/renew-hero.jpg) center 35% / cover no-repeat #0F3E2D; color: #FFFFFF;">
 <div style="max-width: 1200px; margin: 0 auto; padding: 80px 24px 88px; display: flex; flex-wrap: wrap; gap: 48px; align-items: center;">
@@ -429,6 +433,47 @@ h1,h2,h3{font-family:"Playfair Display",Georgia,serif}
 <p style="margin: 4px 0 0; font-weight: 700; font-size: 22px;">The Whitley Event Center</p>
 <p style="margin: 2px 0 0; font-size: 16px; color: #DCE8E2;">285 Oblate Drive, San Antonio, TX 78216</p>
 </div>
+<!-- renew-countdown:start -->
+<div class="rn-cd" role="timer" aria-live="off" aria-label="Countdown to RENEW on May 21, 2027" style="border-top: 1px solid rgba(255,255,255,.18); padding-top: 18px;">
+<p style="margin: 0 0 10px; font-size: 13px; letter-spacing: 0.12em; text-transform: uppercase; color: #BFD3CA; font-weight: 600;">Countdown to RENEW<span style="color: #D5A939;">.</span></p>
+<div class="rn-cd-row" style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px;">
+<div class="rn-cd-box"><span class="rn-cd-n" data-u="d">--</span><span class="rn-cd-l">Days</span></div>
+<div class="rn-cd-box"><span class="rn-cd-n" data-u="h">--</span><span class="rn-cd-l">Hours</span></div>
+<div class="rn-cd-box"><span class="rn-cd-n" data-u="m">--</span><span class="rn-cd-l">Minutes</span></div>
+</div>
+<p class="rn-cd-done" hidden style="margin: 0; font-weight: 700; font-size: 20px; color: #D5A939;"></p>
+</div>
+<style>
+.rn-cd-box { background: rgba(8, 43, 30, .55); border: 1px solid rgba(213, 169, 57, .45); border-radius: 6px; padding: 10px 4px 8px; text-align: center; }
+.rn-cd-n { display: block; font-weight: 800; font-size: 30px; line-height: 1.05; color: #FFFFFF; font-variant-numeric: tabular-nums; }
+.rn-cd-l { display: block; margin-top: 4px; font-size: 12px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: #D5A939; }
+</style>
+<script>
+(function () {
+  var root = document.currentScript && document.currentScript.previousElementSibling && document.currentScript.parentNode.querySelector('.rn-cd');
+  root = root || document.querySelector('.rn-cd');
+  if (!root) return;
+  var start = Date.parse('2027-05-21T08:00:00-05:00'), end = Date.parse('2027-05-21T13:00:00-05:00');
+  var els = {}; root.querySelectorAll('[data-u]').forEach(function (e) { els[e.getAttribute('data-u')] = e; });
+  var row = root.querySelector('.rn-cd-row'), done = root.querySelector('.rn-cd-done');
+  function pad(n) { return n < 10 ? '0' + n : '' + n; }
+  function tick() {
+    var now = Date.now(), ms = start - now;
+    if (ms <= 0) {
+      row.hidden = true; done.hidden = false;
+      done.textContent = now < end ? 'RENEW. is happening now!' : 'Thank you for joining us at RENEW.';
+      return;
+    }
+    var mins = Math.floor(ms / 60000);
+    els.d.textContent = Math.floor(mins / 1440);
+    els.h.textContent = pad(Math.floor(mins / 60) % 24);
+    els.m.textContent = pad(mins % 60);
+    root.setAttribute('aria-label', 'Countdown to RENEW: ' + Math.floor(mins / 1440) + ' days, ' + (Math.floor(mins / 60) % 24) + ' hours and ' + (mins % 60) + ' minutes to go');
+  }
+  tick(); setInterval(tick, 15000);
+})();
+</script>
+<!-- renew-countdown:end -->
 </div>
 </div>
 </section>
@@ -654,6 +699,7 @@ h1,h2,h3{font-family:"Playfair Display",Georgia,serif}
 </div>
 </section>
 
+</main>
 <footer style="background: #082B1E; color: #C6D8CF;">
 <!-- kids:footer:start --><div style="border-bottom: 1px solid rgba(255,255,255,.1);"><div style="max-width: 1200px; margin: 0 auto; padding: 18px 24px 14px; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 6px 16px; text-align: center;"><svg role="img" aria-label="Line drawing of three kids, one holding a flower and one holding a heart balloon" style="display: block; width: 120px; height: auto;" viewBox="0 -22 240 142" fill="none" stroke="#D5A939" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
 <path d="M18 112 H222" stroke="rgba(255,255,255,.35)"/>
@@ -679,7 +725,7 @@ h1,h2,h3{font-family:"Playfair Display",Georgia,serif}
 
 </div>
 <audio id="renew-music" src="/assets/renew-come-back-to-you.mp4" preload="none" loop></audio>
-<button id="renew-music-btn" class="renew-music-glow" type="button" aria-pressed="false" aria-label="Play music: Come Back to You" style="position: fixed; right: 20px; bottom: 20px; z-index: 60; display: inline-flex; align-items: center; gap: 12px; font: inherit; font-family: 'Inter', system-ui, sans-serif; font-size: 17px; font-weight: 800; color: #082B1E; background: #D5A939; border: 2px solid #FFFFFF; border-radius: 999px; padding: 14px 24px 14px 16px; box-shadow: 0 10px 28px rgba(8, 43, 30, 0.45); cursor: pointer;"><span data-icon aria-hidden="true" style="display: inline-flex; width: 34px; height: 34px; border-radius: 50%; background: #0F3E2D; color: #FFFFFF; align-items: center; justify-content: center; font-size: 15px;">&#9654;</span><span style="display: flex; flex-direction: column; align-items: flex-start; line-height: 1.15;"><span data-label>Play our RENEW song</span><span data-sub style="font-size: 12px; font-weight: 600; color: #3A4A2E;">&ldquo;Come Back to You&rdquo;</span></span></button>
+<button id="renew-music-btn" class="renew-music-glow" type="button" aria-pressed="false" aria-label="Play our RENEW song: Come Back to You" style="position: fixed; right: 20px; bottom: 20px; z-index: 60; display: inline-flex; align-items: center; gap: 12px; font: inherit; font-family: 'Inter', system-ui, sans-serif; font-size: 17px; font-weight: 800; color: #082B1E; background: #D5A939; border: 2px solid #FFFFFF; border-radius: 999px; padding: 14px 24px 14px 16px; box-shadow: 0 10px 28px rgba(8, 43, 30, 0.45); cursor: pointer;"><span data-icon aria-hidden="true" style="display: inline-flex; width: 34px; height: 34px; border-radius: 50%; background: #0F3E2D; color: #FFFFFF; align-items: center; justify-content: center; font-size: 15px;">&#9654;</span><span style="display: flex; flex-direction: column; align-items: flex-start; line-height: 1.15;"><span data-label>Play our RENEW song</span><span data-sub style="font-size: 12px; font-weight: 600; color: #2E3B25;">&ldquo;Come Back to You&rdquo;</span></span></button>
 <script>
 /* RENEW background song: starts softly on the visitor's first click or tap (browsers don't allow sound before that). The button pauses/plays. */
 (function () {
@@ -690,7 +736,7 @@ h1,h2,h3{font-family:"Playfair Display",Georgia,serif}
   function remember(v) { try { v ? localStorage.setItem(KEY, '1') : localStorage.removeItem(KEY); } catch (e) {} }
   function ui(playing) {
     b.setAttribute('aria-pressed', playing ? 'true' : 'false');
-    b.setAttribute('aria-label', (playing ? 'Pause' : 'Play') + ' music: Come Back to You');
+    b.setAttribute('aria-label', (playing ? 'Pause song' : 'Play our RENEW song') + ': Come Back to You');
     b.querySelector('[data-label]').textContent = playing ? 'Pause song' : 'Play our RENEW song';
     b.querySelector('[data-icon]').innerHTML = playing ? '&#10073;&#10073;' : '&#9654;';
     b.classList.toggle('renew-music-glow', !playing);
