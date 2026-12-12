@@ -550,7 +550,7 @@
       var today = new Date(), isNow = i === today.getMonth();
       var days = (m.days || []).map(function (d, k) {
         var cur = isNow && k + 1 === today.getDate();
-        return '<li' + (cur ? ' class="today" aria-current="date"' : '') + ' id="tip-' + (i + 1) + '-' + (k + 1) + '"><b>' + esc(m.m.slice(0, 3)) + ' ' + (k + 1) + (cur ? ' · today' : '') + '</b> ' + esc(d.t) + ' <span class="src">' + srcLink(d.s) + '</span></li>';
+        return '<li' + (cur ? ' class="today" aria-current="date"' : '') + ' id="tip-' + (i + 1) + '-' + (k + 1) + '"><b>' + esc(m.m.slice(0, 3)) + ' ' + (k + 1) + (cur ? ' · today' : '') + '</b> ' + esc(d.t) + ' <span class="src">' + srcLink(d.s) + '</span> <a class="day-share" href="' + dayUrl(i, k + 1) + '">Share<span class="sr"> ' + esc(m.m) + ' ' + (k + 1) + '</span></a></li>';
       }).join('');
       $('#mo-detail').innerHTML = '<h3>' + esc(m.m) + ': ' + esc(m.theme) + '</h3><p style="margin:0 0 6px"><b>This month, try to:</b></p><ul style="margin:0 0 8px;padding-left:18px">' + m.actions.map(function (a) { return '<li>' + esc(a) + '</li>'; }).join('') + '</ul><p class="src" style="margin:0 0 12px">Official resources: ' + m.links.map(srcLink).join(' · ') + '</p>' +
         (days ? '<details class="hz daily"' + (isNow ? ' open' : '') + '><summary><span class="k" aria-hidden="true">' + m.days.length + '</span>One action a day in ' + esc(m.m) + '</summary><div class="in"><ol class="daily-list">' + days + '</ol><p class="src">Each action links to the official source it comes from. Reviewed ' + esc(longDate(C.verified)) + '.</p></div></details>' : '');
@@ -678,6 +678,8 @@
         if (tt) $('[data-now-next]').innerHTML = '<b>Tomorrow:</b> ' + esc(tt.t);
         $('[data-now-more]').setAttribute('href', BASE + 'prepare/#tip-' + (nd.getMonth() + 1) + '-' + nd.getDate());
         $('[data-now-more]').textContent = 'See every day in ' + nm.m;
+        var sh = $('[data-now-share]');
+        if (sh) { sh.setAttribute('data-url', dayUrl(nd.getMonth(), nd.getDate())); sh.setAttribute('data-share-text', ntip.t); sh.setAttribute('data-share-title', nm.m + ' ' + nd.getDate() + ': preparedness action'); sh.hidden = false; }
       }
     }
     var mEl = $('[data-d365-month]');
@@ -731,6 +733,24 @@
     var done = function () { b.textContent = 'Link copied'; setTimeout(function () { b.textContent = 'Copy link'; }, 2000); };
     if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(url).then(done, function () { location.hash = b.getAttribute('data-copy-link'); });
     else location.hash = b.getAttribute('data-copy-link');
+  });
+
+  /* ---------- share a day's preparedness action ---------- */
+  var MONS = ['jan', 'feb', 'mar', 'apr', 'may', 'jun', 'jul', 'aug', 'sep', 'oct', 'nov', 'dec'];
+  function dayUrl(m, d) { return BASE + 'day/' + MONS[m] + '-' + (d < 10 ? '0' : '') + d + '/'; }
+  function copyText(t, btn, label) {
+    var done = function () { var o = btn.innerHTML; btn.textContent = 'Link copied'; setTimeout(function () { btn.innerHTML = o; }, 2000); };
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(t).then(done, function () { window.prompt('Copy this link:', t); });
+    else window.prompt('Copy this link:', t);
+  }
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest && e.target.closest('[data-share],[data-copy-url]');
+    if (!b) return;
+    var url = location.origin + (b.getAttribute('data-url') || location.pathname);
+    if (b.hasAttribute('data-copy-url')) { copyText(url, b); return; }
+    if (navigator.share) {
+      navigator.share({ title: b.getAttribute('data-share-title') || document.title, text: b.getAttribute('data-share-text') || '', url: url }).catch(function () {});
+    } else copyText(url, b);
   });
 
   /* ---------- universal search ---------- */

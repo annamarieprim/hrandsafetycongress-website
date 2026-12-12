@@ -609,3 +609,17 @@ footer.ft .wrap{display:grid;gap:10px}
 .wc-tag{display:inline-block;font-size:12px;font-weight:800;background:var(--bg2);border-radius:6px;padding:1px 7px;margin-left:4px;color:var(--muted)}
 .wc-have summary{cursor:pointer;font-weight:700;margin:6px 0}
 @media print{.wc-a,.wc-g,#wc{display:none}.calc-form .chip,.calc-quick{display:none}}
+/* shareable day pages */
+.now-acts{display:flex;flex-wrap:wrap;gap:10px}
+.day-share{font-size:12.5px;font-weight:700;margin-left:6px}
+.day-hero .day-tip{font-size:clamp(30px,4.4vw,52px);line-height:1.12;max-width:900px}
+.day-src{font-size:16px;color:var(--muted);margin:10px 0 18px}
+.day-actions{display:flex;flex-wrap:wrap;gap:10px}
+.day-msg:empty{display:none}
+.day-grid{display:grid;grid-template-columns:minmax(0,440px) 1fr;gap:32px;align-items:start}
+.day-fig{margin:0}
+.day-fig img{width:100%;height:auto;border-radius:14px;box-shadow:var(--shadow);display:block}
+.day-fig figcaption{font-size:13.5px;color:var(--muted);margin-top:8px}
+.day-nav{display:flex;justify-content:space-between;gap:12px;margin:18px 0;font-weight:700}
+@media (max-width:760px){.day-grid{grid-template-columns:1fr}}
+@media print{.day-actions,.day-nav{display:none}}
