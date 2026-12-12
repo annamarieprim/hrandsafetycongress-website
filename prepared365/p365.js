@@ -547,10 +547,17 @@
     function show(i) {
       var m = C.calendar[i];
       $$('#cal .mo').forEach(function (b) { b.setAttribute('aria-pressed', +b.getAttribute('data-i') === i ? 'true' : 'false'); });
-      $('#mo-detail').innerHTML = '<h3>' + esc(m.m) + ': ' + esc(m.theme) + '</h3><p style="margin:0 0 6px"><b>This month, try to:</b></p><ul style="margin:0 0 8px;padding-left:18px">' + m.actions.map(function (a) { return '<li>' + esc(a) + '</li>'; }).join('') + '</ul><p class="src" style="margin:0">Official resources: ' + m.links.map(srcLink).join(' · ') + '</p>';
+      var today = new Date(), isNow = i === today.getMonth();
+      var days = (m.days || []).map(function (d, k) {
+        var cur = isNow && k + 1 === today.getDate();
+        return '<li' + (cur ? ' class="today" aria-current="date"' : '') + ' id="tip-' + (i + 1) + '-' + (k + 1) + '"><b>' + esc(m.m.slice(0, 3)) + ' ' + (k + 1) + (cur ? ' · today' : '') + '</b> ' + esc(d.t) + ' <span class="src">' + srcLink(d.s) + '</span></li>';
+      }).join('');
+      $('#mo-detail').innerHTML = '<h3>' + esc(m.m) + ': ' + esc(m.theme) + '</h3><p style="margin:0 0 6px"><b>This month, try to:</b></p><ul style="margin:0 0 8px;padding-left:18px">' + m.actions.map(function (a) { return '<li>' + esc(a) + '</li>'; }).join('') + '</ul><p class="src" style="margin:0 0 12px">Official resources: ' + m.links.map(srcLink).join(' · ') + '</p>' +
+        (days ? '<details class="hz daily"' + (isNow ? ' open' : '') + '><summary><span class="k" aria-hidden="true">' + m.days.length + '</span>One action a day in ' + esc(m.m) + '</summary><div class="in"><ol class="daily-list">' + days + '</ol><p class="src">Each action links to the official source it comes from. Reviewed ' + esc(longDate(C.verified)) + '.</p></div></details>' : '');
     }
     $$('#cal .mo').forEach(function (b) { b.addEventListener('click', function () { show(+b.getAttribute('data-i')); }); });
-    var hm = /^#calendar-(\w+)/.exec(location.hash), start = now;
+    var hm = /^#calendar-(\w+)/.exec(location.hash), start = now, ht = /^#tip-(\d+)-\d+$/.exec(location.hash);
+    if (ht) start = Math.max(0, Math.min(11, +ht[1] - 1));
     if (hm) C.calendar.forEach(function (m, i) { if (m.m.toLowerCase() === hm[1]) start = i; });
     show(start);
   }
@@ -580,6 +587,8 @@
       var now = new Date().getMonth(), m = C.calendar[now];
       mEl.textContent = m.m;
       $('[data-d365-theme]').textContent = m.theme;
+      var dn = new Date().getDate(), tip = (m.days || [])[dn - 1], td = $('[data-d365-today]');
+      if (tip && td) td.innerHTML = '<span class="lbl">Today, ' + esc(m.m) + ' ' + dn + '</span><span class="tip">' + esc(tip.t) + '</span><span class="from">Source: ' + srcLink(tip.s) + ' · <a href="' + BASE + 'prepare/#tip-' + (now + 1) + '-' + dn + '">See every day in ' + esc(m.m) + '</a></span>';
       $('[data-d365-actions]').innerHTML = '<ul>' + m.actions.map(function (a) { return '<li>' + esc(a) + '</li>'; }).join('') + '</ul>';
       $('[data-d365-links]').innerHTML = 'Official resources: ' + m.links.map(srcLink).join(' · ');
       $('[data-d365-year]').innerHTML = C.calendar.map(function (x, i) {

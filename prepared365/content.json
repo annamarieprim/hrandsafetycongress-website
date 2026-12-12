@@ -1923,6 +1923,225 @@
      "t": "Ready.gov: build a kit",
      "u": "https://www.ready.gov/kit"
     }
+   ],
+   "days": [
+    {
+     "t": "Decide how you will receive emergency alerts and warnings.",
+     "s": {
+      "t": "Ready.gov: make a plan",
+      "u": "https://www.ready.gov/plan"
+     }
+    },
+    {
+     "t": "Decide on your shelter plan: where you'd go at home and at work.",
+     "s": {
+      "t": "Ready.gov: make a plan",
+      "u": "https://www.ready.gov/plan"
+     }
+    },
+    {
+     "t": "Decide on your evacuation route.",
+     "s": {
+      "t": "Ready.gov: make a plan",
+      "u": "https://www.ready.gov/plan"
+     }
+    },
+    {
+     "t": "Make a household communication plan so everyone knows how to reach each other.",
+     "s": {
+      "t": "Ready.gov: make a plan",
+      "u": "https://www.ready.gov/plan"
+     }
+    },
+    {
+     "t": "List the specific needs of everyone in your household, including pets and anyone with disabilities.",
+     "s": {
+      "t": "Ready.gov: make a plan",
+      "u": "https://www.ready.gov/plan"
+     }
+    },
+    {
+     "t": "Sign up for emergency alerts where you live.",
+     "s": {
+      "t": "Ready.gov: alerts",
+      "u": "https://www.ready.gov/alerts"
+     }
+    },
+    {
+     "t": "Start your kit with water: one gallon per person per day for several days.",
+     "s": {
+      "t": "Ready.gov: build a kit",
+      "u": "https://www.ready.gov/kit"
+     }
+    },
+    {
+     "t": "Add at least a several-day supply of non-perishable food to your kit.",
+     "s": {
+      "t": "Ready.gov: build a kit",
+      "u": "https://www.ready.gov/kit"
+     }
+    },
+    {
+     "t": "Add a battery-powered or hand crank radio and a NOAA Weather Radio with tone alert.",
+     "s": {
+      "t": "Ready.gov: build a kit",
+      "u": "https://www.ready.gov/kit"
+     }
+    },
+    {
+     "t": "Add a flashlight and extra batteries to your kit.",
+     "s": {
+      "t": "Ready.gov: build a kit",
+      "u": "https://www.ready.gov/kit"
+     }
+    },
+    {
+     "t": "Add a first aid kit to your emergency supplies.",
+     "s": {
+      "t": "Ready.gov: build a kit",
+      "u": "https://www.ready.gov/kit"
+     }
+    },
+    {
+     "t": "Add a whistle to your kit to signal for help.",
+     "s": {
+      "t": "Ready.gov: build a kit",
+      "u": "https://www.ready.gov/kit"
+     }
+    },
+    {
+     "t": "Add dust masks to help filter contaminated air.",
+     "s": {
+      "t": "Ready.gov: build a kit",
+      "u": "https://www.ready.gov/kit"
+     }
+    },
+    {
+     "t": "Add plastic sheeting, scissors and duct tape so you can shelter in place.",
+     "s": {
+      "t": "Ready.gov: build a kit",
+      "u": "https://www.ready.gov/kit"
+     }
+    },
+    {
+     "t": "Add moist towelettes, garbage bags and plastic ties for personal sanitation.",
+     "s": {
+      "t": "Ready.gov: build a kit",
+      "u": "https://www.ready.gov/kit"
+     }
+    },
+    {
+     "t": "Add a wrench or pliers so you can turn off utilities.",
+     "s": {
+      "t": "Ready.gov: build a kit",
+      "u": "https://www.ready.gov/kit"
+     }
+    },
+    {
+     "t": "Add a manual can opener for food.",
+     "s": {
+      "t": "Ready.gov: build a kit",
+      "u": "https://www.ready.gov/kit"
+     }
+    },
+    {
+     "t": "Add local maps to your kit in case phones and GPS are down.",
+     "s": {
+      "t": "Ready.gov: build a kit",
+      "u": "https://www.ready.gov/kit"
+     }
+    },
+    {
+     "t": "Add a cell phone charger and a backup battery.",
+     "s": {
+      "t": "Ready.gov: build a kit",
+      "u": "https://www.ready.gov/kit"
+     }
+    },
+    {
+     "t": "Add copies of important documents such as insurance policies and identification.",
+     "s": {
+      "t": "Ready.gov: build a kit",
+      "u": "https://www.ready.gov/kit"
+     }
+    },
+    {
+     "t": "Add some cash to your kit.",
+     "s": {
+      "t": "Ready.gov: build a kit",
+      "u": "https://www.ready.gov/kit"
+     }
+    },
+    {
+     "t": "Add prescription medications, eyeglasses and contact lens solution.",
+     "s": {
+      "t": "Ready.gov: build a kit",
+      "u": "https://www.ready.gov/kit"
+     }
+    },
+    {
+     "t": "Add a sleeping bag or warm blanket for each person.",
+     "s": {
+      "t": "Ready.gov: build a kit",
+      "u": "https://www.ready.gov/kit"
+     }
+    },
+    {
+     "t": "Add a complete change of clothing and sturdy shoes for each person.",
+     "s": {
+      "t": "Ready.gov: build a kit",
+      "u": "https://www.ready.gov/kit"
+     }
+    },
+    {
+     "t": "Add soap, hand sanitizer and disinfecting wipes.",
+     "s": {
+      "t": "Ready.gov: build a kit",
+      "u": "https://www.ready.gov/kit"
+     }
+    },
+    {
+     "t": "Add pet food and extra water for your pets.",
+     "s": {
+      "t": "Ready.gov: build a kit",
+      "u": "https://www.ready.gov/kit"
+     }
+    },
+    {
+     "t": "Store kit food and water in a cool, dry place, and replace items as they expire.",
+     "s": {
+      "t": "Ready.gov: build a kit",
+      "u": "https://www.ready.gov/kit"
+     }
+    },
+    {
+     "t": "Choose a safe meeting place a safe distance from your home.",
+     "s": {
+      "t": "Ready.gov: home fire escape plan",
+      "u": "https://www.ready.gov/home-fire-escape-plan"
+     }
+    },
+    {
+     "t": "Save 911, 988 and Poison Help (1-800-222-1222) in your phone.",
+     "s": {
+      "t": "HRSA: Poison Help",
+      "u": "https://poisonhelp.hrsa.gov/"
+     }
+    },
+    {
+     "t": "Fill in the Prepared365 contact sheet and print copies for your kit, wallet and car.",
+     "s": {
+      "t": "Ready.gov: make a plan",
+      "u": "https://www.ready.gov/plan"
+     }
+    },
+    {
+     "t": "Open the Prepared365 kit builder and tick off everything you now have.",
+     "s": {
+      "t": "Ready.gov: build a kit",
+      "u": "https://www.ready.gov/kit"
+     }
+    }
    ]
   },
   {
@@ -1940,6 +2159,211 @@
     {
      "t": "OSHA: emergency action plans",
      "u": "https://www.osha.gov/etools/evacuation-plans-procedures/eap"
+    }
+   ],
+   "days": [
+    {
+     "t": "Learn the minimum elements OSHA requires in a workplace emergency action plan.",
+     "s": {
+      "t": "OSHA: emergency action plans",
+      "u": "https://www.osha.gov/etools/evacuation-plans-procedures/eap"
+     }
+    },
+    {
+     "t": "Confirm your workplace has a procedure for reporting a fire or other emergency.",
+     "s": {
+      "t": "OSHA: emergency action plans",
+      "u": "https://www.osha.gov/etools/evacuation-plans-procedures/eap"
+     }
+    },
+    {
+     "t": "Confirm your workplace's evacuation procedures and exit route assignments.",
+     "s": {
+      "t": "OSHA: emergency action plans",
+      "u": "https://www.osha.gov/etools/evacuation-plans-procedures/eap"
+     }
+    },
+    {
+     "t": "Confirm how your workplace will account for every employee after an evacuation.",
+     "s": {
+      "t": "OSHA: emergency action plans",
+      "u": "https://www.osha.gov/etools/evacuation-plans-procedures/eap"
+     }
+    },
+    {
+     "t": "Know who stays behind to run critical operations before they evacuate.",
+     "s": {
+      "t": "OSHA: emergency action plans",
+      "u": "https://www.osha.gov/etools/evacuation-plans-procedures/eap"
+     }
+    },
+    {
+     "t": "Know who at work is assigned rescue or medical duties.",
+     "s": {
+      "t": "OSHA: emergency action plans",
+      "u": "https://www.osha.gov/etools/evacuation-plans-procedures/eap"
+     }
+    },
+    {
+     "t": "Know the name or job title of the person to contact about your workplace plan.",
+     "s": {
+      "t": "OSHA: emergency action plans",
+      "u": "https://www.osha.gov/etools/evacuation-plans-procedures/eap"
+     }
+    },
+    {
+     "t": "When you call 911, give the location first: address, building, floor or room.",
+     "s": {
+      "t": "911.gov: frequently asked questions",
+      "u": "https://www.911.gov/calling-911/frequently-asked-questions/"
+     }
+    },
+    {
+     "t": "Be ready to tell 911 the phone number you're calling from and what is happening.",
+     "s": {
+      "t": "911.gov: frequently asked questions",
+      "u": "https://www.911.gov/calling-911/frequently-asked-questions/"
+     }
+    },
+    {
+     "t": "If you dial 911 by mistake, don't hang up. Stay on the line and explain.",
+     "s": {
+      "t": "911.gov: frequently asked questions",
+      "u": "https://www.911.gov/calling-911/frequently-asked-questions/"
+     }
+    },
+    {
+     "t": "Call 911 if you can, text if you can't.",
+     "s": {
+      "t": "911.gov: frequently asked questions",
+      "u": "https://www.911.gov/calling-911/frequently-asked-questions/"
+     }
+    },
+    {
+     "t": "Find out whether text-to-911 works where you live and work.",
+     "s": {
+      "t": "FCC: text to 911",
+      "u": "https://www.fcc.gov/consumers/guides/what-you-need-know-about-text-911"
+     }
+    },
+    {
+     "t": "Review the FCC's tips for communicating during an emergency.",
+     "s": {
+      "t": "FCC: emergency communications tips",
+      "u": "https://www.fcc.gov/emergency"
+     }
+    },
+    {
+     "t": "Sign up for emergency alerts in the area where you work.",
+     "s": {
+      "t": "Ready.gov: alerts",
+      "u": "https://www.ready.gov/alerts"
+     }
+    },
+    {
+     "t": "Save the Disaster Distress Helpline: call or text 1-800-985-5990.",
+     "s": {
+      "t": "SAMHSA: Disaster Distress Helpline",
+      "u": "https://www.samhsa.gov/find-help/helplines/disaster-distress-helpline"
+     }
+    },
+    {
+     "t": "Save 988. You can call, text or chat 24/7.",
+     "s": {
+      "t": "988 Suicide & Crisis Lifeline",
+      "u": "https://988lifeline.org/"
+     }
+    },
+    {
+     "t": "Know that dialing 211 connects you to local help with food, housing, utilities and more.",
+     "s": {
+      "t": "FCC: dial 211",
+      "u": "https://www.fcc.gov/consumers/guides/dial-211-essential-community-services"
+     }
+    },
+    {
+     "t": "Save the FEMA Helpline, 1-800-621-3362, for disaster assistance questions.",
+     "s": {
+      "t": "DisasterAssistance.gov: contact us",
+      "u": "https://www.disasterassistance.gov/help/contact-us"
+     }
+    },
+    {
+     "t": "Know OSHA's reporting deadlines: a fatality within 8 hours; a hospitalization, amputation or eye loss within 24 hours.",
+     "s": {
+      "t": "OSHA: report a fatality or severe injury",
+      "u": "https://www.osha.gov/report"
+     }
+    },
+    {
+     "t": "Save CISA's 24/7 cyber incident line: 1-888-282-0870.",
+     "s": {
+      "t": "CISA: report",
+      "u": "https://www.cisa.gov/report"
+     }
+    },
+    {
+     "t": "If you get a bomb threat by phone, stay calm and keep the caller on the line.",
+     "s": {
+      "t": "CISA: bomb threats",
+      "u": "https://www.cisa.gov/bomb-threats"
+     }
+    },
+    {
+     "t": "Keep CISA's Bomb Threat Checklist near phones that take public calls.",
+     "s": {
+      "t": "CISA: Bomb Threat Checklist",
+      "u": "https://www.cisa.gov/resources-tools/resources/dhs-bomb-threat-checklist"
+     }
+    },
+    {
+     "t": "Know your workplace assembly area for after an evacuation.",
+     "s": {
+      "t": "OSHA: emergency action plans",
+      "u": "https://www.osha.gov/etools/evacuation-plans-procedures/eap"
+     }
+    },
+    {
+     "t": "Practice a check-in so everyone can be accounted for after an evacuation.",
+     "s": {
+      "t": "OSHA: emergency action plans",
+      "u": "https://www.osha.gov/etools/evacuation-plans-procedures/eap"
+     }
+    },
+    {
+     "t": "Save the National Domestic Violence Hotline: 1-800-799-7233, or text START to 88788.",
+     "s": {
+      "t": "National Domestic Violence Hotline",
+      "u": "https://www.thehotline.org/"
+     }
+    },
+    {
+     "t": "Save the National Human Trafficking Hotline: 1-888-373-7888, or text 233733.",
+     "s": {
+      "t": "National Human Trafficking Hotline",
+      "u": "https://humantraffickinghotline.org/"
+     }
+    },
+    {
+     "t": "Add your workplace emergency contact to your Prepared365 contact sheet.",
+     "s": {
+      "t": "Ready.gov: make a plan",
+      "u": "https://www.ready.gov/plan"
+     }
+    },
+    {
+     "t": "Print the How to call 911 card and post it where everyone can see it.",
+     "s": {
+      "t": "911.gov: frequently asked questions",
+      "u": "https://www.911.gov/calling-911/frequently-asked-questions/"
+     }
+    },
+    {
+     "t": "Check that every number on your contact sheet is still current.",
+     "s": {
+      "t": "Ready.gov: make a plan",
+      "u": "https://www.ready.gov/plan"
+     }
     }
    ]
   },
@@ -1959,6 +2383,225 @@
      "t": "National Weather Service: safety",
      "u": "https://www.weather.gov/safety/"
     }
+   ],
+   "days": [
+    {
+     "t": "Learn the difference: a watch means be ready; a warning means take shelter now.",
+     "s": {
+      "t": "National Weather Service: tornado safety",
+      "u": "https://www.weather.gov/safety/tornado"
+     }
+    },
+    {
+     "t": "Pick your tornado shelter: a safe room, basement, storm cellar or small interior room on the lowest level.",
+     "s": {
+      "t": "Ready.gov: tornadoes",
+      "u": "https://www.ready.gov/tornadoes"
+     }
+    },
+    {
+     "t": "In a tornado, stay away from windows, doors and outside walls.",
+     "s": {
+      "t": "Ready.gov: tornadoes",
+      "u": "https://www.ready.gov/tornadoes"
+     }
+    },
+    {
+     "t": "In a tornado, cover your head with anything available, even your hands.",
+     "s": {
+      "t": "CDC: during a tornado",
+      "u": "https://www.cdc.gov/tornadoes/safety/stay-safe-during-a-tornado-safety.html"
+     }
+    },
+    {
+     "t": "Don't stay in a mobile home during a tornado. Plan where you'll go instead.",
+     "s": {
+      "t": "CDC: during a tornado",
+      "u": "https://www.cdc.gov/tornadoes/safety/stay-safe-during-a-tornado-safety.html"
+     }
+    },
+    {
+     "t": "Find your tornado shelter at work.",
+     "s": {
+      "t": "Ready.gov: tornadoes",
+      "u": "https://www.ready.gov/tornadoes"
+     }
+    },
+    {
+     "t": "When thunder roars, go indoors.",
+     "s": {
+      "t": "National Weather Service: lightning safety",
+      "u": "https://www.weather.gov/safety/lightning"
+     }
+    },
+    {
+     "t": "Stay inside until 30 minutes after the last thunder.",
+     "s": {
+      "t": "National Weather Service: lightning safety",
+      "u": "https://www.weather.gov/safety/lightning"
+     }
+    },
+    {
+     "t": "Sheds, picnic shelters, tents and covered porches don't protect you from lightning.",
+     "s": {
+      "t": "National Weather Service: lightning safety",
+      "u": "https://www.weather.gov/safety/lightning"
+     }
+    },
+    {
+     "t": "A hard-topped vehicle with the windows up is a safe place during lightning.",
+     "s": {
+      "t": "National Weather Service: lightning safety",
+      "u": "https://www.weather.gov/safety/lightning"
+     }
+    },
+    {
+     "t": "During a thunderstorm, stay off corded phones.",
+     "s": {
+      "t": "National Weather Service: lightning safety",
+      "u": "https://www.weather.gov/safety/lightning"
+     }
+    },
+    {
+     "t": "Turn Around Don't Drown®: never drive or walk into flood water.",
+     "s": {
+      "t": "National Weather Service: Turn Around Don't Drown",
+      "u": "https://www.weather.gov/safety/flood-turn-around-dont-drown"
+     }
+    },
+    {
+     "t": "Just 12 inches of rushing water can carry away most cars.",
+     "s": {
+      "t": "National Weather Service: Turn Around Don't Drown",
+      "u": "https://www.weather.gov/safety/flood-turn-around-dont-drown"
+     }
+    },
+    {
+     "t": "Two feet of rushing water can carry away SUVs and trucks.",
+     "s": {
+      "t": "National Weather Service: Turn Around Don't Drown",
+      "u": "https://www.weather.gov/safety/flood-turn-around-dont-drown"
+     }
+    },
+    {
+     "t": "Six inches of moving water can knock you off your feet.",
+     "s": {
+      "t": "National Weather Service: during a flood",
+      "u": "https://www.weather.gov/safety/flood-during"
+     }
+    },
+    {
+     "t": "Never drive around barricades on a flooded road.",
+     "s": {
+      "t": "National Weather Service: Turn Around Don't Drown",
+      "u": "https://www.weather.gov/safety/flood-turn-around-dont-drown"
+     }
+    },
+    {
+     "t": "If you're trapped by moving water, get to the highest point you can and call 911.",
+     "s": {
+      "t": "National Weather Service: during a flood",
+      "u": "https://www.weather.gov/safety/flood-during"
+     }
+    },
+    {
+     "t": "Stay out of flood water that may have electricity in it.",
+     "s": {
+      "t": "National Weather Service: during a flood",
+      "u": "https://www.weather.gov/safety/flood-during"
+     }
+    },
+    {
+     "t": "Check that your NOAA Weather Radio has fresh batteries.",
+     "s": {
+      "t": "Ready.gov: build a kit",
+      "u": "https://www.ready.gov/kit"
+     }
+    },
+    {
+     "t": "Set your state or ZIP code in Prepared365 to see active weather alerts.",
+     "s": {
+      "t": "Ready.gov: alerts",
+      "u": "https://www.ready.gov/alerts"
+     }
+    },
+    {
+     "t": "Earthquake: Drop, Cover and Hold On.",
+     "s": {
+      "t": "Ready.gov: earthquakes",
+      "u": "https://www.ready.gov/earthquakes"
+     }
+    },
+    {
+     "t": "In an earthquake, if you're inside, stay inside. Don't run out or stand in a doorway.",
+     "s": {
+      "t": "Ready.gov: earthquakes",
+      "u": "https://www.ready.gov/earthquakes"
+     }
+    },
+    {
+     "t": "In an earthquake, if you're outside, move away from buildings, trees, streetlights and power lines.",
+     "s": {
+      "t": "Ready.gov: earthquakes",
+      "u": "https://www.ready.gov/earthquakes"
+     }
+    },
+    {
+     "t": "After an earthquake, expect aftershocks.",
+     "s": {
+      "t": "Ready.gov: earthquakes",
+      "u": "https://www.ready.gov/earthquakes"
+     }
+    },
+    {
+     "t": "Wheelchair or walker users: lock your wheels, bend forward and cover your head and neck.",
+     "s": {
+      "t": "Ready.gov: earthquakes",
+      "u": "https://www.ready.gov/earthquakes"
+     }
+    },
+    {
+     "t": "Print the tornado quick card for your shelter area.",
+     "s": {
+      "t": "Ready.gov: tornadoes",
+      "u": "https://www.ready.gov/tornadoes"
+     }
+    },
+    {
+     "t": "Print the flooding quick card for your car.",
+     "s": {
+      "t": "National Weather Service: Turn Around Don't Drown",
+      "u": "https://www.weather.gov/safety/flood-turn-around-dont-drown"
+     }
+    },
+    {
+     "t": "Review the lightning quick card before outdoor events.",
+     "s": {
+      "t": "National Weather Service: lightning safety",
+      "u": "https://www.weather.gov/safety/lightning"
+     }
+    },
+    {
+     "t": "Review the earthquake quick card with your household.",
+     "s": {
+      "t": "Ready.gov: earthquakes",
+      "u": "https://www.ready.gov/earthquakes"
+     }
+    },
+    {
+     "t": "Read the National Weather Service tornado safety page.",
+     "s": {
+      "t": "National Weather Service: tornado safety",
+      "u": "https://www.weather.gov/safety/tornado"
+     }
+    },
+    {
+     "t": "Walk your household to your tornado shelter so everyone knows where it is.",
+     "s": {
+      "t": "Ready.gov: tornadoes",
+      "u": "https://www.ready.gov/tornadoes"
+     }
+    }
    ]
   },
   {
@@ -1976,6 +2619,218 @@
     {
      "t": "CISA: active shooter preparedness",
      "u": "https://www.cisa.gov/topics/physical-security/active-shooter-preparedness"
+    }
+   ],
+   "days": [
+    {
+     "t": "Know that workplace violence includes threats, verbal abuse and harassment as well as assault.",
+     "s": {
+      "t": "OSHA: workplace violence",
+      "u": "https://www.osha.gov/workplace-violence"
+     }
+    },
+    {
+     "t": "Report threats and threatening behavior to your supervisor right away, in writing.",
+     "s": {
+      "t": "OSHA: workplace violence fact sheet",
+      "u": "https://www.osha.gov/sites/default/files/publications/factsheet-workplace-violence.pdf"
+     }
+    },
+    {
+     "t": "Tell your employer about disputes or problems before they escalate.",
+     "s": {
+      "t": "OSHA: workplace violence fact sheet",
+      "u": "https://www.osha.gov/sites/default/files/publications/factsheet-workplace-violence.pdf"
+     }
+    },
+    {
+     "t": "Report violent incidents to the police.",
+     "s": {
+      "t": "OSHA: workplace violence fact sheet",
+      "u": "https://www.osha.gov/sites/default/files/publications/factsheet-workplace-violence.pdf"
+     }
+    },
+    {
+     "t": "Learn Run, Hide, Fight.",
+     "s": {
+      "t": "Ready.gov: attacks in crowded and public spaces",
+      "u": "https://www.ready.gov/public-spaces"
+     }
+    },
+    {
+     "t": "Run: getting away is the top priority. Leave your belongings.",
+     "s": {
+      "t": "Ready.gov: attacks in crowded and public spaces",
+      "u": "https://www.ready.gov/public-spaces"
+     }
+    },
+    {
+     "t": "Hide: stay out of view, lock or block the door and silence your phone.",
+     "s": {
+      "t": "Ready.gov: attacks in crowded and public spaces",
+      "u": "https://www.ready.gov/public-spaces"
+     }
+    },
+    {
+     "t": "Fight: only as a last resort, when your life is in immediate danger.",
+     "s": {
+      "t": "Ready.gov: attacks in crowded and public spaces",
+      "u": "https://www.ready.gov/public-spaces"
+     }
+    },
+    {
+     "t": "Call 911 when it's safe. If you can't speak, leave the line open.",
+     "s": {
+      "t": "CISA: active shooter preparedness",
+      "u": "https://www.cisa.gov/topics/physical-security/active-shooter-preparedness"
+     }
+    },
+    {
+     "t": "When police arrive, keep your hands empty and visible.",
+     "s": {
+      "t": "Ready.gov: attacks in crowded and public spaces",
+      "u": "https://www.ready.gov/public-spaces"
+     }
+    },
+    {
+     "t": "Know the exits wherever you work.",
+     "s": {
+      "t": "Ready.gov: attacks in crowded and public spaces",
+      "u": "https://www.ready.gov/public-spaces"
+     }
+    },
+    {
+     "t": "Take FEMA's You Are the Help Until Help Arrives training.",
+     "s": {
+      "t": "Ready.gov: get involved",
+      "u": "https://www.ready.gov/get-involved"
+     }
+    },
+    {
+     "t": "Suspicious item: don't touch or move it. Clear the area and call 911.",
+     "s": {
+      "t": "CISA: bomb threats",
+      "u": "https://www.cisa.gov/bomb-threats"
+     }
+    },
+    {
+     "t": "Don't use radios or cell phones close to a suspicious item.",
+     "s": {
+      "t": "CISA: bomb threats",
+      "u": "https://www.cisa.gov/bomb-threats"
+     }
+    },
+    {
+     "t": "A written or emailed threat: handle the note as little as possible and don't delete the email.",
+     "s": {
+      "t": "CISA: bomb threats",
+      "u": "https://www.cisa.gov/bomb-threats"
+     }
+    },
+    {
+     "t": "If You See Something, Say Something®.",
+     "s": {
+      "t": "DHS: If You See Something, Say Something®",
+      "u": "https://www.dhs.gov/see-something-say-something"
+     }
+    },
+    {
+     "t": "Hold an evacuation drill at work.",
+     "s": {
+      "t": "OSHA: emergency action plans",
+      "u": "https://www.osha.gov/etools/evacuation-plans-procedures/eap"
+     }
+    },
+    {
+     "t": "Practice accounting for everyone at your assembly area.",
+     "s": {
+      "t": "OSHA: emergency action plans",
+      "u": "https://www.osha.gov/etools/evacuation-plans-procedures/eap"
+     }
+    },
+    {
+     "t": "Hold a shelter-in-place drill in an interior room with few windows.",
+     "s": {
+      "t": "Ready.gov: shelter",
+      "u": "https://www.ready.gov/shelter"
+     }
+    },
+    {
+     "t": "When sheltering in place, lock doors and close windows, air vents and fireplace dampers.",
+     "s": {
+      "t": "Ready.gov: shelter",
+      "u": "https://www.ready.gov/shelter"
+     }
+    },
+    {
+     "t": "When sheltering in place, turn off fans, air conditioning and forced-air heating.",
+     "s": {
+      "t": "Ready.gov: shelter",
+      "u": "https://www.ready.gov/shelter"
+     }
+    },
+    {
+     "t": "Confirm where everyone at work goes during a tornado warning.",
+     "s": {
+      "t": "Ready.gov: tornadoes",
+      "u": "https://www.ready.gov/tornadoes"
+     }
+    },
+    {
+     "t": "Review CISA's active shooter preparedness resources.",
+     "s": {
+      "t": "CISA: active shooter preparedness",
+      "u": "https://www.cisa.gov/topics/physical-security/active-shooter-preparedness"
+     }
+    },
+    {
+     "t": "After a violent incident at work, get a medical evaluation and support.",
+     "s": {
+      "t": "OSHA: workplace violence fact sheet",
+      "u": "https://www.osha.gov/sites/default/files/publications/factsheet-workplace-violence.pdf"
+     }
+    },
+    {
+     "t": "Domestic violence can follow people to work. Save the hotline: 1-800-799-7233.",
+     "s": {
+      "t": "National Domestic Violence Hotline",
+      "u": "https://www.thehotline.org/"
+     }
+    },
+    {
+     "t": "Print the Run, Hide, Fight quick card.",
+     "s": {
+      "t": "Ready.gov: attacks in crowded and public spaces",
+      "u": "https://www.ready.gov/public-spaces"
+     }
+    },
+    {
+     "t": "On a phoned threat, signal a coworker to call 911 while you keep the caller talking.",
+     "s": {
+      "t": "CISA: bomb threats",
+      "u": "https://www.cisa.gov/bomb-threats"
+     }
+    },
+    {
+     "t": "On a phoned threat, write down the caller's exact words.",
+     "s": {
+      "t": "CISA: Bomb Threat Checklist",
+      "u": "https://www.cisa.gov/resources-tools/resources/dhs-bomb-threat-checklist"
+     }
+    },
+    {
+     "t": "Review the workplace violence quick card with your team.",
+     "s": {
+      "t": "OSHA: workplace violence",
+      "u": "https://www.osha.gov/workplace-violence"
+     }
+    },
+    {
+     "t": "Read OSHA's workplace violence page.",
+     "s": {
+      "t": "OSHA: workplace violence",
+      "u": "https://www.osha.gov/workplace-violence"
+     }
     }
    ]
   },
@@ -1995,6 +2850,225 @@
      "t": "Ready.gov: floods",
      "u": "https://www.ready.gov/floods"
     }
+   ],
+   "days": [
+    {
+     "t": "Know your evacuation zone.",
+     "s": {
+      "t": "Ready.gov: hurricanes",
+      "u": "https://www.ready.gov/hurricanes"
+     }
+    },
+    {
+     "t": "Make a plan to evacuate, and be ready to shelter in place.",
+     "s": {
+      "t": "Ready.gov: hurricanes",
+      "u": "https://www.ready.gov/hurricanes"
+     }
+    },
+    {
+     "t": "If local officials tell you to evacuate, leave right away.",
+     "s": {
+      "t": "Ready.gov: hurricanes",
+      "u": "https://www.ready.gov/hurricanes"
+     }
+    },
+    {
+     "t": "If you're not told to evacuate, shelter from high winds in an interior room on the lowest level that won't flood.",
+     "s": {
+      "t": "Ready.gov: hurricanes",
+      "u": "https://www.ready.gov/hurricanes"
+     }
+    },
+    {
+     "t": "During high winds, stay away from windows and doors.",
+     "s": {
+      "t": "Ready.gov: hurricanes",
+      "u": "https://www.ready.gov/hurricanes"
+     }
+    },
+    {
+     "t": "Don't walk, swim or drive through flood water.",
+     "s": {
+      "t": "Ready.gov: hurricanes",
+      "u": "https://www.ready.gov/hurricanes"
+     }
+    },
+    {
+     "t": "Use generators only outdoors and away from windows.",
+     "s": {
+      "t": "Ready.gov: hurricanes",
+      "u": "https://www.ready.gov/hurricanes"
+     }
+    },
+    {
+     "t": "Follow instructions from local officials before, during and after a storm.",
+     "s": {
+      "t": "Ready.gov: hurricanes",
+      "u": "https://www.ready.gov/hurricanes"
+     }
+    },
+    {
+     "t": "Look into flood insurance for your home or business.",
+     "s": {
+      "t": "Ready.gov: floods",
+      "u": "https://www.ready.gov/floods"
+     }
+    },
+    {
+     "t": "Secure outdoor items and furniture, or move them indoors, before a storm.",
+     "s": {
+      "t": "Ready.gov: hurricanes",
+      "u": "https://www.ready.gov/hurricanes"
+     }
+    },
+    {
+     "t": "Clear drains and gutters before hurricane season.",
+     "s": {
+      "t": "Ready.gov: hurricanes",
+      "u": "https://www.ready.gov/hurricanes"
+     }
+    },
+    {
+     "t": "Plan how you would cover or reinforce windows.",
+     "s": {
+      "t": "Ready.gov: hurricanes",
+      "u": "https://www.ready.gov/hurricanes"
+     }
+    },
+    {
+     "t": "Hurricanes can affect areas more than 100 miles inland. Plan even if you're not on the coast.",
+     "s": {
+      "t": "Ready.gov: hurricanes",
+      "u": "https://www.ready.gov/hurricanes"
+     }
+    },
+    {
+     "t": "When you evacuate, take your emergency supply kit.",
+     "s": {
+      "t": "Ready.gov: evacuation",
+      "u": "https://www.ready.gov/evacuation"
+     }
+    },
+    {
+     "t": "Leave early enough to avoid being trapped by severe weather.",
+     "s": {
+      "t": "Ready.gov: evacuation",
+      "u": "https://www.ready.gov/evacuation"
+     }
+    },
+    {
+     "t": "Follow recommended evacuation routes. Don't take shortcuts; they may be blocked.",
+     "s": {
+      "t": "Ready.gov: evacuation",
+      "u": "https://www.ready.gov/evacuation"
+     }
+    },
+    {
+     "t": "Remember your evacuation route may be on foot.",
+     "s": {
+      "t": "Ready.gov: evacuation",
+      "u": "https://www.ready.gov/evacuation"
+     }
+    },
+    {
+     "t": "Take your pets with you when you evacuate, if you can.",
+     "s": {
+      "t": "Ready.gov: evacuation",
+      "u": "https://www.ready.gov/evacuation"
+     }
+    },
+    {
+     "t": "Get to higher ground when you're alerted to flooding.",
+     "s": {
+      "t": "National Weather Service: during a flood",
+      "u": "https://www.weather.gov/safety/flood-during"
+     }
+    },
+    {
+     "t": "Stay out of flood water that may have electricity in it.",
+     "s": {
+      "t": "National Weather Service: during a flood",
+      "u": "https://www.weather.gov/safety/flood-during"
+     }
+    },
+    {
+     "t": "Check that your kit's food and water haven't expired.",
+     "s": {
+      "t": "Ready.gov: build a kit",
+      "u": "https://www.ready.gov/kit"
+     }
+    },
+    {
+     "t": "Add infant formula, bottles and diapers to your kit if you need them.",
+     "s": {
+      "t": "Ready.gov: build a kit",
+      "u": "https://www.ready.gov/kit"
+     }
+    },
+    {
+     "t": "Print your contact sheet and put a copy in your kit.",
+     "s": {
+      "t": "Ready.gov: make a plan",
+      "u": "https://www.ready.gov/plan"
+     }
+    },
+    {
+     "t": "Review the hurricane quick card.",
+     "s": {
+      "t": "Ready.gov: hurricanes",
+      "u": "https://www.ready.gov/hurricanes"
+     }
+    },
+    {
+     "t": "Review the evacuation quick card.",
+     "s": {
+      "t": "Ready.gov: evacuation",
+      "u": "https://www.ready.gov/evacuation"
+     }
+    },
+    {
+     "t": "If you evacuated, return home only when officials say it's safe.",
+     "s": {
+      "t": "Ready.gov: hurricanes",
+      "u": "https://www.ready.gov/hurricanes"
+     }
+    },
+    {
+     "t": "After a storm, photograph any property damage for insurance.",
+     "s": {
+      "t": "Ready.gov: hurricanes",
+      "u": "https://www.ready.gov/hurricanes"
+     }
+    },
+    {
+     "t": "Be careful during clean-up. Wear protective clothing.",
+     "s": {
+      "t": "Ready.gov: hurricanes",
+      "u": "https://www.ready.gov/hurricanes"
+     }
+    },
+    {
+     "t": "Know where to apply for disaster assistance: DisasterAssistance.gov.",
+     "s": {
+      "t": "DisasterAssistance.gov",
+      "u": "https://www.disasterassistance.gov/"
+     }
+    },
+    {
+     "t": "Know that SBA disaster loans help businesses, homeowners and renters.",
+     "s": {
+      "t": "SBA: disaster loans",
+      "u": "https://www.sba.gov/funding-programs/disaster-assistance"
+     }
+    },
+    {
+     "t": "After a storm, check on neighbors if it's safe to do so.",
+     "s": {
+      "t": "Ready.gov: winter weather",
+      "u": "https://www.ready.gov/winter-weather"
+     }
+    }
    ]
   },
   {
@@ -2012,6 +3086,218 @@
     {
      "t": "American Heart Association: Hands-Only CPR",
      "u": "https://cpr.heart.org/en/cpr-courses-and-kits/hands-only-cpr"
+    }
+   ],
+   "days": [
+    {
+     "t": "Learn Hands-Only CPR: call 911, then push hard and fast in the center of the chest.",
+     "s": {
+      "t": "American Heart Association: Hands-Only CPR",
+      "u": "https://cpr.heart.org/en/cpr-courses-and-kits/hands-only-cpr"
+     }
+    },
+    {
+     "t": "Push at 100 to 120 compressions a minute.",
+     "s": {
+      "t": "American Heart Association: Hands-Only CPR",
+      "u": "https://cpr.heart.org/en/cpr-courses-and-kits/hands-only-cpr"
+     }
+    },
+    {
+     "t": "Use an AED as soon as one is available.",
+     "s": {
+      "t": "American Heart Association: Hands-Only CPR",
+      "u": "https://cpr.heart.org/en/cpr-courses-and-kits/hands-only-cpr"
+     }
+    },
+    {
+     "t": "Find a CPR class near you.",
+     "s": {
+      "t": "American Heart Association: find a CPR class",
+      "u": "https://cpr.heart.org/en/course-catalog-search"
+     }
+    },
+    {
+     "t": "Know the heart attack signs: chest discomfort, upper-body discomfort, shortness of breath.",
+     "s": {
+      "t": "American Heart Association: warning signs of a heart attack",
+      "u": "https://www.heart.org/en/health-topics/heart-attack/warning-signs-of-a-heart-attack"
+     }
+    },
+    {
+     "t": "Call 911 for heart attack signs. Don't wait to see if they go away.",
+     "s": {
+      "t": "American Heart Association: warning signs of a heart attack",
+      "u": "https://www.heart.org/en/health-topics/heart-attack/warning-signs-of-a-heart-attack"
+     }
+    },
+    {
+     "t": "Learn stroke F.A.S.T.: Face, Arms, Speech, Time.",
+     "s": {
+      "t": "CDC: signs and symptoms of stroke",
+      "u": "https://www.cdc.gov/stroke/signs-symptoms/index.html"
+     }
+    },
+    {
+     "t": "For a stroke, call 911 and note when symptoms started.",
+     "s": {
+      "t": "CDC: signs and symptoms of stroke",
+      "u": "https://www.cdc.gov/stroke/signs-symptoms/index.html"
+     }
+    },
+    {
+     "t": "Don't drive to the hospital for a stroke. Call 911 so treatment can start on the way.",
+     "s": {
+      "t": "CDC: signs and symptoms of stroke",
+      "u": "https://www.cdc.gov/stroke/signs-symptoms/index.html"
+     }
+    },
+    {
+     "t": "Learn Stop the Bleed: Alert, find the Bleeding, Compress.",
+     "s": {
+      "t": "Stop the Bleed",
+      "u": "https://www.stopthebleed.org/"
+     }
+    },
+    {
+     "t": "Find a Stop the Bleed class.",
+     "s": {
+      "t": "Stop the Bleed",
+      "u": "https://www.stopthebleed.org/"
+     }
+    },
+    {
+     "t": "Choking: ask “Are you choking? Can you speak?”",
+     "s": {
+      "t": "MedlinePlus: choking, adult or child over 1 year",
+      "u": "https://medlineplus.gov/ency/article/000049.htm"
+     }
+    },
+    {
+     "t": "Choking: give 5 back blows, then 5 abdominal thrusts.",
+     "s": {
+      "t": "MedlinePlus: choking, adult or child over 1 year",
+      "u": "https://medlineplus.gov/ency/article/000049.htm"
+     }
+    },
+    {
+     "t": "For a pregnant or obese person who is choking, use chest thrusts.",
+     "s": {
+      "t": "MedlinePlus: choking, adult or child over 1 year",
+      "u": "https://medlineplus.gov/ency/article/000049.htm"
+     }
+    },
+    {
+     "t": "During a seizure, turn the person onto their side.",
+     "s": {
+      "t": "CDC: first aid for seizures",
+      "u": "https://www.cdc.gov/epilepsy/first-aid-for-seizures/index.html"
+     }
+    },
+    {
+     "t": "Call 911 if a seizure lasts more than 5 minutes.",
+     "s": {
+      "t": "CDC: first aid for seizures",
+      "u": "https://www.cdc.gov/epilepsy/first-aid-for-seizures/index.html"
+     }
+    },
+    {
+     "t": "During a seizure, don't hold the person down or put anything in their mouth.",
+     "s": {
+      "t": "CDC: first aid for seizures",
+      "u": "https://www.cdc.gov/epilepsy/first-aid-for-seizures/index.html"
+     }
+    },
+    {
+     "t": "Severe allergic reaction: use epinephrine right away, then call 911.",
+     "s": {
+      "t": "Asthma and Allergy Foundation of America: anaphylaxis",
+      "u": "https://www.aafa.org/anaphylaxis-severe-allergic-reaction/"
+     }
+    },
+    {
+     "t": "Confusion, slurred speech, fainting or seizures in the heat can mean heat stroke. Call 911.",
+     "s": {
+      "t": "OSHA: heat-related illness and first aid",
+      "u": "https://www.osha.gov/heat-exposure/illness-first-aid"
+     }
+    },
+    {
+     "t": "Cool someone with heat stroke quickly: cold water or ice, wet cloths and fanning.",
+     "s": {
+      "t": "OSHA: heat-related illness and first aid",
+      "u": "https://www.osha.gov/heat-exposure/illness-first-aid"
+     }
+    },
+    {
+     "t": "Never leave a worker with a heat-related illness alone.",
+     "s": {
+      "t": "OSHA: heat-related illness and first aid",
+      "u": "https://www.osha.gov/heat-exposure/illness-first-aid"
+     }
+    },
+    {
+     "t": "When in doubt, cool the worker and call 911.",
+     "s": {
+      "t": "OSHA: heat-related illness and first aid",
+      "u": "https://www.osha.gov/heat-exposure/illness-first-aid"
+     }
+    },
+    {
+     "t": "Heat exhaustion signs: headache, nausea, dizziness, heavy sweating.",
+     "s": {
+      "t": "NIOSH: heat-related illnesses",
+      "u": "https://www.cdc.gov/niosh/heat-stress/about/illnesses.html"
+     }
+    },
+    {
+     "t": "Suspected overdose: call 911 and give naloxone if it's available.",
+     "s": {
+      "t": "CDC: what to do if you think someone is overdosing",
+      "u": "https://www.cdc.gov/stop-overdose/response/index.html"
+     }
+    },
+    {
+     "t": "If you aren't sure it's an overdose, treat it like one.",
+     "s": {
+      "t": "CDC: what to do if you think someone is overdosing",
+      "u": "https://www.cdc.gov/stop-overdose/response/index.html"
+     }
+    },
+    {
+     "t": "Lay a person who may have overdosed on their side to prevent choking.",
+     "s": {
+      "t": "CDC: what to do if you think someone is overdosing",
+      "u": "https://www.cdc.gov/stop-overdose/response/index.html"
+     }
+    },
+    {
+     "t": "Naloxone's effects are temporary, so the person still needs medical care.",
+     "s": {
+      "t": "CDC: about naloxone",
+      "u": "https://www.cdc.gov/overdose-prevention/reversing-overdose/about-Naloxone.html"
+     }
+    },
+    {
+     "t": "Save Poison Help: 1-800-222-1222.",
+     "s": {
+      "t": "HRSA: Poison Help",
+      "u": "https://poisonhelp.hrsa.gov/"
+     }
+    },
+    {
+     "t": "Read OSHA's heat page to plan water, rest and shade at work.",
+     "s": {
+      "t": "OSHA: heat",
+      "u": "https://www.osha.gov/heat-exposure"
+     }
+    },
+    {
+     "t": "Print the Hands-Only CPR card and post it near your first aid kit.",
+     "s": {
+      "t": "American Heart Association: Hands-Only CPR",
+      "u": "https://cpr.heart.org/en/cpr-courses-and-kits/hands-only-cpr"
+     }
     }
    ]
   },
@@ -2031,6 +3317,225 @@
      "t": "FCC: emergency communications tips",
      "u": "https://www.fcc.gov/emergency"
     }
+   ],
+   "days": [
+    {
+     "t": "In a power outage, keep refrigerator and freezer doors closed.",
+     "s": {
+      "t": "Ready.gov: power outages",
+      "u": "https://www.ready.gov/power-outages"
+     }
+    },
+    {
+     "t": "A closed refrigerator keeps food cold about 4 hours; a full freezer about 48 hours.",
+     "s": {
+      "t": "Ready.gov: power outages",
+      "u": "https://www.ready.gov/power-outages"
+     }
+    },
+    {
+     "t": "Use a generator only outdoors and away from windows.",
+     "s": {
+      "t": "Ready.gov: power outages",
+      "u": "https://www.ready.gov/power-outages"
+     }
+    },
+    {
+     "t": "Never use a gas stove or oven to heat your home.",
+     "s": {
+      "t": "Ready.gov: power outages",
+      "u": "https://www.ready.gov/power-outages"
+     }
+    },
+    {
+     "t": "Unplug appliances and electronics to avoid damage from power surges.",
+     "s": {
+      "t": "Ready.gov: power outages",
+      "u": "https://www.ready.gov/power-outages"
+     }
+    },
+    {
+     "t": "Plan how you'll keep medicines cold and power medical devices.",
+     "s": {
+      "t": "Ready.gov: power outages",
+      "u": "https://www.ready.gov/power-outages"
+     }
+    },
+    {
+     "t": "Talk to your medical provider about a power outage plan for medical devices.",
+     "s": {
+      "t": "Ready.gov: power outages",
+      "u": "https://www.ready.gov/power-outages"
+     }
+    },
+    {
+     "t": "If it's safe, go somewhere with heat or cooling during an outage.",
+     "s": {
+      "t": "Ready.gov: power outages",
+      "u": "https://www.ready.gov/power-outages"
+     }
+    },
+    {
+     "t": "Keep phones and other devices charged when storms are coming.",
+     "s": {
+      "t": "Ready.gov: power outages",
+      "u": "https://www.ready.gov/power-outages"
+     }
+    },
+    {
+     "t": "Install carbon monoxide detectors with battery backup on every level of your home.",
+     "s": {
+      "t": "Ready.gov: power outages",
+      "u": "https://www.ready.gov/power-outages"
+     }
+    },
+    {
+     "t": "Keep generators, camp stoves and grills at least 20 feet from windows and doors.",
+     "s": {
+      "t": "CDC: carbon monoxide poisoning",
+      "u": "https://www.cdc.gov/carbon-monoxide/"
+     }
+    },
+    {
+     "t": "Carbon monoxide has no color or smell. Only a CO alarm can warn you.",
+     "s": {
+      "t": "CDC: carbon monoxide poisoning",
+      "u": "https://www.cdc.gov/carbon-monoxide/"
+     }
+    },
+    {
+     "t": "Never ignore a CO alarm. Get outside to fresh air.",
+     "s": {
+      "t": "CPSC: carbon monoxide questions and answers",
+      "u": "https://www.cpsc.gov/Safety-Education/Safety-Education-Centers/Carbon-Monoxide-Information-Center/Carbon-Monoxide-Questions-and-Answers"
+     }
+    },
+    {
+     "t": "A rotten-egg smell can mean a gas leak. Leave the area on foot.",
+     "s": {
+      "t": "PHMSA: pipeline leak recognition and what to do",
+      "u": "https://www.phmsa.dot.gov/safety-awareness/pipeline/pipeline-leak-recognition-and-what-do"
+     }
+    },
+    {
+     "t": "Near a gas leak, don't use light switches, phones or anything that could spark.",
+     "s": {
+      "t": "PHMSA: pipeline leak recognition and what to do",
+      "u": "https://www.phmsa.dot.gov/safety-awareness/pipeline/pipeline-leak-recognition-and-what-do"
+     }
+    },
+    {
+     "t": "Call 911 and the gas company once you're well away from a gas leak.",
+     "s": {
+      "t": "PHMSA: pipeline leak recognition and what to do",
+      "u": "https://www.phmsa.dot.gov/safety-awareness/pipeline/pipeline-leak-recognition-and-what-do"
+     }
+    },
+    {
+     "t": "Warn neighbors of a gas leak by knocking, not ringing doorbells.",
+     "s": {
+      "t": "PHMSA: pipeline leak recognition and what to do",
+      "u": "https://www.phmsa.dot.gov/safety-awareness/pipeline/pipeline-leak-recognition-and-what-do"
+     }
+    },
+    {
+     "t": "Don't try to put out a natural gas fire.",
+     "s": {
+      "t": "PHMSA: pipeline leak recognition and what to do",
+      "u": "https://www.phmsa.dot.gov/safety-awareness/pipeline/pipeline-leak-recognition-and-what-do"
+     }
+    },
+    {
+     "t": "Throw out refrigerated food that has reached 40°F or higher.",
+     "s": {
+      "t": "Ready.gov: power outages",
+      "u": "https://www.ready.gov/power-outages"
+     }
+    },
+    {
+     "t": "Keep a thermometer in your refrigerator and freezer.",
+     "s": {
+      "t": "Ready.gov: power outages",
+      "u": "https://www.ready.gov/power-outages"
+     }
+    },
+    {
+     "t": "Check on family and neighbors during an outage if it's safe.",
+     "s": {
+      "t": "Ready.gov: power outages",
+      "u": "https://www.ready.gov/power-outages"
+     }
+    },
+    {
+     "t": "Review the FCC's tips for staying connected when networks are busy.",
+     "s": {
+      "t": "FCC: emergency communications tips",
+      "u": "https://www.fcc.gov/emergency"
+     }
+    },
+    {
+     "t": "Chemical release outside: get as far away as you can, and stay upwind.",
+     "s": {
+      "t": "CDC: what to do in a chemical emergency",
+      "u": "https://www.cdc.gov/chemical-emergencies/response/index.html"
+     }
+    },
+    {
+     "t": "Chemical release inside: go outside to fresh air.",
+     "s": {
+      "t": "CDC: what to do in a chemical emergency",
+      "u": "https://www.cdc.gov/chemical-emergencies/response/index.html"
+     }
+    },
+    {
+     "t": "Exposed to a chemical? Get it off your body as soon as possible: remove clothing and wash.",
+     "s": {
+      "t": "CDC: what to do in a chemical emergency",
+      "u": "https://www.cdc.gov/chemical-emergencies/response/index.html"
+     }
+    },
+    {
+     "t": "If your eyes burn after a chemical exposure, flush them with water for 10 to 15 minutes.",
+     "s": {
+      "t": "CDC: what to do in a chemical emergency",
+      "u": "https://www.cdc.gov/chemical-emergencies/response/index.html"
+     }
+    },
+    {
+     "t": "If someone swallowed a chemical, don't make them throw up. Call Poison Help.",
+     "s": {
+      "t": "CDC: what to do in a chemical emergency",
+      "u": "https://www.cdc.gov/chemical-emergencies/response/index.html"
+     }
+    },
+    {
+     "t": "In a chemical emergency, listen to authorities about whether to evacuate or shelter in place.",
+     "s": {
+      "t": "CDC: what to do in a chemical emergency",
+      "u": "https://www.cdc.gov/chemical-emergencies/response/index.html"
+     }
+    },
+    {
+     "t": "Review the power outage quick card.",
+     "s": {
+      "t": "Ready.gov: power outages",
+      "u": "https://www.ready.gov/power-outages"
+     }
+    },
+    {
+     "t": "Review the gas leak and carbon monoxide quick cards.",
+     "s": {
+      "t": "PHMSA: pipeline leak recognition and what to do",
+      "u": "https://www.phmsa.dot.gov/safety-awareness/pipeline/pipeline-leak-recognition-and-what-do"
+     }
+    },
+    {
+     "t": "Keep your battery-powered radio where you can find it in the dark.",
+     "s": {
+      "t": "Ready.gov: build a kit",
+      "u": "https://www.ready.gov/kit"
+     }
+    }
    ]
   },
   {
@@ -2048,6 +3553,225 @@
     {
      "t": "Ready.gov: make a plan",
      "u": "https://www.ready.gov/plan"
+    }
+   ],
+   "days": [
+    {
+     "t": "Review your household plan with everyone in your home.",
+     "s": {
+      "t": "Ready.gov: make a plan",
+      "u": "https://www.ready.gov/plan"
+     }
+    },
+    {
+     "t": "Choose a safe meeting place near your home where everyone gathers after escaping.",
+     "s": {
+      "t": "Ready.gov: home fire escape plan",
+      "u": "https://www.ready.gov/home-fire-escape-plan"
+     }
+    },
+    {
+     "t": "Talk with children about how and when to call 911.",
+     "s": {
+      "t": "Ready.gov: kids and families",
+      "u": "https://www.ready.gov/kids"
+     }
+    },
+    {
+     "t": "Help children memorize their home address and phone number.",
+     "s": {
+      "t": "Ready.gov: kids and families",
+      "u": "https://www.ready.gov/kids"
+     }
+    },
+    {
+     "t": "Hold a home fire drill. Aim for at least twice a year.",
+     "s": {
+      "t": "Ready.gov: home fire escape plan",
+      "u": "https://www.ready.gov/home-fire-escape-plan"
+     }
+    },
+    {
+     "t": "Teach children never to go back into a burning building.",
+     "s": {
+      "t": "Ready.gov: home fire escape plan",
+      "u": "https://www.ready.gov/home-fire-escape-plan"
+     }
+    },
+    {
+     "t": "Find two ways out of every room in your home.",
+     "s": {
+      "t": "Ready.gov: home fires",
+      "u": "https://www.ready.gov/home-fires"
+     }
+    },
+    {
+     "t": "In a fire, get low and go under the smoke to the exit.",
+     "s": {
+      "t": "Ready.gov: home fires",
+      "u": "https://www.ready.gov/home-fires"
+     }
+    },
+    {
+     "t": "If your clothes catch fire: stop, drop and roll.",
+     "s": {
+      "t": "Ready.gov: home fires",
+      "u": "https://www.ready.gov/home-fires"
+     }
+    },
+    {
+     "t": "Once you're out of a fire, stay out.",
+     "s": {
+      "t": "Ready.gov: home fire escape plan",
+      "u": "https://www.ready.gov/home-fire-escape-plan"
+     }
+    },
+    {
+     "t": "Update emergency contacts with your children's school.",
+     "s": {
+      "t": "Ready.gov: kids and families",
+      "u": "https://www.ready.gov/kids"
+     }
+    },
+    {
+     "t": "Include pets in your household plan.",
+     "s": {
+      "t": "Ready.gov: make a plan",
+      "u": "https://www.ready.gov/plan"
+     }
+    },
+    {
+     "t": "Add books, games or puzzles for children to your kit.",
+     "s": {
+      "t": "Ready.gov: build a kit",
+      "u": "https://www.ready.gov/kit"
+     }
+    },
+    {
+     "t": "Add infant and child supplies to your kit if you need them.",
+     "s": {
+      "t": "Ready.gov: build a kit",
+      "u": "https://www.ready.gov/kit"
+     }
+    },
+    {
+     "t": "Know that dialing 211 connects you with local community services.",
+     "s": {
+      "t": "FCC: dial 211",
+      "u": "https://www.fcc.gov/consumers/guides/dial-211-essential-community-services"
+     }
+    },
+    {
+     "t": "Talk with your family about the 988 Lifeline: call, text or chat.",
+     "s": {
+      "t": "988 Suicide & Crisis Lifeline",
+      "u": "https://988lifeline.org/"
+     }
+    },
+    {
+     "t": "Look into Community Emergency Response Team (CERT) training.",
+     "s": {
+      "t": "Ready.gov: get involved",
+      "u": "https://www.ready.gov/get-involved"
+     }
+    },
+    {
+     "t": "Take You Are the Help Until Help Arrives training with an adult in your family.",
+     "s": {
+      "t": "Ready.gov: get involved",
+      "u": "https://www.ready.gov/get-involved"
+     }
+    },
+    {
+     "t": "Explore Ready.gov's preparedness activities for kids.",
+     "s": {
+      "t": "Ready.gov: kids and families",
+      "u": "https://www.ready.gov/kids"
+     }
+    },
+    {
+     "t": "Review the fire quick card with your family.",
+     "s": {
+      "t": "Ready.gov: home fire escape plan",
+      "u": "https://www.ready.gov/home-fire-escape-plan"
+     }
+    },
+    {
+     "t": "Review the shelter-in-place quick card with your family.",
+     "s": {
+      "t": "Ready.gov: shelter",
+      "u": "https://www.ready.gov/shelter"
+     }
+    },
+    {
+     "t": "Review the evacuation quick card with your family.",
+     "s": {
+      "t": "Ready.gov: evacuation",
+      "u": "https://www.ready.gov/evacuation"
+     }
+    },
+    {
+     "t": "Review the mental health crisis quick card.",
+     "s": {
+      "t": "988 Suicide & Crisis Lifeline",
+      "u": "https://988lifeline.org/"
+     }
+    },
+    {
+     "t": "Print a contact sheet for each person in your household.",
+     "s": {
+      "t": "Ready.gov: make a plan",
+      "u": "https://www.ready.gov/plan"
+     }
+    },
+    {
+     "t": "Practice your household communication plan with a test check-in.",
+     "s": {
+      "t": "Ready.gov: make a plan",
+      "u": "https://www.ready.gov/plan"
+     }
+    },
+    {
+     "t": "Make sure everyone knows where the emergency kit is.",
+     "s": {
+      "t": "Ready.gov: build a kit",
+      "u": "https://www.ready.gov/kit"
+     }
+    },
+    {
+     "t": "Teach children what a smoke alarm sounds like and what to do.",
+     "s": {
+      "t": "Ready.gov: home fire escape plan",
+      "u": "https://www.ready.gov/home-fire-escape-plan"
+     }
+    },
+    {
+     "t": "If You See Something, Say Something®. Teach it to older children too.",
+     "s": {
+      "t": "DHS: If You See Something, Say Something®",
+      "u": "https://www.dhs.gov/see-something-say-something"
+     }
+    },
+    {
+     "t": "Save the National Human Trafficking Hotline: 1-888-373-7888.",
+     "s": {
+      "t": "National Human Trafficking Hotline",
+      "u": "https://humantraffickinghotline.org/"
+     }
+    },
+    {
+     "t": "Check that your kit has enough water for everyone, including pets.",
+     "s": {
+      "t": "Ready.gov: build a kit",
+      "u": "https://www.ready.gov/kit"
+     }
+    },
+    {
+     "t": "Complete the Prepared365 household plan checklist.",
+     "s": {
+      "t": "Ready.gov: make a plan",
+      "u": "https://www.ready.gov/plan"
+     }
     }
    ]
   },
@@ -2067,6 +3791,218 @@
      "t": "Ready.gov",
      "u": "https://www.ready.gov/"
     }
+   ],
+   "days": [
+    {
+     "t": "National Preparedness Month starts today. Review your whole plan and kit.",
+     "s": {
+      "t": "Ready.gov: National Preparedness Month",
+      "u": "https://www.ready.gov/september"
+     }
+    },
+    {
+     "t": "Re-answer the five household plan questions.",
+     "s": {
+      "t": "Ready.gov: make a plan",
+      "u": "https://www.ready.gov/plan"
+     }
+    },
+    {
+     "t": "Tick through your Prepared365 kit list and replace anything expired.",
+     "s": {
+      "t": "Ready.gov: build a kit",
+      "u": "https://www.ready.gov/kit"
+     }
+    },
+    {
+     "t": "Update your contact sheet and print fresh copies.",
+     "s": {
+      "t": "Ready.gov: make a plan",
+      "u": "https://www.ready.gov/plan"
+     }
+    },
+    {
+     "t": "Confirm your alert sign-ups still work.",
+     "s": {
+      "t": "Ready.gov: alerts",
+      "u": "https://www.ready.gov/alerts"
+     }
+    },
+    {
+     "t": "Review your workplace emergency action plan.",
+     "s": {
+      "t": "OSHA: emergency action plans",
+      "u": "https://www.osha.gov/etools/evacuation-plans-procedures/eap"
+     }
+    },
+    {
+     "t": "Hazard library A: workplace violence and security. Read one linked resource.",
+     "s": {
+      "t": "OSHA: workplace violence",
+      "u": "https://www.osha.gov/workplace-violence"
+     }
+    },
+    {
+     "t": "Hazard library B: drugs and substance-related emergencies. Review the overdose card.",
+     "s": {
+      "t": "CDC: what to do if you think someone is overdosing",
+      "u": "https://www.cdc.gov/stop-overdose/response/index.html"
+     }
+    },
+    {
+     "t": "Hazard library C: medical emergencies. Review the CPR card.",
+     "s": {
+      "t": "American Heart Association: Hands-Only CPR",
+      "u": "https://cpr.heart.org/en/cpr-courses-and-kits/hands-only-cpr"
+     }
+    },
+    {
+     "t": "Hazard library D: mental health. Save 988 if you haven't.",
+     "s": {
+      "t": "988 Suicide & Crisis Lifeline",
+      "u": "https://988lifeline.org/"
+     }
+    },
+    {
+     "t": "Hazard library E: occupational safety. Know how to report a serious injury to OSHA.",
+     "s": {
+      "t": "OSHA: report a fatality or severe injury",
+      "u": "https://www.osha.gov/report"
+     }
+    },
+    {
+     "t": "Hazard library F: fire. Review your home fire escape plan.",
+     "s": {
+      "t": "Ready.gov: home fire escape plan",
+      "u": "https://www.ready.gov/home-fire-escape-plan"
+     }
+    },
+    {
+     "t": "Hazard library G: natural disasters. Review the tornado and flood cards.",
+     "s": {
+      "t": "Ready.gov: tornadoes",
+      "u": "https://www.ready.gov/tornadoes"
+     }
+    },
+    {
+     "t": "Hazard library H: public health. Review the chemical exposure card.",
+     "s": {
+      "t": "CDC: what to do in a chemical emergency",
+      "u": "https://www.cdc.gov/chemical-emergencies/response/index.html"
+     }
+    },
+    {
+     "t": "Hazard library I: cybersecurity. Review the cyber incident card.",
+     "s": {
+      "t": "CISA: report",
+      "u": "https://www.cisa.gov/report"
+     }
+    },
+    {
+     "t": "Hazard library J: community safety. If You See Something, Say Something®.",
+     "s": {
+      "t": "DHS: If You See Something, Say Something®",
+      "u": "https://www.dhs.gov/see-something-say-something"
+     }
+    },
+    {
+     "t": "Hazard library K: infrastructure. Review the power outage card.",
+     "s": {
+      "t": "Ready.gov: power outages",
+      "u": "https://www.ready.gov/power-outages"
+     }
+    },
+    {
+     "t": "Review the How to call 911 card.",
+     "s": {
+      "t": "911.gov: frequently asked questions",
+      "u": "https://www.911.gov/calling-911/frequently-asked-questions/"
+     }
+    },
+    {
+     "t": "Review the heart attack and stroke cards.",
+     "s": {
+      "t": "American Heart Association: warning signs of a heart attack",
+      "u": "https://www.heart.org/en/health-topics/heart-attack/warning-signs-of-a-heart-attack"
+     }
+    },
+    {
+     "t": "Review the severe bleeding card.",
+     "s": {
+      "t": "Stop the Bleed",
+      "u": "https://www.stopthebleed.org/"
+     }
+    },
+    {
+     "t": "Review the choking card.",
+     "s": {
+      "t": "MedlinePlus: choking, adult or child over 1 year",
+      "u": "https://medlineplus.gov/ency/article/000049.htm"
+     }
+    },
+    {
+     "t": "Review the seizure card.",
+     "s": {
+      "t": "CDC: first aid for seizures",
+      "u": "https://www.cdc.gov/epilepsy/first-aid-for-seizures/index.html"
+     }
+    },
+    {
+     "t": "Review the severe allergic reaction card.",
+     "s": {
+      "t": "Asthma and Allergy Foundation of America: anaphylaxis",
+      "u": "https://www.aafa.org/anaphylaxis-severe-allergic-reaction/"
+     }
+    },
+    {
+     "t": "Review the heat and hypothermia cards.",
+     "s": {
+      "t": "OSHA: heat-related illness and first aid",
+      "u": "https://www.osha.gov/heat-exposure/illness-first-aid"
+     }
+    },
+    {
+     "t": "Review the hurricane and earthquake cards.",
+     "s": {
+      "t": "Ready.gov: earthquakes",
+      "u": "https://www.ready.gov/earthquakes"
+     }
+    },
+    {
+     "t": "Review the evacuation and shelter-in-place cards.",
+     "s": {
+      "t": "Ready.gov: shelter",
+      "u": "https://www.ready.gov/shelter"
+     }
+    },
+    {
+     "t": "Review the bomb threat and suspicious item card.",
+     "s": {
+      "t": "CISA: bomb threats",
+      "u": "https://www.cisa.gov/bomb-threats"
+     }
+    },
+    {
+     "t": "Help a neighbor start their own kit.",
+     "s": {
+      "t": "Ready.gov: build a kit",
+      "u": "https://www.ready.gov/kit"
+     }
+    },
+    {
+     "t": "Hold a short preparedness talk at work using the quick cards.",
+     "s": {
+      "t": "Ready.gov: National Preparedness Month",
+      "u": "https://www.ready.gov/september"
+     }
+    },
+    {
+     "t": "Choose one skill to learn this year: CPR, Stop the Bleed or Until Help Arrives.",
+     "s": {
+      "t": "Ready.gov: get involved",
+      "u": "https://www.ready.gov/get-involved"
+     }
+    }
    ]
   },
   {
@@ -2084,6 +4020,225 @@
     {
      "t": "CISA: Secure Our World",
      "u": "https://www.cisa.gov/secure-our-world"
+    }
+   ],
+   "days": [
+    {
+     "t": "Test your smoke alarms.",
+     "s": {
+      "t": "U.S. Fire Administration: prevention",
+      "u": "https://www.usfa.fema.gov/prevention/"
+     }
+    },
+    {
+     "t": "Hold a home fire drill.",
+     "s": {
+      "t": "Ready.gov: home fire escape plan",
+      "u": "https://www.ready.gov/home-fire-escape-plan"
+     }
+    },
+    {
+     "t": "Find two ways out of every room.",
+     "s": {
+      "t": "Ready.gov: home fires",
+      "u": "https://www.ready.gov/home-fires"
+     }
+    },
+    {
+     "t": "Get low and go under smoke to the nearest exit.",
+     "s": {
+      "t": "Ready.gov: home fires",
+      "u": "https://www.ready.gov/home-fires"
+     }
+    },
+    {
+     "t": "Feel a door before opening it. If it's hot, use another way out.",
+     "s": {
+      "t": "Ready.gov: home fires",
+      "u": "https://www.ready.gov/home-fires"
+     }
+    },
+    {
+     "t": "Get out first, then call 911 from your outside meeting place.",
+     "s": {
+      "t": "Ready.gov: home fire escape plan",
+      "u": "https://www.ready.gov/home-fire-escape-plan"
+     }
+    },
+    {
+     "t": "Once you're out, stay out. Tell firefighters if anyone is still inside.",
+     "s": {
+      "t": "Ready.gov: home fire escape plan",
+      "u": "https://www.ready.gov/home-fire-escape-plan"
+     }
+    },
+    {
+     "t": "Stop, drop and roll if your clothes catch fire.",
+     "s": {
+      "t": "Ready.gov: home fires",
+      "u": "https://www.ready.gov/home-fires"
+     }
+    },
+    {
+     "t": "Review U.S. Fire Administration prevention tips.",
+     "s": {
+      "t": "U.S. Fire Administration: prevention",
+      "u": "https://www.usfa.fema.gov/prevention/"
+     }
+    },
+    {
+     "t": "Review the fire quick card.",
+     "s": {
+      "t": "Ready.gov: home fire escape plan",
+      "u": "https://www.ready.gov/home-fire-escape-plan"
+     }
+    },
+    {
+     "t": "Use strong passwords for your accounts.",
+     "s": {
+      "t": "CISA: Secure Our World",
+      "u": "https://www.cisa.gov/secure-our-world"
+     }
+    },
+    {
+     "t": "Turn on multifactor authentication.",
+     "s": {
+      "t": "CISA: Secure Our World",
+      "u": "https://www.cisa.gov/secure-our-world"
+     }
+    },
+    {
+     "t": "Learn to recognize and report phishing.",
+     "s": {
+      "t": "CISA: Secure Our World",
+      "u": "https://www.cisa.gov/secure-our-world"
+     }
+    },
+    {
+     "t": "Keep your software updated.",
+     "s": {
+      "t": "CISA: Secure Our World",
+      "u": "https://www.cisa.gov/secure-our-world"
+     }
+    },
+    {
+     "t": "Back up critical systems and data.",
+     "s": {
+      "t": "CISA: StopRansomware",
+      "u": "https://www.cisa.gov/stopransomware"
+     }
+    },
+    {
+     "t": "If you're hit by ransomware, disconnect affected devices from the network.",
+     "s": {
+      "t": "CISA: I've been hit by ransomware",
+      "u": "https://www.cisa.gov/stopransomware/ive-been-hit-ransomware"
+     }
+    },
+    {
+     "t": "Report cyber incidents to CISA: report@cisa.gov or 1-888-282-0870.",
+     "s": {
+      "t": "CISA: report",
+      "u": "https://www.cisa.gov/report"
+     }
+    },
+    {
+     "t": "Report internet crime to the FBI at ic3.gov.",
+     "s": {
+      "t": "FBI: Internet Crime Complaint Center",
+      "u": "https://www.ic3.gov/"
+     }
+    },
+    {
+     "t": "If your identity is stolen, use IdentityTheft.gov to report it and get a recovery plan.",
+     "s": {
+      "t": "FTC: IdentityTheft.gov",
+      "u": "https://www.identitytheft.gov/"
+     }
+    },
+    {
+     "t": "Review CISA's StopRansomware resources with your IT contact.",
+     "s": {
+      "t": "CISA: StopRansomware",
+      "u": "https://www.cisa.gov/stopransomware"
+     }
+    },
+    {
+     "t": "Suspect a cyber incident? Tell your IT or security team right away.",
+     "s": {
+      "t": "CISA: I've been hit by ransomware",
+      "u": "https://www.cisa.gov/stopransomware/ive-been-hit-ransomware"
+     }
+    },
+    {
+     "t": "Review the cyber incident quick card.",
+     "s": {
+      "t": "CISA: I've been hit by ransomware",
+      "u": "https://www.cisa.gov/stopransomware/ive-been-hit-ransomware"
+     }
+    },
+    {
+     "t": "Check that a fire extinguisher is in your kit or home.",
+     "s": {
+      "t": "Ready.gov: build a kit",
+      "u": "https://www.ready.gov/kit"
+     }
+    },
+    {
+     "t": "Keep matches in a waterproof container in your kit.",
+     "s": {
+      "t": "Ready.gov: build a kit",
+      "u": "https://www.ready.gov/kit"
+     }
+    },
+    {
+     "t": "Install CO alarms on every level of your home and outside sleeping areas.",
+     "s": {
+      "t": "CPSC: carbon monoxide questions and answers",
+      "u": "https://www.cpsc.gov/Safety-Education/Safety-Education-Centers/Carbon-Monoxide-Information-Center/Carbon-Monoxide-Questions-and-Answers"
+     }
+    },
+    {
+     "t": "Never ignore a CO alarm. Get everyone outside.",
+     "s": {
+      "t": "CPSC: carbon monoxide questions and answers",
+      "u": "https://www.cpsc.gov/Safety-Education/Safety-Education-Centers/Carbon-Monoxide-Information-Center/Carbon-Monoxide-Questions-and-Answers"
+     }
+    },
+    {
+     "t": "Keep generators and grills outdoors, at least 20 feet from windows and doors.",
+     "s": {
+      "t": "CDC: carbon monoxide poisoning",
+      "u": "https://www.cdc.gov/carbon-monoxide/"
+     }
+    },
+    {
+     "t": "Teach children never to go back into a burning building.",
+     "s": {
+      "t": "Ready.gov: home fire escape plan",
+      "u": "https://www.ready.gov/home-fire-escape-plan"
+     }
+    },
+    {
+     "t": "Choose an outside meeting place in front of your home.",
+     "s": {
+      "t": "Ready.gov: home fire escape plan",
+      "u": "https://www.ready.gov/home-fire-escape-plan"
+     }
+    },
+    {
+     "t": "Turn on multifactor authentication for your email first.",
+     "s": {
+      "t": "CISA: Secure Our World",
+      "u": "https://www.cisa.gov/secure-our-world"
+     }
+    },
+    {
+     "t": "Share Secure Our World tips with your team.",
+     "s": {
+      "t": "CISA: Secure Our World",
+      "u": "https://www.cisa.gov/secure-our-world"
+     }
     }
    ]
   },
@@ -2103,6 +4258,218 @@
      "t": "CISA: StopRansomware",
      "u": "https://www.cisa.gov/stopransomware"
     }
+   ],
+   "days": [
+    {
+     "t": "Start or update your business continuity plan.",
+     "s": {
+      "t": "Ready.gov: business continuity",
+      "u": "https://www.ready.gov/business"
+     }
+    },
+    {
+     "t": "Identify your organization's essential functions.",
+     "s": {
+      "t": "Ready.gov: business continuity",
+      "u": "https://www.ready.gov/business"
+     }
+    },
+    {
+     "t": "Back up critical systems and data.",
+     "s": {
+      "t": "CISA: StopRansomware",
+      "u": "https://www.cisa.gov/stopransomware"
+     }
+    },
+    {
+     "t": "Create and exercise a basic cyber incident response plan.",
+     "s": {
+      "t": "CISA: StopRansomware",
+      "u": "https://www.cisa.gov/stopransomware"
+     }
+    },
+    {
+     "t": "Turn on multifactor authentication across your organization.",
+     "s": {
+      "t": "CISA: StopRansomware",
+      "u": "https://www.cisa.gov/stopransomware"
+     }
+    },
+    {
+     "t": "Keep systems and software patched.",
+     "s": {
+      "t": "CISA: StopRansomware",
+      "u": "https://www.cisa.gov/stopransomware"
+     }
+    },
+    {
+     "t": "Confirm who reports cyber incidents and how: CISA, FBI or Secret Service.",
+     "s": {
+      "t": "CISA: I've been hit by ransomware",
+      "u": "https://www.cisa.gov/stopransomware/ive-been-hit-ransomware"
+     }
+    },
+    {
+     "t": "Review your workplace emergency action plan with new employees.",
+     "s": {
+      "t": "OSHA: emergency action plans",
+      "u": "https://www.osha.gov/etools/evacuation-plans-procedures/eap"
+     }
+    },
+    {
+     "t": "Know where to apply for disaster assistance: DisasterAssistance.gov.",
+     "s": {
+      "t": "DisasterAssistance.gov",
+      "u": "https://www.disasterassistance.gov/"
+     }
+    },
+    {
+     "t": "Save the FEMA Helpline: 1-800-621-3362.",
+     "s": {
+      "t": "DisasterAssistance.gov: contact us",
+      "u": "https://www.disasterassistance.gov/help/contact-us"
+     }
+    },
+    {
+     "t": "Know that SBA disaster loans help businesses, homeowners and renters.",
+     "s": {
+      "t": "SBA: disaster loans",
+      "u": "https://www.sba.gov/funding-programs/disaster-assistance"
+     }
+    },
+    {
+     "t": "Review FEMA's individual assistance programs.",
+     "s": {
+      "t": "FEMA: individual assistance",
+      "u": "https://www.fema.gov/assistance/individual"
+     }
+    },
+    {
+     "t": "After a disaster, photograph damage for insurance.",
+     "s": {
+      "t": "Ready.gov: hurricanes",
+      "u": "https://www.ready.gov/hurricanes"
+     }
+    },
+    {
+     "t": "Save the Disaster Distress Helpline for after a disaster: 1-800-985-5990.",
+     "s": {
+      "t": "SAMHSA: Disaster Distress Helpline",
+      "u": "https://www.samhsa.gov/find-help/helplines/disaster-distress-helpline"
+     }
+    },
+    {
+     "t": "Know that 211 can connect you with local help after a disaster.",
+     "s": {
+      "t": "FCC: dial 211",
+      "u": "https://www.fcc.gov/consumers/guides/dial-211-essential-community-services"
+     }
+    },
+    {
+     "t": "Read Ready.gov's guide to recovering from disaster.",
+     "s": {
+      "t": "Ready.gov: recovering from disaster",
+      "u": "https://www.ready.gov/recovering-disaster"
+     }
+    },
+    {
+     "t": "Keep copies of insurance policies and identification in your kit.",
+     "s": {
+      "t": "Ready.gov: build a kit",
+      "u": "https://www.ready.gov/kit"
+     }
+    },
+    {
+     "t": "Keep some cash in your kit in case card systems are down.",
+     "s": {
+      "t": "Ready.gov: build a kit",
+      "u": "https://www.ready.gov/kit"
+     }
+    },
+    {
+     "t": "Plan how your team will communicate if phones or email are down.",
+     "s": {
+      "t": "FCC: emergency communications tips",
+      "u": "https://www.fcc.gov/emergency"
+     }
+    },
+    {
+     "t": "Confirm how you'll account for employees after an evacuation.",
+     "s": {
+      "t": "OSHA: emergency action plans",
+      "u": "https://www.osha.gov/etools/evacuation-plans-procedures/eap"
+     }
+    },
+    {
+     "t": "Review your workplace's process for reporting serious injuries to OSHA.",
+     "s": {
+      "t": "OSHA: report a fatality or severe injury",
+      "u": "https://www.osha.gov/report"
+     }
+    },
+    {
+     "t": "Review the Recover section of Prepared365.",
+     "s": {
+      "t": "Ready.gov: recovering from disaster",
+      "u": "https://www.ready.gov/recovering-disaster"
+     }
+    },
+    {
+     "t": "Back up your personal documents and photos too.",
+     "s": {
+      "t": "CISA: StopRansomware",
+      "u": "https://www.cisa.gov/stopransomware"
+     }
+    },
+    {
+     "t": "Review how your business would handle a power outage.",
+     "s": {
+      "t": "Ready.gov: power outages",
+      "u": "https://www.ready.gov/power-outages"
+     }
+    },
+    {
+     "t": "Check your business's emergency kit and first aid supplies.",
+     "s": {
+      "t": "Ready.gov: build a kit",
+      "u": "https://www.ready.gov/kit"
+     }
+    },
+    {
+     "t": "Update emergency contacts for your employees.",
+     "s": {
+      "t": "Ready.gov: make a plan",
+      "u": "https://www.ready.gov/plan"
+     }
+    },
+    {
+     "t": "Review your workplace violence reporting process.",
+     "s": {
+      "t": "OSHA: workplace violence fact sheet",
+      "u": "https://www.osha.gov/sites/default/files/publications/factsheet-workplace-violence.pdf"
+     }
+    },
+    {
+     "t": "Review the bomb threat checklist with front-desk staff.",
+     "s": {
+      "t": "CISA: Bomb Threat Checklist",
+      "u": "https://www.cisa.gov/resources-tools/resources/dhs-bomb-threat-checklist"
+     }
+    },
+    {
+     "t": "Share Prepared365's quick cards with your team.",
+     "s": {
+      "t": "Ready.gov: business continuity",
+      "u": "https://www.ready.gov/business"
+     }
+    },
+    {
+     "t": "Schedule next year's drills.",
+     "s": {
+      "t": "OSHA: emergency action plans",
+      "u": "https://www.osha.gov/etools/evacuation-plans-procedures/eap"
+     }
+    }
    ]
   },
   {
@@ -2120,6 +4487,225 @@
     {
      "t": "CDC: carbon monoxide poisoning",
      "u": "https://www.cdc.gov/carbon-monoxide/"
+    }
+   ],
+   "days": [
+    {
+     "t": "Stay off roads during a winter storm if at all possible.",
+     "s": {
+      "t": "Ready.gov: winter weather",
+      "u": "https://www.ready.gov/winter-weather"
+     }
+    },
+    {
+     "t": "If you're trapped in your car in a winter storm, stay inside it.",
+     "s": {
+      "t": "Ready.gov: winter weather",
+      "u": "https://www.ready.gov/winter-weather"
+     }
+    },
+    {
+     "t": "Limit time outside in extreme cold, and wear layers of warm clothing.",
+     "s": {
+      "t": "Ready.gov: winter weather",
+      "u": "https://www.ready.gov/winter-weather"
+     }
+    },
+    {
+     "t": "Watch for signs of frostbite and hypothermia.",
+     "s": {
+      "t": "Ready.gov: winter weather",
+      "u": "https://www.ready.gov/winter-weather"
+     }
+    },
+    {
+     "t": "Use generators and grills only outdoors, at least 20 feet from windows and doors.",
+     "s": {
+      "t": "Ready.gov: winter weather",
+      "u": "https://www.ready.gov/winter-weather"
+     }
+    },
+    {
+     "t": "Never heat your home with a gas stove or oven.",
+     "s": {
+      "t": "Ready.gov: winter weather",
+      "u": "https://www.ready.gov/winter-weather"
+     }
+    },
+    {
+     "t": "Check on neighbors during cold weather, especially older adults.",
+     "s": {
+      "t": "Ready.gov: winter weather",
+      "u": "https://www.ready.gov/winter-weather"
+     }
+    },
+    {
+     "t": "Hypothermia signs: shivering, exhaustion, confusion, fumbling hands, slurred speech, drowsiness.",
+     "s": {
+      "t": "CDC: preventing hypothermia",
+      "u": "https://www.cdc.gov/winter-weather/prevention/index.html"
+     }
+    },
+    {
+     "t": "If a person's temperature is below 95°F, get medical help right away.",
+     "s": {
+      "t": "CDC: preventing hypothermia",
+      "u": "https://www.cdc.gov/winter-weather/prevention/index.html"
+     }
+    },
+    {
+     "t": "Warming someone with hypothermia? Warm the center of the body first.",
+     "s": {
+      "t": "CDC: preventing hypothermia",
+      "u": "https://www.cdc.gov/winter-weather/prevention/index.html"
+     }
+    },
+    {
+     "t": "Remove wet clothing from someone who is too cold.",
+     "s": {
+      "t": "CDC: preventing hypothermia",
+      "u": "https://www.cdc.gov/winter-weather/prevention/index.html"
+     }
+    },
+    {
+     "t": "Don't give alcohol to someone with hypothermia.",
+     "s": {
+      "t": "CDC: preventing hypothermia",
+      "u": "https://www.cdc.gov/winter-weather/prevention/index.html"
+     }
+    },
+    {
+     "t": "Never ignore a CO alarm, especially when heating your home.",
+     "s": {
+      "t": "CPSC: carbon monoxide questions and answers",
+      "u": "https://www.cpsc.gov/Safety-Education/Safety-Education-Centers/Carbon-Monoxide-Information-Center/Carbon-Monoxide-Questions-and-Answers"
+     }
+    },
+    {
+     "t": "Add a sleeping bag or warm blanket for each person to your kit.",
+     "s": {
+      "t": "Ready.gov: build a kit",
+      "u": "https://www.ready.gov/kit"
+     }
+    },
+    {
+     "t": "Add warm clothing and sturdy shoes to your kit.",
+     "s": {
+      "t": "Ready.gov: build a kit",
+      "u": "https://www.ready.gov/kit"
+     }
+    },
+    {
+     "t": "Replace anything in your kit that has expired.",
+     "s": {
+      "t": "Ready.gov: build a kit",
+      "u": "https://www.ready.gov/kit"
+     }
+    },
+    {
+     "t": "Review the winter storm quick card.",
+     "s": {
+      "t": "Ready.gov: winter weather",
+      "u": "https://www.ready.gov/winter-weather"
+     }
+    },
+    {
+     "t": "Review the hypothermia quick card.",
+     "s": {
+      "t": "CDC: preventing hypothermia",
+      "u": "https://www.cdc.gov/winter-weather/prevention/index.html"
+     }
+    },
+    {
+     "t": "Review the power outage quick card before winter storms.",
+     "s": {
+      "t": "Ready.gov: power outages",
+      "u": "https://www.ready.gov/power-outages"
+     }
+    },
+    {
+     "t": "Annual review: re-answer your household plan questions.",
+     "s": {
+      "t": "Ready.gov: make a plan",
+      "u": "https://www.ready.gov/plan"
+     }
+    },
+    {
+     "t": "Annual review: update and reprint your contact sheet.",
+     "s": {
+      "t": "Ready.gov: make a plan",
+      "u": "https://www.ready.gov/plan"
+     }
+    },
+    {
+     "t": "Annual review: go through your workplace emergency action plan.",
+     "s": {
+      "t": "OSHA: emergency action plans",
+      "u": "https://www.osha.gov/etools/evacuation-plans-procedures/eap"
+     }
+    },
+    {
+     "t": "Annual review: check your alert sign-ups.",
+     "s": {
+      "t": "Ready.gov: alerts",
+      "u": "https://www.ready.gov/alerts"
+     }
+    },
+    {
+     "t": "Annual review: test smoke and CO alarms.",
+     "s": {
+      "t": "U.S. Fire Administration: prevention",
+      "u": "https://www.usfa.fema.gov/prevention/"
+     }
+    },
+    {
+     "t": "Annual review: renew CPR or first aid training if it's due.",
+     "s": {
+      "t": "American Heart Association: find a CPR class",
+      "u": "https://cpr.heart.org/en/course-catalog-search"
+     }
+    },
+    {
+     "t": "Annual review: back up important documents and data.",
+     "s": {
+      "t": "CISA: StopRansomware",
+      "u": "https://www.cisa.gov/stopransomware"
+     }
+    },
+    {
+     "t": "Annual review: confirm your shelter spots at home and work.",
+     "s": {
+      "t": "Ready.gov: tornadoes",
+      "u": "https://www.ready.gov/tornadoes"
+     }
+    },
+    {
+     "t": "Annual review: confirm your evacuation routes and meeting places.",
+     "s": {
+      "t": "Ready.gov: evacuation",
+      "u": "https://www.ready.gov/evacuation"
+     }
+    },
+    {
+     "t": "Annual review: make sure everyone knows how to call 911.",
+     "s": {
+      "t": "911.gov: frequently asked questions",
+      "u": "https://www.911.gov/calling-911/frequently-asked-questions/"
+     }
+    },
+    {
+     "t": "Choose one preparedness goal for the new year.",
+     "s": {
+      "t": "Ready.gov: make a plan",
+      "u": "https://www.ready.gov/plan"
+     }
+    },
+    {
+     "t": "Thank you for being prepared. Start again tomorrow with January's theme.",
+     "s": {
+      "t": "Ready.gov: make a plan",
+      "u": "https://www.ready.gov/plan"
+     }
     }
    ]
   }

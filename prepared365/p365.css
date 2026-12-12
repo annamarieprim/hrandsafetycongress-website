@@ -473,3 +473,15 @@ footer.ft .wrap{display:grid;gap:10px}
 .ema-list b{display:block;font-size:13px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
 .ema-mine{max-width:560px;margin:0 0 14px}
 @media (max-width:640px){.ema-list{columns:1}}
+/* daily actions */
+.d365-today:empty{display:none}
+.d365-today{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.3);border-radius:12px;padding:12px 14px;margin:0 0 14px;display:grid;gap:4px}
+.d365-today .lbl{font-size:12px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:#DDE4FF}
+.d365-today .tip{font-size:18px;font-weight:700;color:#fff}
+.d365-today .from{font-size:13px;color:#DDE4FF}
+.daily-list{margin:6px 0 0;padding-left:0;list-style:none;display:grid;gap:6px}
+.daily-list li{font-size:15px;padding:6px 8px;border-radius:8px}
+.daily-list li b{display:inline-block;min-width:62px;color:var(--accent)}
+.daily-list li .src{display:inline;font-size:12.5px}
+.daily-list li.today{background:var(--bg2);outline:2px solid var(--red)}
+.hz.daily summary{font-size:16px}
