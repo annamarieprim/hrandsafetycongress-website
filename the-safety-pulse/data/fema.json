@@ -7,9 +7,9 @@
   "finality": "Administrative records; updated as declarations are made",
   "reporting_period": "Declarations dated 2011-01-26 to 2026-12-02",
   "refreshed_at": "2026-12-12T16:14:16Z",
-  "last_attempt": "2026-12-12T16:14:16Z",
-  "ok": true,
-  "error": null
+  "last_attempt": "2026-12-12T16:31:46Z",
+  "ok": false,
+  "error": "invalid JSON from https://www.fema.gov/api/open/v2/DisasterDeclarationsSummaries (0 bytes)"
  },
  "data": {
   "declarations_by_year": {
