@@ -7,8 +7,8 @@
   "finality": "Final annual counts",
   "reporting_period": "Calendar years through 2024",
   "status_note": "CFOI data are released each December and are final for the year shown unless BLS notes a revision.",
-  "refreshed_at": "2026-12-12T15:54:18Z",
-  "last_attempt": "2026-12-12T15:54:18Z",
+  "refreshed_at": "2026-12-12T16:09:42Z",
+  "last_attempt": "2026-12-12T16:09:42Z",
   "ok": true,
   "error": null
  },
@@ -62,7 +62,9 @@
    }
   ],
   "violence": null,
+  "homicides": null,
   "violence_series": null,
+  "homicide_series": null,
   "by_state_latest": {
    "AL": 75.0,
    "AK": 24.0,
