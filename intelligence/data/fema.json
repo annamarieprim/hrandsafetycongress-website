@@ -7,9 +7,9 @@
   "finality": "Administrative records; updated as declarations are made",
   "reporting_period": "Declarations dated 2011-01-26 to 2026-12-02",
   "refreshed_at": "2026-12-12T15:54:18Z",
-  "last_attempt": "2026-12-12T15:54:18Z",
-  "ok": true,
-  "error": null
+  "last_attempt": "2026-12-12T15:59:48Z",
+  "ok": false,
+  "error": "Expecting value: line 1 column 1 (char 0)"
  },
  "data": {
   "declarations_by_year": {

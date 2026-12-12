@@ -7,8 +7,8 @@
   "finality": "Annual estimates",
   "reporting_period": "Calendar years through 2025",
   "status_note": "Annual estimates from an employer survey; BLS releases each year in November.",
-  "refreshed_at": "2026-12-12T15:54:18Z",
-  "last_attempt": "2026-12-12T15:54:18Z",
+  "refreshed_at": "2026-12-12T15:59:48Z",
+  "last_attempt": "2026-12-12T15:59:48Z",
   "ok": true,
   "error": null
  },
@@ -16,7 +16,7 @@
   "industries": [
    {
     "industry_code": "000000",
-    "industry": "All workers",
+    "industry": "Private industry, all industries",
     "series_id": "ISU00000000031100",
     "points": [
      {

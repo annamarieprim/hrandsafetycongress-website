@@ -1,20 +1,18 @@
 {
- "run_at": "2026-12-12T15:54:18Z",
+ "run_at": "2026-12-12T15:59:48Z",
  "log": [
   "--- fema",
-  "[ok] fema",
+  "[FAILED] fema: Expecting value: line 1 column 1 (char 0)",
   "--- kev",
   "[ok] kev",
   "--- federal_register",
-  "  Federal Register: CISA skipped (HTTP Error 400: Bad Request)",
-  "  Federal Register: NIOSH skipped (HTTP Error 400: Bad Request)",
+  "  Federal Register agencies matched: {'federal-emergency-management-agency': 'FEMA', 'mine-safety-and-health-administration': 'MSHA', 'occupational-safety-and-health-administration': 'OSHA'}",
   "[ok] federal_register",
   "--- workforce",
   "  BLS note: Unable to get Catalog Data for series JTS000000000000000JOR",
   "[ok] workforce",
   "--- cfoi",
-  "  probe fa ['iolence', 'All U.S.', '(count)'] -> []",
-  "  fa.series header: ['series_id', 'seasonal', 'category_code', 'datatype_code', 'case_code', 'industry_code', 'event_code', 'source_code', 'occupation_code', 'area_code', 'footnote_codes', 'begin_year', 'begin_period', 'end_year', 'end_period'] found: {}",
+  "  CFOI violence event code: None | event sample: [('0000XX', 'All events and exposures'), ('111XXX', 'Shooting by other person'), ('112XXX', 'Stabbing, cutting, slashing by other person'), ('113XXX', 'Strangulation, asphyxiation by other person'), ('1141XX', 'Hitting, kicking, beating by other person while providing protective services'), ('1142XX', 'Hitting, kicking, beating by other person while providing medical or custodial care')]",
   "[ok] cfoi",
   "--- soii",
   "  SOII codes: 3 1 100 | data_type: [('0', 'Rate of illness cases per 10,000 full-time workers (Size class 0)'), ('1', 'Rate of injury cases per 100 full-time workers (Size class 0)'), ('2', 'Rate of illness cases per 10,000 full-time workers (Size class 1)'), ('3', 'Rate of injury and illness cases per 100 full-time workers (Size class 0)'), ('4', 'Number of illness cases (thousands) (Size class 0)'), ('5', 'Number of injury cases (thousands) (Size class 0)'), ('6', 'Number of injury and illness cases (thousands) (Size class 0)'), ('7', 'Rate of injury cases per 100 full-time workers (Size class 1)'), ('8', 'Rate of injury and illness cases per 100 full-time workers (Size class 1)'), ('9', 'Number of illness cases (thousands) (Size class 1)'), ('A', 'Number of injury cases (thousands) (Size class 1)'), ('B', 'Number of injury and illness cases (thousands) (Size class 1)')] | case_type: [('0', 'RSE of Total recordable cases'), ('1', 'Total recordable cases'), ('2', 'Cases involving days away from work, job restriction, or transfer'), ('3', 'Cases involving days away from work'), ('4', 'Cases involving days of job transfer or restriction'), ('5', 'RSE of Cases involving days away from work, job restriction, or transfer'), ('6', 'RSE of Cases involving days away from work'), ('7', 'RSE of Cases involving days of job transfer or restriction'), ('8', 'Other recordable cases'), ('9', 'RSE of Other recordable cases'), ('A', 'RSE of Total recordable cases of poisoning'), ('B', 'RSE of Total recordable cases of skin disease')] | area: [('000', 'All ownerships, All U.S.'), ('100', 'Private industry, All U.S.'), ('700', 'State government, All U.S.'), ('800', 'Local government, All U.S.'), ('900', 'State and local government combined, All U.S.')]",
@@ -27,17 +25,17 @@
  "sources": {
   "fema": {
    "title": "FEMA disaster declarations",
-   "ok": true,
+   "ok": false,
    "refreshed_at": "2026-12-12T15:54:18Z",
-   "last_attempt": "2026-12-12T15:54:18Z",
-   "error": null,
+   "last_attempt": "2026-12-12T15:59:48Z",
+   "error": "Expecting value: line 1 column 1 (char 0)",
    "reporting_period": "Declarations dated 2011-01-26 to 2026-12-02"
   },
   "kev": {
    "title": "Known Exploited Vulnerabilities",
    "ok": true,
-   "refreshed_at": "2026-12-12T15:54:18Z",
-   "last_attempt": "2026-12-12T15:54:18Z",
+   "refreshed_at": "2026-12-12T15:59:48Z",
+   "last_attempt": "2026-12-12T15:59:48Z",
    "error": null,
    "reporting_period": "Catalog version 2026.12.11, released 2026-12-11"
   },
@@ -68,8 +66,8 @@
   "soii": {
    "title": "Nonfatal injury and illness rates",
    "ok": true,
-   "refreshed_at": "2026-12-12T15:54:18Z",
-   "last_attempt": "2026-12-12T15:54:18Z",
+   "refreshed_at": "2026-12-12T15:59:48Z",
+   "last_attempt": "2026-12-12T15:59:48Z",
    "error": null,
    "reporting_period": "Calendar years through 2025"
   },
