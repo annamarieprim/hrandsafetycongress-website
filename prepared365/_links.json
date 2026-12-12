@@ -1,8 +1,8 @@
 {
- "checked": "2026-12-12T20:49Z",
- "total": 211,
- "ok": 162,
- "blocked": 49,
+ "checked": "2026-12-12T20:50Z",
+ "total": 213,
+ "ok": 163,
+ "blocked": 50,
  "broken": 0,
  "results": [
   {
@@ -955,6 +955,12 @@
    "result": "ok"
   },
   {
+   "url": "https://www.osha.gov/laws-regs/regulations/standardnumber/1910/1910.38",
+   "status": 200,
+   "final": "https://www.osha.gov/laws-regs/regulations/standardnumber/1910/1910.38",
+   "result": "ok"
+  },
+  {
    "url": "https://www.osha.gov/medical-first-aid",
    "status": 200,
    "final": "https://www.osha.gov/medical-first-aid",
@@ -1122,6 +1128,12 @@
    "result": "ok"
   },
   {
+   "url": "https://www.ready.gov/water",
+   "status": 200,
+   "final": "https://www.ready.gov/water",
+   "result": "ok"
+  },
+  {
    "url": "https://www.ready.gov/wildfires",
    "status": 200,
    "final": "https://www.ready.gov/wildfires",
@@ -1171,9 +1183,8 @@
   },
   {
    "url": "https://www.tn.gov/tema.html",
-   "status": 200,
-   "final": "https://www.tn.gov/tema.html",
-   "result": "ok"
+   "status": 403,
+   "result": "blocked"
   },
   {
    "url": "https://www.usfa.fema.gov/prevention/",
