@@ -40,11 +40,14 @@ def check(url):
             except urllib.error.HTTPError as e:
                 last = e.code
                 if e.code in (404, 410): break
+            except urllib.error.URLError as e:
+                last = "URLError: " + str(getattr(e, "reason", e))[:80]
             except Exception as e:
-                last = type(e).__name__
+                last = type(e).__name__ + ": " + str(e)[:80]
             time.sleep(2)
-    if last in (401, 403, 405, 406, 429, 503):
-        res = "blocked"   # bot protection; the page usually works in a browser
+    text = str(last).lower()
+    if last in (401, 403, 405, 406, 429, 503) or any(w in text for w in ("timed out", "timeout", "reset", "refused", "ssl", "certificate", "remotedisconnected")):
+        res = "blocked"   # bot protection or the site refusing automated checks; check by hand
     else:
         res = "broken"
     return {"url": url, "status": last, "result": res}

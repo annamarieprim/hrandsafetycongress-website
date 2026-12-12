@@ -93,8 +93,8 @@
   },
   "IL": {
    "ema": {
-    "t": "Illinois Emergency Management Agency",
-    "u": "https://iemma.illinois.gov/"
+    "t": "Illinois Emergency Management Agency and Office of Homeland Security",
+    "u": "https://iemaohs.illinois.gov/"
    },
    "r511": "https://www.gettingaroundillinois.com/"
   },
@@ -243,7 +243,7 @@
     "t": "North Dakota Department of Emergency Services",
     "u": "https://www.des.nd.gov/"
    },
-   "r511": "https://travelfiles.dot.nd.gov/"
+   "r511": "https://dot.nd.gov/travel/"
   },
   "OH": {
    "ema": {
@@ -377,8 +377,8 @@
   },
   "PR": {
    "ema": {
-    "t": "Puerto Rico Emergency Management Bureau",
-    "u": "https://www.prema.pr.gov/"
+    "t": "Puerto Rico Bureau for Emergency Management and Disaster Administration (NMEAD)",
+    "u": "https://manejodeemergencias.pr.gov/"
    }
   },
   "VI": {
