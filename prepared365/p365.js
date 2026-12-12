@@ -588,9 +588,14 @@
     }
     fit(); window.addEventListener('resize', fit);
     if ('IntersectionObserver' in window) {
-      var io = new IntersectionObserver(function (es) { if (es[0].isIntersecting) { bg.classList.add('go'); io.disconnect(); } }, { threshold: 0.2 });
+      var io = new IntersectionObserver(function (es) { if (es[0].isIntersecting) { start(); io.disconnect(); } }, { threshold: 0.2 });
       io.observe(band);
-    } else bg.classList.add('go');
+    } else start();
+    // sweep the year in, hold a moment, then fade the squares away
+    function start() {
+      bg.classList.add('go');
+      setTimeout(function () { bg.classList.add('done'); }, doy * 7 + 500 + 1500);
+    }
   }
 
   function renderDashboard() {

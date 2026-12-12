@@ -570,3 +570,8 @@ footer.ft .wrap{display:grid;gap:10px}
 [data-theme="contrast"] #calendar{background:#000}
 [data-theme="contrast"] #calendar .d365-bg{display:none}
 @media print{#calendar{background:#fff}#calendar h2{color:#000}#calendar .lede{color:#000}}
+/* squares fade away once the sweep is over */
+.d365-bg{transition:opacity 1.2s ease}
+.d365-bg.done{opacity:0}
+@media (prefers-reduced-motion:reduce){.d365-bg{display:none}}
+.paused .d365-bg{display:none}
