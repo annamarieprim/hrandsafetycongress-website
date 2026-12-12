@@ -166,7 +166,9 @@
       }
       findPlaces(q).then(function (res) {
         if (!res.length) { out.innerHTML = '<p class="src" style="margin:4px 0 0">No match for “' + esc(q) + '”. Try adding the state, like “Springfield, IL”, or enter a ZIP code.</p>'; return; }
-        if (res.length === 1) { var p = res[0]; choose(p[2], p[3], p[0] + ', ' + p[1], p[1]); return; }
+        var nq = norm(q.replace(/(,\s*|\s+)[A-Za-z]{2}$/, '')), hasSt = /(,\s*|\s+)[A-Za-z]{2}$/.test(q.trim()) && stateName[q.trim().slice(-2).toUpperCase()];
+        var exact = res.filter(function (p) { return norm(p[0]) === nq && p[4] === 'place'; });
+        if (res.length === 1 || (hasSt && exact.length === 1)) { var p = res.length === 1 ? res[0] : exact[0]; choose(p[2], p[3], p[0] + ', ' + p[1], p[1]); return; }
         out.innerHTML = '<p class="src" style="margin:4px 0 2px">Did you mean:</p><ul class="locq-list">' + res.map(function (p, i) {
           return '<li><button type="button" class="chip" data-i="' + i + '">' + esc(p[0]) + ', ' + esc(p[1]) + (p[4] === 'county' ? '' : '') + '</button></li>';
         }).join('') + '</ul>';
@@ -681,6 +683,7 @@
   function search(q) {
     var toks = q.toLowerCase().replace(/[^\w\s-]/g, ' ').split(/\s+/).filter(Boolean);
     if (!toks.length) return [];
+    var seen = {};
     return INDEX.map(function (e) {
       var tl = e.t.toLowerCase(), kl = e.k.toLowerCase(), score = 0;
       for (var i = 0; i < toks.length; i++) {
@@ -690,7 +693,9 @@
       }
       if (e.k === 'section') score += 1;
       return { e: e, score: score };
-    }).filter(Boolean).sort(function (a, b) { return b.score - a.score; }).slice(0, 10).map(function (r) { return r.e; });
+    }).filter(Boolean).sort(function (a, b) { return b.score - a.score; }).filter(function (r) {
+      if (seen[r.e.u]) return false; seen[r.e.u] = 1; return true;
+    }).slice(0, 10).map(function (r) { return r.e; });
   }
   function bindSearch(box) {
     var input = $('.p-search-in', box), out = $('.p-search-out', box);

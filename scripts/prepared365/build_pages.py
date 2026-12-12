@@ -121,8 +121,8 @@ def pnav(current):
 <div class="pnav-panel" id="pn-loc" hidden>
 <div class="wrap pn-loc">
 <div class="pn-locq"><form class="locq" data-locq role="search" aria-label="Find a location">
-<label for="pn-q">ZIP code, city or county</label>
-<div class="locq-row"><input type="search" id="pn-q" autocomplete="off" placeholder="e.g. 78701 or Austin, TX" maxlength="60"><button class="btn" type="submit">Go</button></div>
+<label for="pn-lq">ZIP code, city or county</label>
+<div class="locq-row"><input type="search" id="pn-lq" autocomplete="off" placeholder="e.g. 78701 or Austin, TX" maxlength="60"><button class="btn" type="submit">Go</button></div>
 <div class="locq-out" aria-live="polite"></div>
 </form></div>
 <div><label for="pn-state">Or choose a state</label><select id="pn-state" data-state><option value="">Choose…</option></select></div>
