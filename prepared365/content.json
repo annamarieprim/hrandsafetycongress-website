@@ -1,4 +1,163 @@
 {
+ "workcheck": [
+  {
+   "g": "Your emergency action plan",
+   "items": [
+    {
+     "id": "written",
+     "q": "Is your emergency action plan written down, kept at the workplace and available for employees to review?",
+     "step": "Put the plan in writing, keep it at the workplace and make it available for employees to review. OSHA allows an employer with 10 or fewer employees to share the plan orally.",
+     "s": {
+      "t": "OSHA: 29 CFR 1910.38, emergency action plans",
+      "u": "https://www.osha.gov/laws-regs/regulations/standardnumber/1910/1910.38"
+     }
+    },
+    {
+     "id": "report",
+     "q": "Does the plan say how to report a fire or other emergency?",
+     "step": "Add a procedure for reporting fires and other emergencies, and make sure everyone knows it.",
+     "s": {
+      "t": "OSHA: 29 CFR 1910.38, emergency action plans",
+      "u": "https://www.osha.gov/laws-regs/regulations/standardnumber/1910/1910.38"
+     }
+    },
+    {
+     "id": "evac",
+     "q": "Does it set evacuation procedures, including the type of evacuation and exit route assignments?",
+     "step": "Set evacuation procedures, including the type of evacuation, and assign exit routes.",
+     "s": {
+      "t": "OSHA: 29 CFR 1910.38, emergency action plans",
+      "u": "https://www.osha.gov/laws-regs/regulations/standardnumber/1910/1910.38"
+     }
+    },
+    {
+     "id": "critical",
+     "na": true,
+     "q": "If some employees stay behind to run critical operations before they evacuate, are their procedures written?",
+     "step": "Write procedures for employees who stay to run critical operations before they evacuate.",
+     "s": {
+      "t": "OSHA: 29 CFR 1910.38, emergency action plans",
+      "u": "https://www.osha.gov/laws-regs/regulations/standardnumber/1910/1910.38"
+     }
+    },
+    {
+     "id": "account",
+     "q": "Can you account for every employee after an evacuation?",
+     "step": "Add a procedure to account for all employees after an evacuation.",
+     "s": {
+      "t": "OSHA: 29 CFR 1910.38, emergency action plans",
+      "u": "https://www.osha.gov/laws-regs/regulations/standardnumber/1910/1910.38"
+     }
+    },
+    {
+     "id": "rescue",
+     "na": true,
+     "q": "If any employees perform rescue or medical duties, are their procedures written?",
+     "step": "Write procedures for employees who perform rescue or medical duties.",
+     "s": {
+      "t": "OSHA: 29 CFR 1910.38, emergency action plans",
+      "u": "https://www.osha.gov/laws-regs/regulations/standardnumber/1910/1910.38"
+     }
+    },
+    {
+     "id": "contact",
+     "q": "Does the plan name a person or job title employees can contact for more information?",
+     "step": "Name the person or job title employees can contact for more information about the plan or their duties under it.",
+     "s": {
+      "t": "OSHA: 29 CFR 1910.38, emergency action plans",
+      "u": "https://www.osha.gov/laws-regs/regulations/standardnumber/1910/1910.38"
+     }
+    },
+    {
+     "id": "alarm",
+     "q": "Do you have an employee alarm system with a distinctive signal for each purpose?",
+     "step": "Have and maintain an employee alarm system with a distinctive signal for each purpose. OSHA's alarm system requirements are in 29 CFR 1910.165.",
+     "s": {
+      "t": "OSHA: 29 CFR 1910.38, emergency action plans",
+      "u": "https://www.osha.gov/laws-regs/regulations/standardnumber/1910/1910.38"
+     }
+    },
+    {
+     "id": "train",
+     "q": "Have you designated and trained employees to help others evacuate safely?",
+     "step": "Designate and train employees to help other employees evacuate safely and in an orderly way.",
+     "s": {
+      "t": "OSHA: 29 CFR 1910.38, emergency action plans",
+      "u": "https://www.osha.gov/laws-regs/regulations/standardnumber/1910/1910.38"
+     }
+    },
+    {
+     "id": "review",
+     "q": "Do you review the plan with each employee when they start, when their duties under it change and when the plan changes?",
+     "step": "Review the plan with each employee when they're first assigned, when their responsibilities under the plan change and whenever the plan changes.",
+     "s": {
+      "t": "OSHA: 29 CFR 1910.38, emergency action plans",
+      "u": "https://www.osha.gov/laws-regs/regulations/standardnumber/1910/1910.38"
+     }
+    }
+   ]
+  },
+  {
+   "g": "Alerts and security",
+   "items": [
+    {
+     "id": "alerts",
+     "q": "Is someone signed up for emergency alerts for your workplace's area?",
+     "step": "Sign up for emergency alerts where your workplace is, and decide who watches for them.",
+     "s": {
+      "t": "Ready.gov: alerts",
+      "u": "https://www.ready.gov/alerts"
+     }
+    },
+    {
+     "id": "threats",
+     "q": "Do employees know how to report threats and threatening behavior?",
+     "step": "Set a clear way for employees to report threats and threatening behavior, and make sure everyone knows it.",
+     "s": {
+      "t": "OSHA: workplace violence",
+      "u": "https://www.osha.gov/workplace-violence"
+     }
+    }
+   ]
+  },
+  {
+   "g": "Continuity and cyber",
+   "items": [
+    {
+     "id": "continuity",
+     "q": "Do you have a business continuity plan for your essential functions?",
+     "step": "Identify your essential functions and plan how to keep them running during and after a disruption.",
+     "s": {
+      "t": "Ready.gov: business continuity",
+      "u": "https://www.ready.gov/business"
+     }
+    },
+    {
+     "id": "cyber",
+     "q": "Are critical systems and data backed up, and do you have a basic cyber incident response plan?",
+     "step": "Back up critical systems and data, and create and exercise a basic cyber incident response plan.",
+     "s": {
+      "t": "CISA: StopRansomware",
+      "u": "https://www.cisa.gov/stopransomware"
+     }
+    }
+   ]
+  },
+  {
+   "g": "Reporting",
+   "items": [
+    {
+     "id": "osha-report",
+     "q": "Do supervisors know OSHA's deadlines for reporting a work-related fatality or severe injury?",
+     "step": "Report a work-related fatality to OSHA within 8 hours, and an inpatient hospitalization, amputation or loss of an eye within 24 hours.",
+     "s": {
+      "t": "OSHA: report a fatality or severe injury",
+      "u": "https://www.osha.gov/report"
+     }
+    }
+   ]
+  }
+ ],
  "states": {
   "AL": {
    "ema": {
@@ -406,6 +565,14 @@
     {
      "t": "Contact sheet",
      "a": "contact-sheet"
+    },
+    {
+     "t": "Supply calculator",
+     "a": "supply-calculator"
+    },
+    {
+     "t": "Workplace check",
+     "a": "workplace-check"
     },
     {
      "t": "365 Days of Preparedness",
