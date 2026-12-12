@@ -508,7 +508,7 @@ footer.ft .wrap{display:grid;gap:10px}
 [data-theme="dark"] .now-lines .line b{color:#FF9EA1}
 [data-theme="dark"] .now-lines .l911 b{color:#fff}
 @media (max-width:860px){.now-grid{grid-template-columns:1fr}}
-@media (max-width:420px){.now-day{flex-direction:column;gap:12px}.cal{width:80px}.now-cal-d{font-size:38px}.now-lines{grid-template-columns:1fr}}
+@media (max-width:420px){.now-day{flex-direction:column;gap:12px}.now-cal{width:80px}.now-cal-d{font-size:38px}.now-lines{grid-template-columns:1fr}}
 @media print{.dash-now{display:none}}
 .now-kicker{font-size:13px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:0 0 6px}
 .now-kicker .n{background:#BD2024;color:#fff;border-radius:5px;padding:1px 6px;margin-right:4px}
