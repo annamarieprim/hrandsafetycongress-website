@@ -6,6 +6,8 @@
 <button class="chip" role="tab" type="button" id="t-kit" aria-controls="p-kit" aria-selected="true">Kit builder</button>
 <button class="chip" role="tab" type="button" id="t-plan" aria-controls="p-plan" aria-selected="false">Checklists</button>
 <button class="chip" role="tab" type="button" id="t-sheet" aria-controls="p-sheet" aria-selected="false">Contact sheet</button>
+<button class="chip" role="tab" type="button" id="t-calc" aria-controls="p-calc" aria-selected="false">Supply calculator</button>
+<button class="chip" role="tab" type="button" id="t-work" aria-controls="p-work" aria-selected="false">Workplace check</button>
 </div>
 <div class="card" role="tabpanel" id="p-kit" aria-labelledby="t-kit">
 <h3>Emergency supply kit</h3>
@@ -37,6 +39,32 @@
 </form>
 <div class="sheet" id="sheet" aria-live="polite"></div>
 <div class="hero-actions noprint" style="margin-top:12px"><button class="btn" type="button" data-p365-print="#sheet">Print contact sheet</button><button class="btn ghost" type="button" id="sheet-clear">Clear</button></div>
+</div>
+<div class="card" role="tabpanel" id="p-calc" aria-labelledby="t-calc" hidden>
+<h3>Emergency supply calculator</h3>
+<p class="src" style="margin:0 0 14px">Ready.gov advises storing at least one gallon of water per person per day for several days, for drinking and sanitation, and at least a several-day supply of non-perishable food. Choose how many people and days to plan for.</p>
+<form class="calc-form" id="calc-form" onsubmit="return false">
+<div class="calc-field"><label for="c-people">People</label><div class="stepper"><button type="button" class="chip" data-step="c-people" data-d="-1" aria-label="Fewer people">−</button><input type="number" id="c-people" min="1" max="100" value="2" inputmode="numeric"><button type="button" class="chip" data-step="c-people" data-d="1" aria-label="More people">+</button></div></div>
+<div class="calc-field"><label for="c-days">Days</label><div class="stepper"><button type="button" class="chip" data-step="c-days" data-d="-1" aria-label="Fewer days">−</button><input type="number" id="c-days" min="1" max="60" value="3" inputmode="numeric"><button type="button" class="chip" data-step="c-days" data-d="1" aria-label="More days">+</button></div>
+<div class="calc-quick" role="group" aria-label="Quick choices"><button type="button" class="chip" data-days="3">3 days</button><button type="button" class="chip" data-days="7">1 week</button><button type="button" class="chip" data-days="14">2 weeks</button></div></div>
+<div class="calc-field calc-full"><label class="toggle"><input type="checkbox" id="c-hot"> Plan for very hot temperatures</label></div>
+</form>
+<div class="calc-out" id="calc-out" aria-live="polite"></div>
+<ul class="calc-notes">
+<li>Children, nursing mothers and sick people may need more water, and a medical emergency might require more.</li>
+<li>Store commercially bottled water sealed in its original container in a cool, dark place. Replace water that wasn't commercially bottled every six months.</li>
+<li>Have pets? Add pet food and extra water for them.</li>
+</ul>
+<p class="src">Sources: <a href="https://www.ready.gov/water" rel="noopener">Ready.gov: water</a> · <a href="https://www.ready.gov/kit" rel="noopener">Ready.gov: build a kit</a>. Bottle and jug counts are rounded up.</p>
+<div class="hero-actions noprint" style="margin-top:12px"><button class="btn ghost" type="button" data-p365-print="#p-calc" data-p365-print-title="Emergency supply calculator">Print</button><a class="btn ghost" href="#kit">Open the kit builder</a></div>
+</div>
+<div class="card" role="tabpanel" id="p-work" aria-labelledby="t-work" hidden>
+<h3>How prepared is your workplace?</h3>
+<p class="src" style="margin:0 0 6px">Answer each question to see suggested next steps, each linked to the official source it comes from. Your answers stay in this browser.</p>
+<p class="wc-note"><b>This is a planning aid, not a score or a certification.</b> It isn't an inspection or legal advice, and it doesn't tell you which OSHA standards apply to your workplace. Check with OSHA or a qualified safety professional.</p>
+<div id="wc"></div>
+<div class="wc-out" id="wc-out" aria-live="polite"></div>
+<div class="hero-actions noprint" style="margin-top:12px"><button class="btn ghost" type="button" data-p365-print="#p-work" data-p365-print-title="Workplace preparedness check">Print my next steps</button><button class="btn ghost" type="button" id="wc-reset">Clear answers</button></div>
 </div>
 </div>
 </section>

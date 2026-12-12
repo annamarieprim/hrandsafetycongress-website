@@ -598,6 +598,63 @@
     }
   }
 
+  /* ---------- Prepare: emergency supply calculator (Ready.gov guidance) ---------- */
+  function initCalc() {
+    var f = $('#calc-form'); if (!f) return;
+    var P = $('#c-people'), D = $('#c-days'), H = $('#c-hot'), out = $('#calc-out');
+    function clamp(el) { var v = Math.round(+el.value || 0), lo = +el.min, hi = +el.max; v = Math.max(lo, Math.min(hi, v)); el.value = v; return v; }
+    function n(x) { return x.toLocaleString(); }
+    function run() {
+      var p = clamp(P), d = clamp(D), g = p * d, hot = H.checked;
+      var bottles = Math.ceil(g * 128 / 16.9);
+      out.innerHTML =
+        '<div class="calc-big"><span class="calc-n" data-n="' + g + '">' + n(g) + '</span><span class="calc-u">gallon' + (g === 1 ? '' : 's') + ' of water</span></div>' +
+        '<p class="calc-eq">' + n(p) + ' ' + (p === 1 ? 'person' : 'people') + ' × ' + n(d) + ' day' + (d === 1 ? '' : 's') + ' × 1 gallon. That’s about <b>' + n(g) + '</b> one-gallon jugs or <b>' + n(bottles) + '</b> 16.9 oz bottles.</p>' +
+        (hot ? '<p class="calc-hot">In very hot temperatures, water needs can double. Plan for up to <b>' + n(g * 2) + ' gallons</b>.</p>' : '') +
+        '<p class="calc-food"><b>Food:</b> non-perishable food for ' + n(p) + ' ' + (p === 1 ? 'person' : 'people') + ' for ' + n(d) + ' day' + (d === 1 ? '' : 's') + ', plus a manual can opener.</p>';
+      try { store.set('p365-calc', JSON.stringify({ p: p, d: d, h: hot ? 1 : 0 })); } catch (e) {}
+    }
+    try { var sv = JSON.parse(store.get('p365-calc') || 'null'); if (sv) { P.value = sv.p; D.value = sv.d; H.checked = !!sv.h; } } catch (e) {}
+    [P, D].forEach(function (el) { el.addEventListener('input', function () { if (el.value !== '') run(); }); el.addEventListener('change', run); });
+    H.addEventListener('change', run);
+    $$('[data-step]', f).forEach(function (b) { b.addEventListener('click', function () { var el = $('#' + b.getAttribute('data-step')); el.value = (+el.value || 0) + (+b.getAttribute('data-d')); run(); }); });
+    $$('[data-days]', f).forEach(function (b) { b.addEventListener('click', function () { D.value = b.getAttribute('data-days'); run(); }); });
+    run();
+  }
+
+  /* ---------- Prepare: "How prepared is your workplace?" (no score, not a certification) ---------- */
+  function renderWorkCheck() {
+    var box = $('#wc'); if (!box || !C.workcheck) return;
+    var ans = {}; try { ans = JSON.parse(store.get('p365-work') || '{}'); } catch (e) {}
+    var CH = [['yes', 'Yes'], ['no', 'No'], ['unsure', 'Not sure'], ['na', 'Doesn’t apply']];
+    box.innerHTML = C.workcheck.map(function (g, gi) {
+      return '<fieldset class="wc-g"><legend>' + esc(g.g) + '</legend>' + g.items.map(function (it) {
+        return '<div class="wc-q" role="radiogroup" aria-labelledby="wcq-' + it.id + '"><p id="wcq-' + it.id + '">' + esc(it.q) + '</p><div class="wc-a">' +
+          CH.filter(function (c) { return c[0] !== 'na' || it.na; }).map(function (c) {
+            return '<label class="wc-opt"><input type="radio" name="wc-' + it.id + '" value="' + c[0] + '"' + (ans[it.id] === c[0] ? ' checked' : '') + '><span>' + c[1] + '</span></label>';
+          }).join('') + '</div></div>';
+      }).join('') + '</fieldset>';
+    }).join('');
+    function draw() {
+      var steps = [], have = [], left = 0, all = [];
+      C.workcheck.forEach(function (g) { g.items.forEach(function (it) { all.push(it); var a = ans[it.id]; if (!a) left++; else if (a === 'yes') have.push(it); else if (a !== 'na') steps.push([it, a]); }); });
+      var h = '';
+      if (steps.length) h += '<h4>Your next steps (' + steps.length + ')</h4><ol class="wc-steps">' + steps.map(function (x) {
+        return '<li><b>' + esc(x[0].step) + '</b>' + (x[1] === 'unsure' ? ' <span class="wc-tag">You weren’t sure</span>' : '') + '<span class="src">Source: ' + srcLink(x[0].s) + '</span></li>';
+      }).join('') + '</ol>';
+      if (have.length) h += '<details class="wc-have"><summary>What you have in place (' + have.length + ')</summary><ul>' + have.map(function (it) { return '<li>' + esc(it.q) + '</li>'; }).join('') + '</ul></details>';
+      if (left) h += '<p class="src">' + left + ' of ' + all.length + ' questions still to answer.</p>';
+      else if (!steps.length) h += '<p><b>No next steps from this check.</b> Keep reviewing your plan with employees and whenever it changes.</p>';
+      $('#wc-out').innerHTML = h;
+    }
+    box.addEventListener('change', function (e) {
+      var t = e.target; if (t.type !== 'radio') return;
+      ans[t.name.slice(3)] = t.value; try { store.set('p365-work', JSON.stringify(ans)); } catch (er) {} draw();
+    });
+    $('#wc-reset').addEventListener('click', function () { ans = {}; try { store.set('p365-work', '{}'); } catch (e) {} $$('input', box).forEach(function (i) { i.checked = false; }); draw(); });
+    draw();
+  }
+
   function renderDashboard() {
     var t;
     if ((t = $('[data-tile="prepare"]'))) {
@@ -858,7 +915,7 @@
   window.P365Print = P365Print;
 
   /* ---------- direct links: open the right tab or section, then scroll ---------- */
-  var TAB_FOR = { kit: 't-kit', checklists: 't-plan', 'contact-sheet': 't-sheet' };
+  var TAB_FOR = { kit: 't-kit', checklists: 't-plan', 'contact-sheet': 't-sheet', 'supply-calculator': 't-calc', 'workplace-check': 't-work' };
   function goToHash() {
     var h = location.hash.slice(1); if (!h) return;
     $$('.subnav [href]').forEach(function (a) { a.classList.toggle('on', a.getAttribute('href') === '#' + h); });
@@ -875,7 +932,7 @@
   locChanged();
   fetch(BASE + 'content.json', { cache: 'no-cache' }).then(function (r) { return r.json(); }).then(function (j) {
     C = j;
-    renderContacts(); renderCards(); renderKit(); renderChecklists(); initSheet(); renderHazards(); renderRecover(); renderCalendar(); daysBg($('#calendar')); renderAbout();
+    renderContacts(); renderCards(); renderKit(); renderChecklists(); initSheet(); initCalc(); renderWorkCheck(); renderHazards(); renderRecover(); renderCalendar(); daysBg($('#calendar')); renderAbout();
     renderDashboard(); initRespond(); renderArea(); renderEmaDirectory(); buildIndex();
     searchBoxes.forEach(function (b) { if (b._run) b._run(); });
     if (PAGE !== 'respond') { goToHash(); window.addEventListener('hashchange', goToHash); }
