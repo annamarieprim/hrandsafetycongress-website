@@ -197,23 +197,14 @@
   }
   function renderCards() {
     $('#qcards').innerHTML = C.cards.map(function (c) {
-      return '<article class="qc" id="qc-' + esc(c.id) + '"><header><h3>' + esc(c.title) + '</h3><p>' + esc(c.for) + '</p></header><div class="body"><ol>' +
+      return '<article class="qc" id="qc-' + esc(c.id) + '" data-print-card><header><h3>' + esc(c.title) + '</h3><p>' + esc(c.for) + '</p></header><div class="body"><ol>' +
         c.steps.map(function (s) { return '<li>' + esc(s) + '</li>'; }).join('') + '</ol>' +
         (c.note ? '<p class="note">' + esc(c.note) + '</p>' : '') +
         '<p class="src">Source: ' + c.src.map(srcLink).join(' · ') + '. Reviewed ' + longDate(C.verified) + '.</p>' +
         (c.train ? '<p class="src" style="margin-top:4px">Learn more: ' + srcLink(c.train) + '</p>' : '') +
-        '<div class="tools noprint"><button class="chip" type="button" data-card="' + esc(c.id) + '">Print this card</button></div></div>' +
+        '<div class="tools noprint"><button class="chip" type="button" data-p365-print>Print this card</button></div></div>' +
         '<a class="call" href="tel:911">Emergency? Call 911</a></article>';
     }).join('');
-    $$('#qcards [data-card]').forEach(function (b) {
-      b.addEventListener('click', function () {
-        var el = $('#qc-' + b.getAttribute('data-card')); var sec = $('#cards');
-        el.classList.add('print-target'); sec.classList.add('print-target');
-        document.body.classList.add('print-one', 'print-card');
-        window.print();
-        setTimeout(function () { el.classList.remove('print-target'); sec.classList.remove('print-target'); document.body.classList.remove('print-one', 'print-card'); }, 500);
-      });
-    });
   }
   function tickList(key, items, ul, onchange) {
     var saved = {}; try { saved = JSON.parse(store.get(key) || '{}'); } catch (e) {}
@@ -313,13 +304,69 @@
       if (n) { var nx = tabs[(i + n + tabs.length) % tabs.length]; nx.focus(); nx.click(); }
     });
   });
-  $$('[data-print]').forEach(function (b) {
-    b.addEventListener('click', function () {
-      var sec = $('#' + b.getAttribute('data-print')); sec.classList.add('print-target'); document.body.classList.add('print-one');
+  /* ---------- print component ----------
+     Any button with data-p365-print prints one card, isolated from the page.
+     Target: the selector in data-p365-print, or else the closest [data-print-card].
+     Elements marked .noprint or [data-noprint], and all buttons, are left out. */
+  var P365Print = (function () {
+    var box = null;
+    function cleanup() {
+      document.body.classList.remove('p365-printing');
+      if (box && box.parentNode) box.parentNode.removeChild(box);
+      box = null;
+    }
+    function freeze(src, dst) {
+      // carry live form state into the copy as static, printable marks
+      var si = src.querySelectorAll('input,textarea,select'), di = dst.querySelectorAll('input,textarea,select');
+      for (var k = 0; k < di.length; k++) {
+        var s = si[k], d = di[k], rep;
+        if (d.type === 'checkbox' || d.type === 'radio') {
+          rep = document.createElement('span');
+          rep.className = 'pp-box' + (s.checked ? ' on' : '');
+          rep.setAttribute('aria-label', s.checked ? 'Done' : 'Not done');
+          rep.textContent = s.checked ? '✓' : '';
+        } else {
+          rep = document.createElement('span');
+          rep.className = 'pp-val';
+          rep.textContent = d.tagName === 'SELECT' ? (s.options[s.selectedIndex] || {}).text || '' : s.value;
+        }
+        d.parentNode.replaceChild(rep, d);
+      }
+    }
+    function print(target, title) {
+      if (!target) return;
+      cleanup();
+      var copy = target.cloneNode(true);
+      freeze(target, copy);
+      Array.prototype.forEach.call(copy.querySelectorAll('button,.noprint,[data-noprint],script,.prog'), function (n) { n.parentNode && n.parentNode.removeChild(n); });
+      [copy].concat(Array.prototype.slice.call(copy.querySelectorAll('[id],[for],[aria-controls],[aria-labelledby]'))).forEach(function (n) {
+        n.removeAttribute('id'); n.removeAttribute('for'); n.removeAttribute('aria-controls'); n.removeAttribute('aria-labelledby');
+      });
+      copy.removeAttribute('hidden');
+      var today = new Date().toLocaleDateString(undefined, { year: 'numeric', month: 'long', day: 'numeric' });
+      box = document.createElement('div');
+      box.id = 'p365-print';
+      box.innerHTML = '<div class="pp-head"><span class="pp-mark">Prepared<span>365</span></span><span class="pp-by">Powered by HR <span class="plus">+</span> Safety Congress<sup class="tm">TM</sup></span></div>' +
+        (title ? '<h2 class="pp-title">' + esc(title) + '</h2>' : '') +
+        '<div class="pp-body"></div>' +
+        '<div class="pp-foot"><b>In an emergency, call 911.</b> Prepared365 shares information from official sources and is not an emergency service.<br>' +
+        (C && C.verified ? 'Information verified ' + esc(longDate(C.verified)) + ' · ' : '') + 'Printed ' + esc(today) + ' · hrandsafetycongress.com/prepared365</div>';
+      box.querySelector('.pp-body').appendChild(copy);
+      document.body.appendChild(box);
+      document.body.classList.add('p365-printing');
       window.print();
-      setTimeout(function () { sec.classList.remove('print-target'); document.body.classList.remove('print-one'); }, 500);
+    }
+    window.addEventListener('afterprint', cleanup);
+    document.addEventListener('click', function (e) {
+      var b = e.target.closest && e.target.closest('[data-p365-print]');
+      if (!b) return;
+      var sel = b.getAttribute('data-p365-print');
+      var target = sel ? $(sel) : b.closest('[data-print-card]');
+      print(target, b.getAttribute('data-p365-print-title'));
     });
-  });
+    return { print: print, cleanup: cleanup };
+  })();
+  window.P365Print = P365Print;
 
   /* ---------- section highlight ---------- */
   if ('IntersectionObserver' in window) {

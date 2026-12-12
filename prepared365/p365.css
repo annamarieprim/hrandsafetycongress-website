@@ -228,7 +228,49 @@ footer.ft .wrap{display:grid;gap:10px}
   section.blk{padding:14px 0;break-inside:auto}
   .card,.qc,.ct,.alert{box-shadow:none;break-inside:avoid}
   .ring{display:none}
-  body.print-one section.blk:not(.print-target){display:none}
-  body.print-one .hero{display:none}
-  body.print-card .qc:not(.print-target){display:none}
+}
+
+/* ---------- isolated print component (P365Print) ---------- */
+#p365-print{display:none}
+@media print{
+  @page{size:letter;margin:.55in .6in}
+  body.p365-printing{background:#fff!important;color:#000;font-size:11pt;line-height:1.45;margin:0}
+  body.p365-printing>*:not(#p365-print){display:none!important}
+  body.p365-printing #p365-print{display:block}
+  #p365-print{
+    --ink:#000;--muted:#333;--line:#9AA3B5;--card:#fff;--bg:#fff;--bg2:#fff;--accent:#001257;--accent-ink:#fff;--link:#001257;--shadow:none;
+    color:#000;background:#fff;font-family:var(--font);
+    -webkit-print-color-adjust:exact;print-color-adjust:exact;
+  }
+  #p365-print *{animation:none!important;transition:none!important;box-shadow:none!important}
+  #p365-print .pp-head{display:flex;justify-content:space-between;align-items:baseline;gap:12pt;margin:0 0 12pt;break-after:avoid}
+  #p365-print .pp-mark{font-weight:900;font-size:15pt;letter-spacing:-.02em;color:#001257}
+  #p365-print .pp-mark span{color:#BD2024}
+  #p365-print .pp-by{font-size:8.5pt;color:#333;font-weight:600}
+  #p365-print .pp-title{font-size:16pt;color:#001257;margin:0 0 8pt;break-after:avoid}
+  #p365-print .pp-foot{margin-top:14pt;font-size:8.5pt;color:#333;break-inside:avoid}
+  #p365-print .pp-body>*{max-width:100%;margin:0}
+  /* cards print as outlined, white boxes */
+  #p365-print .card,#p365-print .qc,#p365-print .sheet{background:#fff!important;border:1pt solid #9AA3B5;border-radius:8pt;padding:12pt 14pt;box-shadow:none}
+  #p365-print .qc header{background:#fff!important;color:#001257;border-radius:0;padding:0 0 6pt}
+  #p365-print .qc header h3{font-size:15pt}
+  #p365-print .qc header p{color:#333;opacity:1;font-size:9.5pt}
+  #p365-print .qc .body{padding:0}
+  #p365-print .qc li{margin:0 0 5pt;break-inside:avoid}
+  #p365-print .qc .call{display:block;background:#fff!important;color:#BD2024!important;border:1.5pt solid #BD2024;border-radius:6pt;margin-top:10pt;padding:5pt;text-align:center;font-weight:800}
+  #p365-print h3{font-size:13pt;color:#001257;break-after:avoid}
+  #p365-print h4{color:#333!important}
+  #p365-print a{color:#001257;text-decoration:none}
+  #p365-print .src{color:#333;font-size:8.5pt}
+  #p365-print .src a{color:#333}
+  #p365-print .src a[href^="http"]::after{content:" (" attr(href) ")";word-break:break-all}
+  #p365-print .cl{columns:2;column-gap:20pt}
+  #p365-print .cl li{break-inside:avoid;margin:0 0 4pt}
+  #p365-print .cl label{font-size:10pt;gap:7pt}
+  #p365-print .pp-box{flex:none;display:inline-block;width:10pt;height:10pt;border:1pt solid #000;border-radius:2pt;margin-top:2pt;font-size:8.5pt;line-height:9pt;text-align:center;font-weight:800;color:#001257}
+  #p365-print .pp-val{border-bottom:.75pt solid #666;min-width:2in;display:inline-block}
+  #p365-print .sheet{color:#000;grid-template-columns:1fr auto;border:1.5pt solid #001257;break-inside:avoid}
+  #p365-print .sheet dl{font-size:10.5pt}
+  #p365-print .qr svg{width:1.4in;height:1.4in}
+  #p365-print .qr svg rect[fill="white"],#p365-print .qr svg path{print-color-adjust:exact}
 }

@@ -39,4 +39,5 @@ GitHub Pages ignores `_redirects`, so the old addresses (`/sponsortiers`, `/term
 - Help lines, quick cards, hazard links, the kit list and the monthly calendar live in `prepared365/content.json`. Each item cites an official source. Review it every quarter and update `verified` and `reviewBy`.
 - Kit, checklists and contact sheet are saved only in the visitor's browser (localStorage).
 - `.github/workflows/prepared365-links.yml` checks every external link weekly (Mondays) and whenever `content.json` changes, and saves results to `prepared365/_links.json`. A broken link fails the run so GitHub notifies you.
+- Printing: any button with `data-p365-print` prints one card on its own (Letter size, white, with Prepared365 branding, sources and dates). It prints the closest element marked `data-print-card`, or the element named in the attribute, e.g. `data-p365-print="#p-kit"`. Add `data-p365-print-title` for a heading, and `.noprint` to leave something out.
 - QR codes use the vendored `qrcode.js` (qrcode-generator 1.4.4, MIT).

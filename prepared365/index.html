@@ -152,12 +152,12 @@ if(!l){var a=document.createElement('link');a.rel='stylesheet';a.href='https://f
 <div class="prog" aria-hidden="true"><span id="kit-bar"></span></div>
 <p id="kit-count" aria-live="polite" style="margin:0 0 10px;font-weight:700"></p>
 <ul class="cl" id="kit"></ul>
-<div class="hero-actions noprint" style="margin-top:12px"><button class="btn ghost" type="button" data-print="prepare">Print</button><button class="btn ghost" type="button" id="kit-reset">Clear ticks</button></div>
+<div class="hero-actions noprint" style="margin-top:12px"><button class="btn ghost" type="button" data-p365-print="#p-kit">Print</button><button class="btn ghost" type="button" id="kit-reset">Clear ticks</button></div>
 <p class="src" id="kit-src"></p>
 </div>
 <div class="card" role="tabpanel" id="p-plan" aria-labelledby="t-plan" hidden>
 <div id="checklists"></div>
-<div class="hero-actions noprint" style="margin-top:12px"><button class="btn ghost" type="button" data-print="prepare">Print</button></div>
+<div class="hero-actions noprint" style="margin-top:12px"><button class="btn ghost" type="button" data-p365-print="#p-plan" data-p365-print-title="Preparedness checklists">Print</button></div>
 </div>
 <div class="card" role="tabpanel" id="p-sheet" aria-labelledby="t-sheet" hidden>
 <h3>Emergency contact sheet</h3>
@@ -175,7 +175,7 @@ if(!l){var a=document.createElement('link');a.rel='stylesheet';a.href='https://f
 <div class="full"><label class="toggle"><input type="checkbox" id="f-keep"> Remember on this device</label></div>
 </form>
 <div class="sheet" id="sheet" aria-live="polite"></div>
-<div class="hero-actions noprint" style="margin-top:12px"><button class="btn" type="button" data-print="prepare">Print contact sheet</button><button class="btn ghost" type="button" id="sheet-clear">Clear</button></div>
+<div class="hero-actions noprint" style="margin-top:12px"><button class="btn" type="button" data-p365-print="#sheet">Print contact sheet</button><button class="btn ghost" type="button" id="sheet-clear">Clear</button></div>
 </div>
 </div>
 </section>
