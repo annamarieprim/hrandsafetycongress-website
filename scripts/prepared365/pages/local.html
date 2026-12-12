@@ -1,0 +1,38 @@
+<section class="blk" id="alerts" aria-labelledby="h-alerts">
+<div class="wrap">
+<h2 id="h-alerts">Alert Center</h2>
+<p class="lede">Active alerts issued by the National Weather Service for your state or location, shown exactly as issued. Always follow instructions from local officials. Prepared365 does not issue alerts or evacuation orders.</p>
+<div class="loc-row noprint">
+<div><label for="lc-state">State or territory</label><select id="lc-state" data-state><option value="">Choose…</option></select></div>
+<div><button class="btn ghost" type="button" data-geo>Use my location</button></div>
+<p class="src" data-geo-msg>Your location stays in this browser. It is only sent to the National Weather Service and USGS to look up alerts and conditions.</p>
+</div>
+<div class="status" aria-live="polite"><span class="badge b-na" id="al-badge">Not loaded</span><span id="al-status">Choose a state or use your location to see active alerts.</span><button class="chip noprint" type="button" id="al-refresh" hidden>Refresh</button></div>
+<div class="filters" role="group" aria-label="Filter alerts by severity" id="al-filters" hidden>
+<button class="chip" type="button" data-sev="all" aria-pressed="true">All</button>
+<button class="chip" type="button" data-sev="Extreme" aria-pressed="false">Extreme</button>
+<button class="chip" type="button" data-sev="Severe" aria-pressed="false">Severe</button>
+<button class="chip" type="button" data-sev="Moderate" aria-pressed="false">Moderate</button>
+<button class="chip" type="button" data-sev="Minor" aria-pressed="false">Minor &amp; unknown</button>
+</div>
+<div class="alerts" id="al-list"></div>
+<div class="grid g2" style="margin-top:22px">
+<div class="card" id="forecast">
+<h3>Forecast</h3>
+<div id="fc"><p class="src" style="margin:0">Use your location to see the National Weather Service forecast for where you are.</p></div>
+</div>
+<div class="card" id="earthquakes">
+<h3>Earthquakes in the last 24 hours</h3>
+<div id="eq"><p class="src" style="margin:0">Use your location to see magnitude 2.5+ earthquakes within 250 km, from USGS.</p></div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="blk" id="coming" aria-labelledby="h-coming">
+<div class="wrap">
+<h2 id="h-coming">Coming to Local Conditions <span class="badge b-plan">Planned</span></h2>
+<p class="lede">These need local data partners or official feeds and are not working yet. They are not simulated on this page.</p>
+<!--PLANNED:local-->
+</div>
+</section>

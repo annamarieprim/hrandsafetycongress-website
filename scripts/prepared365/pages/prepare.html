@@ -1,0 +1,51 @@
+<section class="blk" id="tools" aria-labelledby="h-prep">
+<div class="wrap">
+<h2 id="h-prep">Preparedness tools</h2>
+<p class="lede">Free tools that work in your browser. What you enter stays on this device; nothing is sent to HR + Safety Congress or anyone else. Completing a checklist is a planning aid, not a certification.</p>
+<div class="tabs" role="tablist" aria-label="Preparedness tools">
+<button class="chip" role="tab" type="button" id="t-kit" aria-controls="p-kit" aria-selected="true">Kit builder</button>
+<button class="chip" role="tab" type="button" id="t-plan" aria-controls="p-plan" aria-selected="false">Checklists</button>
+<button class="chip" role="tab" type="button" id="t-sheet" aria-controls="p-sheet" aria-selected="false">Contact sheet</button>
+</div>
+<div class="card" role="tabpanel" id="p-kit" aria-labelledby="t-kit">
+<h3>Emergency supply kit</h3>
+<p class="src" style="margin:0">Items from Ready.gov's basic disaster supplies kit. Tick what you have.</p>
+<div class="prog" aria-hidden="true"><span id="kit-bar"></span></div>
+<p id="kit-count" aria-live="polite" style="margin:0 0 10px;font-weight:700"></p>
+<ul class="cl" id="kit"></ul>
+<div class="hero-actions noprint" style="margin-top:12px"><button class="btn ghost" type="button" data-p365-print="#p-kit">Print</button><button class="btn ghost" type="button" id="kit-reset">Clear ticks</button></div>
+<p class="src" id="kit-src"></p>
+</div>
+<div class="card" role="tabpanel" id="p-plan" aria-labelledby="t-plan" hidden>
+<div id="checklists"></div>
+<div class="hero-actions noprint" style="margin-top:12px"><button class="btn ghost" type="button" data-p365-print="#p-plan" data-p365-print-title="Preparedness checklists">Print</button></div>
+</div>
+<div class="card" role="tabpanel" id="p-sheet" aria-labelledby="t-sheet" hidden>
+<h3>Emergency contact sheet</h3>
+<p class="src" style="margin:0 0 12px">Fill this in, print it, and keep a copy in your kit, wallet and car. The QR code holds the same text so it can be scanned into a phone. Don't add medical, financial or ID numbers.</p>
+<form class="form" id="sheet-form" autocomplete="off">
+<div class="full"><label for="f-name">Your name</label><input type="text" id="f-name" maxlength="60"></div>
+<div><label for="f-oc">Out-of-area contact</label><input type="text" id="f-oc" maxlength="60"></div>
+<div><label for="f-ocp">Their phone</label><input type="tel" id="f-ocp" maxlength="25"></div>
+<div><label for="f-lc">Local contact</label><input type="text" id="f-lc" maxlength="60"></div>
+<div><label for="f-lcp">Their phone</label><input type="tel" id="f-lcp" maxlength="25"></div>
+<div><label for="f-wc">Workplace emergency contact</label><input type="text" id="f-wc" maxlength="60"></div>
+<div><label for="f-wcp">Their phone</label><input type="tel" id="f-wcp" maxlength="25"></div>
+<div><label for="f-m1">Meeting place near home</label><input type="text" id="f-m1" maxlength="80"></div>
+<div><label for="f-m2">Meeting place outside the neighborhood</label><input type="text" id="f-m2" maxlength="80"></div>
+<div class="full"><label class="toggle"><input type="checkbox" id="f-keep"> Remember on this device</label></div>
+</form>
+<div class="sheet" id="sheet" aria-live="polite"></div>
+<div class="hero-actions noprint" style="margin-top:12px"><button class="btn" type="button" data-p365-print="#sheet">Print contact sheet</button><button class="btn ghost" type="button" id="sheet-clear">Clear</button></div>
+</div>
+</div>
+</section>
+
+<section class="blk" id="calendar" aria-labelledby="h-cal">
+<div class="wrap">
+<h2 id="h-cal">365 Days of Preparedness</h2>
+<p class="lede">One theme a month, with simple actions and official resources. The current month is outlined in red.</p>
+<div class="cal" id="cal" role="group" aria-label="Months"></div>
+<div class="card modetail" id="mo-detail" aria-live="polite"></div>
+</div>
+</section>

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Weekly link check for Prepared365.
 
-Reads every external link in prepared365/content.json and prepared365/index.html,
+Reads every external link in prepared365/content.json and every Prepared365 page,
 requests each one, and writes prepared365/_links.json with the result.
 Exits non-zero when a link is broken, so GitHub flags the run.
 Standard library only. No keys.
@@ -23,8 +23,9 @@ def collect():
             for v in o: walk(v)
         elif isinstance(o, str) and o.startswith("http"): urls.add(o)
     walk(json.loads((ROOT / "content.json").read_text()))
-    for u in re.findall(r'href="(https?://[^"]+)"', (ROOT / "index.html").read_text()):
-        urls.add(u.replace("&amp;", "&"))
+    for page in ROOT.glob("**/index.html"):
+        for u in re.findall(r'href="(https?://[^"]+)"', page.read_text()):
+            urls.add(u.replace("&amp;", "&"))
     return sorted(u for u in urls if "fonts.g" not in u and "hrandsafetycongress.com" not in u)
 
 def check(url):

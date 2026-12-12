@@ -1,4 +1,6 @@
-/* Prepared365 — client-side only. No keys, no tracking of entries. */
+/* Prepared365 — shared script for every Prepared365 page.
+   Client-side only. No keys, no tracking of entries.
+   Each feature runs only on pages that contain its elements. */
 (function () {
   'use strict';
   var $ = function (s, r) { return (r || document).querySelector(s); };
@@ -8,6 +10,11 @@
     set: function (k, v) { try { localStorage.setItem(k, v); } catch (e) {} },
     del: function (k) { try { localStorage.removeItem(k); } catch (e) {} }
   };
+  var session = {
+    get: function (k) { try { return sessionStorage.getItem(k); } catch (e) { return null; } },
+    set: function (k, v) { try { sessionStorage.setItem(k, v); } catch (e) {} },
+    del: function (k) { try { sessionStorage.removeItem(k); } catch (e) {} }
+  };
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
   function fmtDate(iso) {
     if (!iso) return '—';
@@ -16,51 +23,118 @@
   }
   function longDate(s) { var d = new Date(s + 'T12:00:00'); return isNaN(d) ? s : d.toLocaleDateString(undefined, { year: 'numeric', month: 'long', day: 'numeric' }); }
   function srcLink(l) { return '<a href="' + esc(l.u) + '" rel="noopener">' + esc(l.t) + '</a>'; }
+  var PAGE = document.body.getAttribute('data-page') || '';
+  var BASE = '/prepared365/';
+
+  /* ---------- legacy single-page links forward to the new pages ---------- */
+  if (PAGE === 'dashboard' && location.hash) {
+    var h0 = location.hash.slice(1);
+    var MOVED = { alerts: 'local/', help: 'get-help/', cards: 'respond/', prepare: 'prepare/', hazards: 'learn/#hazards', recover: 'recover/', calendar: 'prepare/#calendar', about: 'learn/#about' };
+    var to = MOVED[h0] || (/^qc-/.test(h0) ? 'respond/#' + h0.slice(3) : null);
+    if (to) { location.replace(BASE + to); return; }
+  }
+  if (PAGE === 'dashboard') window.addEventListener('hashchange', function () {
+    var h = location.hash.slice(1);
+    if (/^(alerts|help|cards|prepare|hazards|recover|calendar|about|qc-.+)$/.test(h)) location.reload();
+  });
 
   var STATES = [['AL','Alabama'],['AK','Alaska'],['AZ','Arizona'],['AR','Arkansas'],['CA','California'],['CO','Colorado'],['CT','Connecticut'],['DE','Delaware'],['DC','District of Columbia'],['FL','Florida'],['GA','Georgia'],['HI','Hawaii'],['ID','Idaho'],['IL','Illinois'],['IN','Indiana'],['IA','Iowa'],['KS','Kansas'],['KY','Kentucky'],['LA','Louisiana'],['ME','Maine'],['MD','Maryland'],['MA','Massachusetts'],['MI','Michigan'],['MN','Minnesota'],['MS','Mississippi'],['MO','Missouri'],['MT','Montana'],['NE','Nebraska'],['NV','Nevada'],['NH','New Hampshire'],['NJ','New Jersey'],['NM','New Mexico'],['NY','New York'],['NC','North Carolina'],['ND','North Dakota'],['OH','Ohio'],['OK','Oklahoma'],['OR','Oregon'],['PA','Pennsylvania'],['RI','Rhode Island'],['SC','South Carolina'],['SD','South Dakota'],['TN','Tennessee'],['TX','Texas'],['UT','Utah'],['VT','Vermont'],['VA','Virginia'],['WA','Washington'],['WV','West Virginia'],['WI','Wisconsin'],['WY','Wyoming'],['AS','American Samoa'],['GU','Guam'],['MP','Northern Mariana Islands'],['PR','Puerto Rico'],['VI','U.S. Virgin Islands']];
   var stateName = {}; STATES.forEach(function (s) { stateName[s[0]] = s[1]; });
 
-  /* ---------- settings ---------- */
+  /* ---------- display settings (shared keys: p365-theme, p365-lowbw) ---------- */
   var root = document.documentElement;
-  var themeSel = $('#theme'), lowbw = $('#lowbw'), animBtn = $('#anim');
-  themeSel.value = root.getAttribute('data-theme') || 'light';
-  themeSel.addEventListener('change', function () { root.setAttribute('data-theme', themeSel.value); store.set('p365-theme', themeSel.value); });
-  lowbw.checked = root.classList.contains('lowbw');
-  lowbw.addEventListener('change', function () { root.classList.toggle('lowbw', lowbw.checked); store.set('p365-lowbw', lowbw.checked ? '1' : '0'); });
-  var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if (reduce) { animBtn.hidden = true; }
-  animBtn.addEventListener('click', function () {
-    var p = root.classList.toggle('paused'); animBtn.setAttribute('aria-pressed', p ? 'true' : 'false');
-    animBtn.textContent = p ? 'Play animation' : 'Pause animation';
+  $$('[data-theme-sel]').forEach(function (sel) {
+    sel.value = root.getAttribute('data-theme') || 'light';
+    sel.addEventListener('change', function () {
+      root.setAttribute('data-theme', sel.value); store.set('p365-theme', sel.value);
+      $$('[data-theme-sel]').forEach(function (o) { o.value = sel.value; });
+    });
+  });
+  $$('[data-lowbw]').forEach(function (cb) {
+    cb.checked = root.classList.contains('lowbw');
+    cb.addEventListener('change', function () {
+      root.classList.toggle('lowbw', cb.checked); store.set('p365-lowbw', cb.checked ? '1' : '0');
+      $$('[data-lowbw]').forEach(function (o) { o.checked = cb.checked; });
+    });
+  });
+  var animBtn = $('#anim');
+  if (animBtn) {
+    var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (reduce) animBtn.hidden = true;
+    animBtn.addEventListener('click', function () {
+      var p = root.classList.toggle('paused'); animBtn.setAttribute('aria-pressed', p ? 'true' : 'false');
+      animBtn.textContent = p ? 'Play animation' : 'Pause animation';
+    });
+  }
+
+  /* ---------- location (state saved on device; "my location" for this visit only) ---------- */
+  var loc = { state: store.get('p365-state') || '', point: null };
+  if (!stateName[loc.state]) loc.state = '';
+  try { var sp = JSON.parse(session.get('p365-point') || 'null'); if (sp && sp.length === 2) loc.point = sp; } catch (e) {}
+  var locListeners = [];
+  function onLoc(fn) { locListeners.push(fn); }
+  function where() { return loc.point ? 'your location' : (stateName[loc.state] || ''); }
+  function locChanged() {
+    $$('[data-state]').forEach(function (s) { s.value = loc.state; });
+    $$('[data-loc-label]').forEach(function (l) { l.textContent = loc.point ? 'My location' : (loc.state ? stateName[loc.state] : 'Set location'); });
+    locListeners.forEach(function (fn) { fn(); });
+  }
+  $$('[data-state]').forEach(function (sel) {
+    STATES.forEach(function (s) { var o = document.createElement('option'); o.value = s[0]; o.textContent = s[1]; sel.appendChild(o); });
+    sel.value = loc.state;
+    sel.addEventListener('change', function () {
+      loc.state = sel.value; loc.point = null; session.del('p365-point');
+      if (loc.state) store.set('p365-state', loc.state); else store.del('p365-state');
+      locChanged();
+    });
+  });
+  function geoMsg(t) { $$('[data-geo-msg]').forEach(function (m) { m.textContent = t; }); }
+  $$('[data-geo]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      if (!navigator.geolocation) { geoMsg('Your browser does not support location. Choose a state instead.'); return; }
+      geoMsg('Asking your browser for your location…');
+      navigator.geolocation.getCurrentPosition(function (p) {
+        loc.point = [+p.coords.latitude.toFixed(4), +p.coords.longitude.toFixed(4)];
+        session.set('p365-point', JSON.stringify(loc.point));
+        geoMsg('Using your current location for this visit only. It is not saved on this device.');
+        locChanged();
+      }, function () { geoMsg('Location was not shared. You can choose a state instead.'); },
+      { enableHighAccuracy: false, timeout: 15000, maximumAge: 600000 });
+    });
   });
 
-  /* ---------- location ---------- */
-  var sel = $('#state');
-  STATES.forEach(function (s) { var o = document.createElement('option'); o.value = s[0]; o.textContent = s[1]; sel.appendChild(o); });
-  var loc = { state: store.get('p365-state') || '', point: null, label: '' };
-  if (loc.state && stateName[loc.state]) sel.value = loc.state; else loc.state = '';
-  sel.addEventListener('change', function () {
-    loc.state = sel.value; loc.point = null; loc.label = stateName[loc.state] || '';
-    if (loc.state) store.set('p365-state', loc.state); else store.del('p365-state');
-    resetLocal(); loadAlerts();
+  /* ---------- Prepared365 menu panels (search, location, mobile menu) ---------- */
+  var panelBtns = $$('.pnav [data-panel]');
+  function closePanels(except) {
+    panelBtns.forEach(function (b) {
+      if (b === except) return;
+      b.setAttribute('aria-expanded', 'false'); var p = document.getElementById(b.getAttribute('data-panel')); if (p) p.hidden = true;
+    });
+  }
+  panelBtns.forEach(function (b) {
+    b.addEventListener('click', function () {
+      var p = document.getElementById(b.getAttribute('data-panel')), open = b.getAttribute('aria-expanded') !== 'true';
+      closePanels(b);
+      b.setAttribute('aria-expanded', open ? 'true' : 'false'); p.hidden = !open;
+      if (open) { var f = p.querySelector('input,select,a'); if (f) f.focus(); }
+    });
   });
-  $('#geo').addEventListener('click', function () {
-    var msg = $('#geo-msg');
-    if (!navigator.geolocation) { msg.textContent = 'Your browser does not support location. Choose a state instead.'; return; }
-    msg.textContent = 'Asking your browser for your location…';
-    navigator.geolocation.getCurrentPosition(function (p) {
-      loc.point = [+p.coords.latitude.toFixed(4), +p.coords.longitude.toFixed(4)];
-      loc.label = 'your location';
-      msg.textContent = 'Using your current location for this visit only. It is not saved.';
-      loadAlerts(); loadPoint(); loadQuakes();
-    }, function () {
-      msg.textContent = 'Location was not shared. You can choose a state instead.';
-    }, { enableHighAccuracy: false, timeout: 15000, maximumAge: 600000 });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape') {
+      var openBtn = panelBtns.filter(function (b) { return b.getAttribute('aria-expanded') === 'true'; })[0];
+      if (openBtn) { closePanels(); openBtn.focus(); }
+    }
+    if (e.key === '/' && !/INPUT|TEXTAREA|SELECT/.test((document.activeElement || {}).tagName || '')) {
+      var big = $('#ds-q'); if (big) { e.preventDefault(); big.focus(); return; }
+      var sb = $('.pnav [data-panel="pn-search"]'); if (sb) { e.preventDefault(); sb.click(); }
+    }
+  });
+  document.addEventListener('click', function (e) {
+    if (!e.target.closest('.pnav')) closePanels();
   });
 
-  /* ---------- alerts (NWS) ---------- */
+  /* ---------- NWS alerts (shared) ---------- */
   var NWS = 'https://api.weather.gov';
-  var alerts = [], sevFilter = 'all', timer = null;
   var SEVRANK = { Extreme: 0, Severe: 1, Moderate: 2, Minor: 3, Unknown: 4 };
   function getJSON(url, ms) {
     var ctl = window.AbortController ? new AbortController() : null;
@@ -68,83 +142,102 @@
     return fetch(url, { headers: { Accept: 'application/geo+json' }, signal: ctl ? ctl.signal : undefined })
       .then(function (r) { if (t) clearTimeout(t); if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); });
   }
-  function setBell(n) {
-    var b = $('#bell');
-    if (n == null) { b.textContent = '–'; b.className = 'na'; b.setAttribute('aria-label', 'Alert count not available'); return; }
-    b.textContent = n; b.className = ''; b.setAttribute('aria-label', n + ' active alert' + (n === 1 ? '' : 's'));
-  }
-  function setStatus(kind, text) {
-    var b = $('#al-badge');
-    b.className = 'badge ' + (kind === 'live' ? 'b-live' : 'b-na');
-    b.textContent = kind === 'live' ? 'Live' : kind === 'loading' ? 'Loading' : kind === 'error' ? 'Unavailable' : 'Not loaded';
-    $('#al-status').innerHTML = text;
-  }
-  function loadAlerts() {
-    if (!loc.state && !loc.point) { setStatus('idle', 'Choose a state or use your location to see active alerts.'); setBell(null); $('#al-list').innerHTML = ''; $('#al-filters').hidden = true; return; }
+  function fetchAlerts() {
     var q = loc.point ? 'point=' + loc.point[0] + ',' + loc.point[1] : 'area=' + loc.state;
-    var where = loc.point ? 'your location' : stateName[loc.state];
-    setStatus('loading', 'Checking the National Weather Service for ' + esc(where) + '…');
-    clearTimeout(timer);
-    getJSON(NWS + '/alerts/active?' + q).then(function (j) {
-      alerts = (j.features || []).map(function (f) { return f.properties || {}; })
-        .filter(function (p) { return p.status === 'Actual'; })
+    return getJSON(NWS + '/alerts/active?' + q).then(function (j) {
+      return (j.features || []).map(function (f) { return f.properties || {}; })
+        .filter(function (p) { return p.status === 'Actual' && p.messageType !== 'Cancel'; })
         .sort(function (a, b) { return (SEVRANK[a.severity] || 4) - (SEVRANK[b.severity] || 4) || new Date(b.sent || 0) - new Date(a.sent || 0); });
-      setBell(alerts.length);
-      setStatus('live', esc(alerts.length) + ' active alert' + (alerts.length === 1 ? '' : 's') + ' for ' + esc(where) + '. Source: <a href="https://www.weather.gov/" rel="noopener">National Weather Service</a>. Checked ' + fmtDate(new Date().toISOString()) + '; refreshes every 5 minutes.');
-      $('#al-refresh').hidden = false;
-      $('#al-filters').hidden = !alerts.length;
-      renderAlerts(where);
+    });
+  }
+  function setBell(n) {
+    $$('[data-bell]').forEach(function (b) {
+      if (n == null || n === 0) { b.hidden = true; return; }
+      b.hidden = false; b.textContent = n; b.setAttribute('aria-label', n + ' active alert' + (n === 1 ? '' : 's'));
+    });
+  }
+  var alertListeners = [], lastAlerts = null, alertTimer = null;
+  function refreshAlerts() {
+    clearTimeout(alertTimer);
+    if (!loc.state && !loc.point) { lastAlerts = null; setBell(null); alertListeners.forEach(function (fn) { fn('none'); }); return; }
+    alertListeners.forEach(function (fn) { fn('loading'); });
+    fetchAlerts().then(function (list) {
+      lastAlerts = list; setBell(list.length);
+      alertListeners.forEach(function (fn) { fn('live', list); });
     }).catch(function () {
-      alerts = []; setBell(null);
-      setStatus('error', 'Alerts could not be loaded right now. This is not the same as no alerts. Check <a href="https://www.weather.gov/" rel="noopener">weather.gov</a>, local news or your local emergency management agency.');
-      $('#al-list').innerHTML = ''; $('#al-filters').hidden = true; $('#al-refresh').hidden = false;
-    }).then(function () { timer = setTimeout(loadAlerts, 5 * 60 * 1000); });
+      lastAlerts = null; setBell(null);
+      alertListeners.forEach(function (fn) { fn('error'); });
+    }).then(function () { alertTimer = setTimeout(refreshAlerts, 5 * 60 * 1000); });
   }
-  function renderAlerts(where) {
-    var list = $('#al-list');
-    if (!alerts.length) {
-      list.innerHTML = '<div class="empty"><strong>No active National Weather Service alerts for ' + esc(where) + ' right now.</strong>This does not mean the area is safe. Weather alerts don\'t cover every hazard. Stay alert to local news and follow instructions from local officials.</div>';
-      return;
-    }
-    var shown = alerts.filter(function (p) {
-      if (sevFilter === 'all') return true;
-      if (sevFilter === 'Minor') return p.severity === 'Minor' || p.severity === 'Unknown' || !p.severity;
-      return p.severity === sevFilter;
-    });
-    if (!shown.length) { list.innerHTML = '<div class="empty">No alerts at this severity. Choose “All” to see every active alert.</div>'; return; }
-    list.innerHTML = shown.map(function (p) {
-      var sev = p.severity || 'Unknown';
-      var body = [p.description, p.instruction ? 'WHAT TO DO\n' + p.instruction : ''].filter(Boolean).join('\n\n');
-      return '<article class="alert ' + esc(sev) + '">' +
-        '<h3>' + esc(p.event || 'Alert') + '</h3>' +
-        (p.headline ? '<p style="margin:0">' + esc(p.headline) + '</p>' : '') +
-        '<div class="meta"><span>Severity: <b class="sevtag">' + esc(sev) + '</b></span><span>Urgency: <b>' + esc(p.urgency || '—') + '</b></span><span>Certainty: <b>' + esc(p.certainty || '—') + '</b></span></div>' +
-        '<div class="meta"><span>Effective: <b>' + fmtDate(p.effective || p.onset) + '</b></span><span>Expires: <b>' + fmtDate(p.ends || p.expires) + '</b></span><span>Issued by: <b>' + esc(p.senderName || 'National Weather Service') + '</b></span></div>' +
-        '<div class="meta"><span>Areas: ' + esc(p.areaDesc || '—') + '</span></div>' +
-        (body ? '<details><summary>Read the full official alert</summary><pre>' + esc(body) + '</pre></details>' : '') +
-        '<p class="src" style="margin-top:8px">Source: <a href="' + esc(p['@id'] || 'https://www.weather.gov/') + '" rel="noopener">NWS alert record</a> · <a href="https://www.weather.gov/" rel="noopener">weather.gov</a></p>' +
-        '</article>';
-    }).join('');
-  }
-  $$('#al-filters .chip').forEach(function (b) {
-    b.addEventListener('click', function () {
-      sevFilter = b.getAttribute('data-sev');
-      $$('#al-filters .chip').forEach(function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
-      renderAlerts(loc.point ? 'your location' : stateName[loc.state]);
-    });
-  });
-  $('#al-refresh').addEventListener('click', function () { loadAlerts(); if (loc.point) { loadPoint(); loadQuakes(); } });
+  onLoc(refreshAlerts);
 
-  /* ---------- forecast & quakes (point only) ---------- */
+  /* ---------- Alert Center (Local Conditions page) ---------- */
+  if ($('#al-list')) {
+    var sevFilter = 'all';
+    var setStatus = function (kind, text) {
+      var b = $('#al-badge');
+      b.className = 'badge ' + (kind === 'live' ? 'b-live' : 'b-na');
+      b.textContent = kind === 'live' ? 'Live' : kind === 'loading' ? 'Loading' : kind === 'error' ? 'Unavailable' : 'Not loaded';
+      $('#al-status').innerHTML = text;
+    };
+    var renderAlerts = function () {
+      var list = $('#al-list'), alerts = lastAlerts || [];
+      if (!alerts.length) {
+        list.innerHTML = '<div class="empty"><strong>No active National Weather Service alerts for ' + esc(where()) + ' right now.</strong>This does not mean the area is safe. Weather alerts don\'t cover every hazard. Stay alert to local news and follow instructions from local officials.</div>';
+        return;
+      }
+      var shown = alerts.filter(function (p) {
+        if (sevFilter === 'all') return true;
+        if (sevFilter === 'Minor') return p.severity === 'Minor' || p.severity === 'Unknown' || !p.severity;
+        return p.severity === sevFilter;
+      });
+      if (!shown.length) { list.innerHTML = '<div class="empty">No alerts at this severity. Choose “All” to see every active alert.</div>'; return; }
+      list.innerHTML = shown.map(function (p) {
+        var sev = p.severity || 'Unknown';
+        var body = [p.description, p.instruction ? 'WHAT TO DO\n' + p.instruction : ''].filter(Boolean).join('\n\n');
+        return '<article class="alert ' + esc(sev) + '">' +
+          '<h3>' + esc(p.event || 'Alert') + '</h3>' +
+          (p.headline ? '<p style="margin:0">' + esc(p.headline) + '</p>' : '') +
+          '<div class="meta"><span>Severity: <b class="sevtag">' + esc(sev) + '</b></span><span>Urgency: <b>' + esc(p.urgency || '—') + '</b></span><span>Certainty: <b>' + esc(p.certainty || '—') + '</b></span></div>' +
+          '<div class="meta"><span>Effective: <b>' + fmtDate(p.effective || p.onset) + '</b></span><span>Expires: <b>' + fmtDate(p.ends || p.expires) + '</b></span><span>Issued by: <b>' + esc(p.senderName || 'National Weather Service') + '</b></span></div>' +
+          '<div class="meta"><span>Areas: ' + esc(p.areaDesc || '—') + '</span></div>' +
+          (body ? '<details><summary>Read the full official alert</summary><pre>' + esc(body) + '</pre></details>' : '') +
+          '<p class="src" style="margin-top:8px">Source: <a href="' + esc(p['@id'] || 'https://www.weather.gov/') + '" rel="noopener">NWS alert record</a> · <a href="https://www.weather.gov/" rel="noopener">weather.gov</a></p>' +
+          '</article>';
+      }).join('');
+    };
+    alertListeners.push(function (state, list) {
+      if (state === 'none') { setStatus('idle', 'Choose a state or use your location to see active alerts.'); $('#al-list').innerHTML = ''; $('#al-filters').hidden = true; return; }
+      if (state === 'loading') { setStatus('loading', 'Checking the National Weather Service for ' + esc(where()) + '…'); return; }
+      $('#al-refresh').hidden = false;
+      if (state === 'error') {
+        setStatus('error', 'Alerts could not be loaded right now. This is not the same as no alerts. Check <a href="https://www.weather.gov/" rel="noopener">weather.gov</a>, local news or your local emergency management agency.');
+        $('#al-list').innerHTML = ''; $('#al-filters').hidden = true; return;
+      }
+      setStatus('live', esc(list.length) + ' active alert' + (list.length === 1 ? '' : 's') + ' for ' + esc(where()) + '. Source: <a href="https://www.weather.gov/" rel="noopener">National Weather Service</a>. Checked ' + fmtDate(new Date().toISOString()) + '; refreshes every 5 minutes.');
+      $('#al-filters').hidden = !list.length;
+      renderAlerts();
+    });
+    $$('#al-filters .chip').forEach(function (b) {
+      b.addEventListener('click', function () {
+        sevFilter = b.getAttribute('data-sev');
+        $$('#al-filters .chip').forEach(function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
+        renderAlerts();
+      });
+    });
+    $('#al-refresh').addEventListener('click', function () { refreshAlerts(); if (loc.point) { loadPoint(); loadQuakes(); } });
+  }
+
+  /* ---------- forecast & quakes (Local Conditions page, point only) ---------- */
   function resetLocal() {
-    $('#fc').innerHTML = '<p class="src" style="margin:0">Use your location to see the National Weather Service forecast for where you are.</p>';
-    $('#eq').innerHTML = '<p class="src" style="margin:0">Use your location to see magnitude 2.5+ earthquakes within 250 km, from USGS.</p>';
+    if ($('#fc')) $('#fc').innerHTML = '<p class="src" style="margin:0">Use your location to see the National Weather Service forecast for where you are.</p>';
+    if ($('#eq')) $('#eq').innerHTML = '<p class="src" style="margin:0">Use your location to see magnitude 2.5+ earthquakes within 250 km, from USGS.</p>';
   }
   function loadPoint() {
-    var fc = $('#fc'); fc.innerHTML = '<p class="src" style="margin:0">Loading forecast…</p>';
+    var fc = $('#fc'); if (!fc || !loc.point) return;
+    fc.innerHTML = '<p class="src" style="margin:0">Loading forecast…</p>';
     getJSON(NWS + '/points/' + loc.point[0] + ',' + loc.point[1]).then(function (j) {
       var pr = j.properties || {}, rl = (pr.relativeLocation || {}).properties || {};
-      if (rl.state && stateName[rl.state]) { sel.value = rl.state; loc.state = rl.state; }
       return getJSON(pr.forecast).then(function (f) {
         var per = ((f.properties || {}).periods || []).slice(0, 4);
         if (!per.length) throw new Error('no periods');
@@ -158,7 +251,8 @@
   }
   function km(a, b, c, d) { var R = 6371, r = Math.PI / 180, x = Math.sin((c - a) * r / 2), y = Math.sin((d - b) * r / 2); return 2 * R * Math.asin(Math.sqrt(x * x + Math.cos(a * r) * Math.cos(c * r) * y * y)); }
   function loadQuakes() {
-    var eq = $('#eq'); eq.innerHTML = '<p class="src" style="margin:0">Loading earthquakes…</p>';
+    var eq = $('#eq'); if (!eq || !loc.point) return;
+    eq.innerHTML = '<p class="src" style="margin:0">Loading earthquakes…</p>';
     getJSON('https://earthquake.usgs.gov/earthquakes/feed/v1.0/summary/2.5_day.geojson').then(function (j) {
       var near = (j.features || []).map(function (f) {
         var c = f.geometry.coordinates; return { p: f.properties, d: km(loc.point[0], loc.point[1], c[1], c[0]) };
@@ -172,8 +266,47 @@
       eq.innerHTML = '<p style="margin:0">Earthquake data could not be loaded right now. Check <a href="https://earthquake.usgs.gov/earthquakes/map/" rel="noopener">USGS</a>.</p>';
     });
   }
+  onLoc(function () { if (loc.point) { loadPoint(); loadQuakes(); } else resetLocal(); });
 
-  /* ---------- content ---------- */
+  /* ---------- dashboard: severe & extreme alert notice ---------- */
+  var sevBox = $('#sev');
+  if (sevBox) {
+    alertListeners.push(function (state, list) {
+      var top = state === 'live' ? list.filter(function (p) { return p.severity === 'Extreme' || p.severity === 'Severe'; }) : [];
+      if (!top.length) { sevBox.hidden = true; sevBox.innerHTML = ''; return; }
+      var ext = top.some(function (p) { return p.severity === 'Extreme'; });
+      var area = function (s) { s = s || '—'; return s.length > 170 ? s.slice(0, 167).replace(/;[^;]*$/, '') + '; and more' : s; };
+      sevBox.innerHTML = '<div class="wrap"><section class="sev" role="region" aria-labelledby="sev-h">' +
+        '<h2 id="sev-h">' + (ext ? 'Extreme' : 'Severe') + ' weather alert' + (top.length > 1 ? 's' : '') + ' in effect for ' + esc(where()) + '</h2>' +
+        '<p style="margin:0" class="src">Official alerts from the National Weather Service, shown as issued. Follow instructions from local officials.</p><ul>' +
+        top.slice(0, 3).map(function (p) {
+          return '<li><b>' + esc(p.event || 'Alert') + '</b> <span class="sevtag">(' + esc(p.severity) + ')</span>' +
+            '<div class="meta"><span>Issued by: <b>' + esc(p.senderName || 'National Weather Service') + '</b></span><span>Updated: <b>' + fmtDate(p.sent || p.effective) + '</b></span><span>Expires: <b>' + fmtDate(p.ends || p.expires) + '</b></span></div>' +
+            '<div class="meta"><span>Areas: ' + esc(area(p.areaDesc)) + '</span></div></li>';
+        }).join('') + '</ul>' +
+        (top.length > 3 ? '<p class="src" style="margin:8px 0 0">' + (top.length - 3) + ' more extreme or severe alert' + (top.length - 3 === 1 ? '' : 's') + ' in effect.</p>' : '') +
+        '<div class="acts"><a class="btn red" href="/prepared365/local/#alerts">Read the full alerts</a><a class="btn ghost" href="https://www.weather.gov/" rel="noopener">weather.gov</a></div>' +
+        '</section></div>';
+      sevBox.hidden = false;
+    });
+  }
+
+  /* ---------- dashboard tile: Local Conditions ---------- */
+  var tileLocal = $('[data-tile="local"]');
+  if (tileLocal) {
+    alertListeners.push(function (state, list) {
+      if (state === 'none') tileLocal.textContent = 'Set your location to see alerts for your area.';
+      else if (state === 'loading') tileLocal.textContent = 'Checking alerts for ' + where() + '…';
+      else if (state === 'error') tileLocal.textContent = 'Alerts can’t be loaded right now. Check weather.gov.';
+      else if (!list.length) tileLocal.textContent = 'No active weather alerts for ' + where() + '. That doesn’t mean the area is safe.';
+      else {
+        var sev = list.some(function (p) { return p.severity === 'Extreme' || p.severity === 'Severe'; });
+        tileLocal.innerHTML = '<span class="' + (sev ? 'warn' : '') + '">' + list.length + ' active alert' + (list.length === 1 ? '' : 's') + ' for ' + esc(where()) + '</span>';
+      }
+    });
+  }
+
+  /* ---------- content-driven parts ---------- */
   var C = null;
   var WAY = { call: 'Call', text: 'Text', chat: 'Chat', tty: 'TTY', web: 'Online' };
   function wayLink(w) {
@@ -185,25 +318,49 @@
     }
     return '<a href="tel:' + esc(w.v) + '">' + WAY[w.k] + (w.k === 'tty' ? ' ' + esc(w.v.length > 4 ? w.v.replace(/^1?(\d{3})(\d{3})(\d{4})$/, '1-$1-$2-$3') : w.v) : '') + '</a>';
   }
-  function renderContacts() {
-    $('#contacts').innerHTML = C.contacts.map(function (c) {
-      var call = c.how.filter(function (w) { return w.k === 'call'; })[0];
-      return '<div class="ct' + (c.id === '911' || c.id === '988' ? ' hot' : '') + '"><h3>' + esc(c.name) + '</h3>' +
-        (call ? '<a class="num" href="tel:' + esc(call.v) + '">' + esc(c.primary) + '</a>' : '<span class="num">' + esc(c.primary) + '</span>') +
-        '<div class="ways">' + c.how.map(wayLink).join('') + '</div><p>' + esc(c.note) + '</p>' +
-        '<p class="src">Source: ' + srcLink(c.src) + '</p></div>';
-    }).join('');
-    $('#ct-verified').textContent = 'Numbers last verified ' + longDate(C.verified) + '.';
+  function contactCard(c, tag) {
+    var call = c.how.filter(function (w) { return w.k === 'call'; })[0];
+    return '<div class="ct' + (c.id === '911' || c.id === '988' ? ' hot' : '') + '" id="' + esc(c.id === '911' ? 'call-911' : c.id) + '"><' + tag + '>' + esc(c.name) + '</' + tag + '>' +
+      (call ? '<a class="num" href="tel:' + esc(call.v) + '">' + esc(c.primary) + '</a>' : '<span class="num">' + esc(c.primary) + '</span>') +
+      '<div class="ways">' + c.how.map(wayLink).join('') + '</div><p>' + esc(c.note) + '</p>' +
+      '<p class="src">Source: ' + srcLink(c.src) + '</p></div>';
   }
-  function renderCards() {
-    $('#qcards').innerHTML = C.cards.map(function (c) {
-      return '<article class="qc" id="qc-' + esc(c.id) + '" data-print-card><header><h3>' + esc(c.title) + '</h3><p>' + esc(c.for) + '</p></header><div class="body"><ol>' +
+  function renderContacts() {
+    var box = $('#contacts');
+    if (box && PAGE === 'get-help') {
+      var subs = C.nav.filter(function (n) { return n.id === 'get-help'; })[0].subs.filter(function (x) { return !x.planned; });
+      box.className = 'ct-groups';
+      box.innerHTML = subs.map(function (g, gi) {
+        var list = C.contacts.filter(function (c) { return c.group === g.a; });
+        if (!list.length) return '';
+        var cards = '<div class="contacts">' + list.map(function (c) { return contactCard(c, 'h4'); }).join('') + '</div>';
+        if (gi === 0) return '<div class="ct-group" id="' + esc(g.a) + '"><h3>' + esc(g.t) + '</h3>' + cards + '</div>';
+        return '<details class="hz ct-group" id="' + esc(g.a) + '"><summary><span class="k" aria-hidden="true">' + list.length + '</span><h3>' + esc(g.t) + '</h3><span class="ct-count">' + list.length + ' help line' + (list.length === 1 ? '' : 's') + '</span></summary><div class="in">' + cards + '</div></details>';
+      }).join('');
+    } else if (box) {
+      box.innerHTML = C.contacts.map(function (c) { return contactCard(c, 'h3'); }).join('');
+    }
+    if ($('#ct-verified')) $('#ct-verified').textContent = 'Numbers last verified ' + longDate(C.verified) + '.';
+    var sup = $('#support-lines');
+    if (sup) sup.innerHTML = ['fema', 'sba', '211', 'ddh'].map(function (id) { return C.contacts.filter(function (c) { return c.id === id; })[0]; }).filter(Boolean).map(function (c) { return contactCard(c, 'h3'); }).join('');
+  }
+  function cardHTML(c) {
+      return '<article class="qc" id="' + esc(c.id) + '" data-cat="' + esc(c.cat || '') + '" data-print-card><header><h3>' + esc(c.title) + '</h3><p>' + esc(c.for) + '</p></header><div class="body"><ol>' +
         c.steps.map(function (s) { return '<li>' + esc(s) + '</li>'; }).join('') + '</ol>' +
         (c.note ? '<p class="note">' + esc(c.note) + '</p>' : '') +
         '<p class="src">Source: ' + c.src.map(srcLink).join(' · ') + '. Reviewed ' + longDate(C.verified) + '.</p>' +
         (c.train ? '<p class="src" style="margin-top:4px">Learn more: ' + srcLink(c.train) + '</p>' : '') +
-        '<div class="tools noprint"><button class="chip" type="button" data-p365-print>Print this card</button></div></div>' +
+        '<div class="tools noprint"><button class="chip" type="button" data-p365-print>Print this card</button><button class="chip" type="button" data-copy-link="' + esc(c.id) + '">Copy link</button></div></div>' +
         '<a class="call" href="tel:911">Emergency? Call 911</a></article>';
+  }
+  function renderCards() {
+    var box = $('#qcards'); if (!box) return;
+    var subs = C.nav.filter(function (n) { return n.id === 'respond'; })[0].subs.filter(function (x) { return !x.planned; });
+    box.className = 'qc-groups';
+    box.innerHTML = subs.map(function (g) {
+      var list = C.cards.filter(function (c) { return c.cat === g.a; });
+      if (!list.length) return '';
+      return '<section class="qc-group" data-group="' + esc(g.a) + '" aria-labelledby="qg-' + esc(g.a) + '"><h3 class="qc-gh" id="qg-' + esc(g.a) + '">' + esc(g.t) + ' <span>' + list.length + '</span></h3><div class="grid g3">' + list.map(cardHTML).join('') + '</div></section>';
     }).join('');
   }
   function tickList(key, items, ul, onchange) {
@@ -217,10 +374,11 @@
     });
   }
   function renderKit() {
-    var ul = $('#kit'); ul.innerHTML = '';
+    var ul = $('#kit'); if (!ul) return;
+    ul.innerHTML = '';
     var items = [{ h: 'Basic kit' }].concat(C.kit.basic.map(function (t, i) { return { id: 'b' + i, t: t }; }), [{ h: 'Also consider' }], C.kit.extra.map(function (t, i) { return { id: 'x' + i, t: t }; }));
     function upd() {
-      var n = $$('#kit input:checked').length, total = $$('#kit input').length, basic = C.kit.basic.length;
+      var n = $$('#kit input:checked').length, basic = C.kit.basic.length;
       var nb = $$('#kit input').slice(0, basic).filter(function (x) { return x.checked; }).length;
       $('#kit-bar').style.width = Math.round(100 * nb / basic) + '%';
       $('#kit-count').textContent = nb + ' of ' + basic + ' basic items ticked' + (n > nb ? ', plus ' + (n - nb) + ' extra' : '') + '.';
@@ -230,7 +388,8 @@
     $('#kit-reset').onclick = function () { store.del('p365-kit'); renderKit(); };
   }
   function renderChecklists() {
-    var box = $('#checklists'); box.innerHTML = '';
+    var box = $('#checklists'); if (!box) return;
+    box.innerHTML = '';
     C.checklists.forEach(function (cl) {
       var d = document.createElement('div'); d.style.marginBottom = '18px';
       d.innerHTML = '<h3>' + esc(cl.title) + '</h3><ul class="cl" style="columns:1"></ul><p class="src">Source: ' + srcLink(cl.src) + '</p>';
@@ -238,9 +397,9 @@
       tickList('p365-cl-' + cl.id, cl.items.map(function (t, i) { return { id: 'i' + i, t: t }; }), d.querySelector('ul'));
     });
   }
-  var FIELDS = [['f-name', 'Name'], ['f-oc', 'Out-of-area contact'], ['f-ocp', 'Phone'], ['f-lc', 'Local contact'], ['f-lcp', 'Phone'], ['f-wc', 'Work emergency contact'], ['f-wcp', 'Phone'], ['f-m1', 'Meet near home'], ['f-m2', 'Meet outside neighborhood']];
+  var FIELDS = ['f-name', 'f-oc', 'f-ocp', 'f-lc', 'f-lcp', 'f-wc', 'f-wcp', 'f-m1', 'f-m2'];
   function renderSheet() {
-    var v = {}; FIELDS.forEach(function (f) { v[f[0]] = $('#' + f[0]).value.trim(); });
+    var v = {}; FIELDS.forEach(function (f) { v[f] = $('#' + f).value.trim(); });
     var rows = [['Out-of-area contact', [v['f-oc'], v['f-ocp']]], ['Local contact', [v['f-lc'], v['f-lcp']]], ['Work emergency contact', [v['f-wc'], v['f-wcp']]], ['Meeting place near home', [v['f-m1']]], ['Meeting place outside neighborhood', [v['f-m2']]]]
       .map(function (r) { return [r[0], r[1].filter(Boolean).join(' · ')]; }).filter(function (r) { return r[1]; });
     var text = 'EMERGENCY CONTACTS' + (v['f-name'] ? '\n' + v['f-name'] : '') + '\n' + rows.map(function (r) { return r[0] + ': ' + r[1]; }).join('\n') + '\nEmergency: 911\nCrisis: 988\nPoison Help: 1-800-222-1222';
@@ -253,8 +412,9 @@
     if ($('#f-keep').checked) store.set('p365-sheet', JSON.stringify(v)); else store.del('p365-sheet');
   }
   function initSheet() {
+    if (!$('#sheet-form')) return;
     var saved = null; try { saved = JSON.parse(store.get('p365-sheet') || 'null'); } catch (e) {}
-    if (saved) { FIELDS.forEach(function (f) { if (saved[f[0]]) $('#' + f[0]).value = saved[f[0]]; }); $('#f-keep').checked = true; }
+    if (saved) { FIELDS.forEach(function (f) { if (saved[f]) $('#' + f).value = saved[f]; }); $('#f-keep').checked = true; }
     $('#sheet-form').addEventListener('input', renderSheet);
     $('#sheet-form').addEventListener('change', renderSheet);
     $('#sheet-form').addEventListener('submit', function (e) { e.preventDefault(); });
@@ -262,48 +422,216 @@
     renderSheet();
   }
   function renderHazards() {
-    var box = $('#hz');
+    var box = $('#hz'); if (!box) return;
     box.innerHTML = C.hazards.map(function (h) {
-      return '<details class="hz" data-q="' + esc((h.title + ' ' + h.sum + ' ' + h.links.map(function (l) { return l.t; }).join(' ')).toLowerCase()) + '"><summary><span class="k" aria-hidden="true">' + esc(h.k) + '</span>' + esc(h.title) + '</summary><div class="in"><p style="margin:0">' + esc(h.sum) + '</p><ul>' +
+      return '<details class="hz" id="hazard-' + esc(h.k.toLowerCase()) + '" data-q="' + esc((h.title + ' ' + h.sum + ' ' + h.links.map(function (l) { return l.t; }).join(' ')).toLowerCase()) + '"><summary><span class="k" aria-hidden="true">' + esc(h.k) + '</span>' + esc(h.title) + '</summary><div class="in"><p style="margin:0">' + esc(h.sum) + '</p><ul>' +
         h.links.map(function (l) { return '<li>' + srcLink(l) + '</li>'; }).join('') + '</ul></div></details>';
     }).join('') + '<p class="empty" id="hz-none" hidden>No category matches. Try a broader word, or browse <a href="https://www.ready.gov/" rel="noopener">Ready.gov</a>.</p>';
-    $('#hz-q').addEventListener('input', function (e) {
-      var q = e.target.value.trim().toLowerCase(), any = false;
-      $$('#hz .hz').forEach(function (d) { var m = !q || d.getAttribute('data-q').indexOf(q) > -1; d.hidden = !m; if (m) any = true; if (q && m) d.open = true; });
+    var q = $('#hz-q');
+    if (q) q.addEventListener('input', function (e) {
+      var v = e.target.value.trim().toLowerCase(), any = false;
+      $$('#hz .hz').forEach(function (d) { var m = !v || d.getAttribute('data-q').indexOf(v) > -1; d.hidden = !m; if (m) any = true; if (v && m) d.open = true; });
       $('#hz-none').hidden = any;
     });
   }
-  function renderRecover() { $('#rec').innerHTML = C.recover.map(function (l) { return '<li>' + srcLink(l) + '</li>'; }).join(''); }
+  function renderRecover() { var r = $('#rec'); if (r) r.innerHTML = C.recover.map(function (l) { return '<li>' + srcLink(l) + '</li>'; }).join(''); }
   function renderCalendar() {
-    var now = new Date().getMonth(), cal = $('#cal');
-    cal.innerHTML = C.calendar.map(function (m, i) { return '<button type="button" class="mo' + (i === now ? ' now' : '') + '" data-i="' + i + '" aria-pressed="false"><b>' + esc(m.m) + (i === now ? ' · this month' : '') + '</b><span>' + esc(m.theme) + '</span></button>'; }).join('');
+    var cal = $('#cal'); if (!cal) return;
+    var now = new Date().getMonth();
+    cal.innerHTML = C.calendar.map(function (m, i) { return '<button type="button" class="mo' + (i === now ? ' now' : '') + '" data-i="' + i + '" id="calendar-' + m.m.toLowerCase() + '" aria-pressed="false"><b>' + esc(m.m) + (i === now ? ' · this month' : '') + '</b><span>' + esc(m.theme) + '</span></button>'; }).join('');
     function show(i) {
       var m = C.calendar[i];
       $$('#cal .mo').forEach(function (b) { b.setAttribute('aria-pressed', +b.getAttribute('data-i') === i ? 'true' : 'false'); });
       $('#mo-detail').innerHTML = '<h3>' + esc(m.m) + ': ' + esc(m.theme) + '</h3><p style="margin:0 0 6px"><b>This month, try to:</b></p><ul style="margin:0 0 8px;padding-left:18px">' + m.actions.map(function (a) { return '<li>' + esc(a) + '</li>'; }).join('') + '</ul><p class="src" style="margin:0">Official resources: ' + m.links.map(srcLink).join(' · ') + '</p>';
     }
     $$('#cal .mo').forEach(function (b) { b.addEventListener('click', function () { show(+b.getAttribute('data-i')); }); });
-    show(now);
+    var hm = /^#calendar-(\w+)/.exec(location.hash), start = now;
+    if (hm) C.calendar.forEach(function (m, i) { if (m.m.toLowerCase() === hm[1]) start = i; });
+    show(start);
   }
   function renderAbout() {
+    if (!$('#verified')) return;
     $('#verified').textContent = longDate(C.verified);
     $('#reviewby').textContent = longDate(C.reviewBy);
-    fetch('_links.json', { cache: 'no-cache' }).then(function (r) { if (!r.ok) throw 0; return r.json(); }).then(function (j) {
+    fetch(BASE + '_links.json', { cache: 'no-cache' }).then(function (r) { if (!r.ok) throw 0; return r.json(); }).then(function (j) {
       $('#linkcheck').textContent = 'Last check: ' + fmtDate(j.checked.replace('Z', ':00Z')) + ' — ' + j.ok + ' of ' + j.total + ' links working' + (j.blocked ? ', ' + j.blocked + ' could not be checked automatically' : '') + (j.broken ? ', ' + j.broken + ' broken and being fixed' : '') + '.';
     }).catch(function () {});
   }
 
-  /* ---------- tabs & print ---------- */
+  /* ---------- dashboard: tiles and 365 Days of Preparedness ---------- */
+  function renderDashboard() {
+    var t;
+    if ((t = $('[data-tile="prepare"]'))) {
+      var saved = {}; try { saved = JSON.parse(store.get('p365-kit') || '{}'); } catch (e) {}
+      var nb = Object.keys(saved).filter(function (k) { return /^b/.test(k); }).length;
+      t.textContent = nb ? 'Your kit: ' + nb + ' of ' + C.kit.basic.length + ' basic items ticked' : 'Start your emergency kit checklist';
+    }
+    if ((t = $('[data-tile="respond"]'))) t.textContent = C.cards.length + ' quick cards, ready to print';
+    if ((t = $('[data-tile="get-help"]'))) t.textContent = '911 and ' + (C.contacts.length - 1) + ' national help lines';
+    if ((t = $('[data-tile="recover"]'))) t.textContent = C.recover.length + ' official assistance and support resources';
+    if ((t = $('[data-tile="learn"]'))) t.textContent = C.hazards.length + ' hazard categories, A–K';
+    var mEl = $('[data-d365-month]');
+    if (mEl) {
+      var now = new Date().getMonth(), m = C.calendar[now];
+      mEl.textContent = m.m;
+      $('[data-d365-theme]').textContent = m.theme;
+      $('[data-d365-actions]').innerHTML = '<ul>' + m.actions.map(function (a) { return '<li>' + esc(a) + '</li>'; }).join('') + '</ul>';
+      $('[data-d365-links]').innerHTML = 'Official resources: ' + m.links.map(srcLink).join(' · ');
+      $('[data-d365-year]').innerHTML = C.calendar.map(function (x, i) {
+        return '<li' + (i === now ? ' class="now"' : '') + '><a href="' + BASE + 'prepare/#calendar-' + x.m.toLowerCase() + '"' + (i === now ? ' aria-current="date"' : '') + '><b>' + esc(x.m.slice(0, 3)) + '</b><span>' + esc(x.theme) + '</span></a></li>';
+      }).join('');
+    }
+  }
+
+  /* ---------- Respond: topic filters and direct links ---------- */
+  function initRespond() {
+    var grid = $('#qcards'); if (!grid || PAGE !== 'respond') return;
+    var nav = $('.subnav');
+    var all = document.createElement('a'); all.className = 'chip'; all.href = '#all'; all.setAttribute('data-sub', 'all'); all.textContent = 'All';
+    nav.insertBefore(all, nav.firstChild);
+    var cats = {}; C.nav.filter(function (n) { return n.id === 'respond'; })[0].subs.forEach(function (s) { cats[s.a] = s.t; });
+    function apply(scroll) {
+      var h = location.hash.slice(1), cat = cats[h] ? h : 'all', card = !cats[h] && h && document.getElementById(h);
+      $$('.qc-group', grid).forEach(function (g) { g.hidden = cat !== 'all' && g.getAttribute('data-group') !== cat; });
+      $$('.qc', grid).forEach(function (q) { q.hidden = cat !== 'all' && q.getAttribute('data-cat') !== cat; q.classList.remove('p-target'); });
+      $$('.subnav [data-sub]').forEach(function (a) { var on = a.getAttribute('data-sub') === cat; a.classList.toggle('on', on); if (on) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current'); });
+      var n = $$('.qc', grid).filter(function (q) { return !q.hidden; }).length;
+      $('[data-filter-note]').textContent = cat === 'all' ? 'Showing all ' + n + ' cards.' : 'Showing ' + cats[cat] + ': ' + n + ' card' + (n === 1 ? '' : 's') + '.';
+      $('[data-filter-empty]').hidden = n > 0;
+      if (card && card.classList.contains('qc')) { card.classList.add('p-target'); if (scroll) card.scrollIntoView({ block: 'start' }); }
+    }
+    $$('[data-sub]').forEach(function (a) {
+      a.addEventListener('click', function (e) {
+        e.preventDefault();
+        var s = a.getAttribute('data-sub');
+        history.replaceState(null, '', s === 'all' ? location.pathname : '#' + s);
+        apply(false);
+      });
+    });
+    window.addEventListener('hashchange', function () { apply(true); });
+    apply(true);
+  }
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest && e.target.closest('[data-copy-link]');
+    if (!b) return;
+    var url = location.origin + location.pathname + '#' + b.getAttribute('data-copy-link');
+    var done = function () { b.textContent = 'Link copied'; setTimeout(function () { b.textContent = 'Copy link'; }, 2000); };
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(url).then(done, function () { location.hash = b.getAttribute('data-copy-link'); });
+    else location.hash = b.getAttribute('data-copy-link');
+  });
+
+  /* ---------- universal search ---------- */
+  var KEYWORDS = {
+    cpr: 'cardiac arrest collapse collapsed unresponsive aed defibrillator chest compressions',
+    overdose: 'opioid opioids fentanyl heroin naloxone narcan drug drugs overdose unresponsive breathing',
+    stroke: 'fast face arm arms speech slurred numbness brain',
+    tornado: 'tornado twister funnel storm shelter warning watch wind',
+    flood: 'flood flooding flash water road rain hurricane',
+    active: 'active shooter attacker gunman armed intruder lockdown violence workplace violence run hide fight',
+    crisis: 'suicide suicidal crisis mental health distress 988 depression anxiety',
+    'call-911': '911 emergency call dispatcher text location ambulance police fire',
+    'heart-attack': 'heart attack chest pain pressure arm jaw shortness breath cardiac',
+    bleeding: 'bleeding blood wound tourniquet cut injury trauma stop the bleed',
+    choking: 'choking heimlich abdominal thrusts airway food',
+    seizure: 'seizure epilepsy convulsion fit',
+    anaphylaxis: 'allergy allergic anaphylaxis epipen epinephrine bee sting peanut swelling',
+    heat: 'heat stroke exhaustion hot temperature summer cramps',
+    hypothermia: 'hypothermia cold frostbite freezing shivering',
+    fire: 'fire smoke alarm burning escape',
+    'gas-leak': 'gas leak natural gas rotten egg smell pipeline',
+    'carbon-monoxide': 'carbon monoxide co alarm generator fumes headache',
+    chemical: 'chemical spill hazmat exposure toxic fumes decontamination',
+    lightning: 'lightning thunder thunderstorm storm',
+    hurricane: 'hurricane tropical storm surge wind evacuation',
+    earthquake: 'earthquake shaking drop cover hold aftershock',
+    'winter-storm': 'winter storm snow ice blizzard cold freezing',
+    'power-outage': 'power outage blackout electricity generator',
+    evacuation: 'evacuation evacuate leave route assembly',
+    'shelter-in-place': 'shelter in place stay inside indoors lockdown',
+    'suspicious-item': 'bomb threat suspicious package item unattended bag',
+    'workplace-violence': 'workplace violence threat harassment assault intimidation report',
+    'cyber-incident': 'cyber ransomware hack hacked breach phishing malware data'
+  };
+  var INDEX = [];
+  function secTitle(id) { var s = C.nav.filter(function (n) { return n.id === id; })[0]; return s ? s.title : ''; }
+  function buildIndex() {
+    INDEX = [];
+    var add = function (g, t, s, u, k) { INDEX.push({ g: g, t: t, s: s || '', u: u, k: (k || ''), hay: (t + ' ' + (s || '') + ' ' + (k || '')).toLowerCase() }); };
+    C.nav.forEach(function (n) {
+      add(n.title, n.title, n.desc, n.url, 'section');
+      n.subs.forEach(function (x) { if (!x.planned) add(n.title, x.t, n.title, n.url + '#' + x.a); });
+    });
+    C.cards.forEach(function (c) { add(secTitle('respond'), c.title, c.for, BASE + 'respond/#' + c.id, (KEYWORDS[c.id] || '') + ' ' + c.steps.join(' ')); });
+    C.contacts.forEach(function (c) { add(secTitle('get-help'), c.name + ' · ' + c.primary, c.note, BASE + 'get-help/#' + (c.id === '911' ? 'call-911' : c.id), 'call phone hotline help line number ' + c.primary); });
+    C.hazards.forEach(function (h) { add(secTitle('learn'), h.k + '. ' + h.title, h.sum, BASE + 'learn/#hazard-' + h.k.toLowerCase(), h.links.map(function (l) { return l.t; }).join(' ')); });
+    add(secTitle('prepare'), 'Emergency supply kit', 'Ready.gov basic disaster supplies kit checklist', BASE + 'prepare/#kit', C.kit.basic.concat(C.kit.extra).join(' ') + ' supplies');
+    C.checklists.forEach(function (cl) { add(secTitle('prepare'), cl.title, 'Checklist', BASE + 'prepare/#checklists', cl.items.join(' ') + ' plan'); });
+    add(secTitle('prepare'), 'Emergency contact sheet', 'Printable contact sheet with QR code', BASE + 'prepare/#contact-sheet', 'family contacts meeting place wallet card qr');
+    C.calendar.forEach(function (m) { add('365 Days of Preparedness', m.m + ': ' + m.theme, m.actions.join(' · '), BASE + 'prepare/#calendar-' + m.m.toLowerCase(), m.links.map(function (l) { return l.t; }).join(' ')); });
+    add(secTitle('recover'), 'Disaster assistance', 'Apply for help, loans and support after a disaster', BASE + 'recover/#assistance', C.recover.map(function (l) { return l.t; }).join(' ') + ' fema sba aid recovery');
+    add(secTitle('local'), 'Alert Center', 'Live National Weather Service alerts for your area', BASE + 'local/#alerts', 'weather alerts warnings watches nws');
+    add(secTitle('learn'), 'About Prepared365 and its sources', 'How information is verified and kept up to date', BASE + 'learn/#about', 'sources verified accuracy report correction');
+  }
+  function search(q) {
+    var toks = q.toLowerCase().replace(/[^\w\s-]/g, ' ').split(/\s+/).filter(Boolean);
+    if (!toks.length) return [];
+    return INDEX.map(function (e) {
+      var tl = e.t.toLowerCase(), kl = e.k.toLowerCase(), score = 0;
+      for (var i = 0; i < toks.length; i++) {
+        var re = new RegExp('(^|[^a-z0-9])' + toks[i].replace(/[-]/g, '\\-'));
+        if (!re.test(e.hay)) return null;
+        score += re.test(tl) ? 3 : (re.test(kl) ? 2 : 1);
+      }
+      if (e.k === 'section') score += 1;
+      return { e: e, score: score };
+    }).filter(Boolean).sort(function (a, b) { return b.score - a.score; }).slice(0, 10).map(function (r) { return r.e; });
+  }
+  function bindSearch(box) {
+    var input = $('.p-search-in', box), out = $('.p-search-out', box);
+    var run = function () {
+      var q = input.value.trim();
+      if (!q) { out.innerHTML = ''; return; }
+      if (!INDEX.length) { out.innerHTML = '<p class="sr-none">Loading…</p>'; return; }
+      var res = search(q);
+      if (!res.length) {
+        out.innerHTML = '<p class="sr-none"><b>No matches for “' + esc(q) + '”.</b> Try another word, or choose a topic below. In an emergency, call 911.</p>';
+        return;
+      }
+      var groups = {}, order = [];
+      res.forEach(function (r) { if (!groups[r.g]) { groups[r.g] = []; order.push(r.g); } groups[r.g].push(r); });
+      out.innerHTML = '<p class="sr-count">' + res.length + ' result' + (res.length === 1 ? '' : 's') + '</p>' + order.map(function (g) {
+        return '<p class="sr-group">' + esc(g) + '</p>' + groups[g].map(function (r) {
+          return '<a class="sr-item" href="' + esc(r.u) + '"><b>' + esc(r.t) + '</b><span>' + esc(r.s.length > 120 ? r.s.slice(0, 117) + '…' : r.s) + '</span></a>';
+        }).join('');
+      }).join('');
+    };
+    input.addEventListener('input', run);
+    input.addEventListener('keydown', function (e) {
+      if (e.key === 'Enter') { var first = $('.sr-item', out); if (first) { e.preventDefault(); first.click(); } }
+      if (e.key === 'ArrowDown') { var f = $('.sr-item', out); if (f) { e.preventDefault(); f.focus(); } }
+    });
+    out.addEventListener('keydown', function (e) {
+      var items = $$('.sr-item', out), i = items.indexOf(document.activeElement);
+      if (e.key === 'ArrowDown' && i < items.length - 1) { e.preventDefault(); items[i + 1].focus(); }
+      if (e.key === 'ArrowUp') { e.preventDefault(); (i > 0 ? items[i - 1] : input).focus(); }
+    });
+    box._run = run;
+  }
+  var searchBoxes = $$('[data-search]');
+  searchBoxes.forEach(bindSearch);
+
+  /* ---------- Prepare tools: tabs ---------- */
   var tabs = $$('[role="tab"]');
   tabs.forEach(function (t) {
     t.addEventListener('click', function () {
-      tabs.forEach(function (x) { var on = x === t; x.setAttribute("aria-selected", on); $('#' + x.getAttribute('aria-controls')).hidden = !on; });
+      tabs.forEach(function (x) { var on = x === t; x.setAttribute('aria-selected', on); $('#' + x.getAttribute('aria-controls')).hidden = !on; });
     });
     t.addEventListener('keydown', function (e) {
       var i = tabs.indexOf(t), n = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
       if (n) { var nx = tabs[(i + n + tabs.length) % tabs.length]; nx.focus(); nx.click(); }
     });
   });
+
   /* ---------- print component ----------
      Any button with data-p365-print prints one card, isolated from the page.
      Target: the selector in data-p365-print, or else the closest [data-print-card].
@@ -316,7 +644,6 @@
       box = null;
     }
     function freeze(src, dst) {
-      // carry live form state into the copy as static, printable marks
       var si = src.querySelectorAll('input,textarea,select'), di = dst.querySelectorAll('input,textarea,select');
       for (var k = 0; k < di.length; k++) {
         var s = si[k], d = di[k], rep;
@@ -342,7 +669,7 @@
       [copy].concat(Array.prototype.slice.call(copy.querySelectorAll('[id],[for],[aria-controls],[aria-labelledby]'))).forEach(function (n) {
         n.removeAttribute('id'); n.removeAttribute('for'); n.removeAttribute('aria-controls'); n.removeAttribute('aria-labelledby');
       });
-      copy.removeAttribute('hidden');
+      copy.removeAttribute('hidden'); copy.classList.remove('p-target');
       var today = new Date().toLocaleDateString(undefined, { year: 'numeric', month: 'long', day: 'numeric' });
       box = document.createElement('div');
       box.id = 'p365-print';
@@ -368,21 +695,30 @@
   })();
   window.P365Print = P365Print;
 
-  /* ---------- section highlight ---------- */
-  if ('IntersectionObserver' in window) {
-    var links = $$('.secnav a');
-    var io = new IntersectionObserver(function (es) {
-      es.forEach(function (e) { if (e.isIntersecting) links.forEach(function (a) { a.classList.toggle('on', a.getAttribute('href') === '#' + e.target.id); }); });
-    }, { rootMargin: '-40% 0px -55% 0px' });
-    $$('section.blk').forEach(function (s) { io.observe(s); });
+  /* ---------- direct links: open the right tab or section, then scroll ---------- */
+  var TAB_FOR = { kit: 't-kit', checklists: 't-plan', 'contact-sheet': 't-sheet' };
+  function goToHash() {
+    var h = location.hash.slice(1); if (!h) return;
+    $$('.subnav [href]').forEach(function (a) { a.classList.toggle('on', a.getAttribute('href') === '#' + h); });
+    var el;
+    if (TAB_FOR[h] && $('#' + TAB_FOR[h])) { $('#' + TAB_FOR[h]).click(); el = $('#tools'); }
+    else el = document.getElementById(h);
+    if (!el) return;
+    for (var d = el; d; d = d.parentElement) if (d.tagName === 'DETAILS') d.open = true;
+    if (/^calendar-/.test(h) && el.tagName === 'BUTTON') el.click();
+    el.scrollIntoView({ block: 'start' });
   }
 
   /* ---------- boot ---------- */
-  fetch('content.json', { cache: 'no-cache' }).then(function (r) { return r.json(); }).then(function (j) {
+  locChanged();
+  fetch(BASE + 'content.json', { cache: 'no-cache' }).then(function (r) { return r.json(); }).then(function (j) {
     C = j;
     renderContacts(); renderCards(); renderKit(); renderChecklists(); initSheet(); renderHazards(); renderRecover(); renderCalendar(); renderAbout();
+    renderDashboard(); initRespond(); buildIndex();
+    searchBoxes.forEach(function (b) { if (b._run) b._run(); });
+    if (PAGE !== 'respond') { goToHash(); window.addEventListener('hashchange', goToHash); }
   }).catch(function () {
-    $('#contacts').innerHTML = '<div class="empty"><strong>This section could not load.</strong>In an emergency call 911. Crisis: call or text 988. Poison Help: 1-800-222-1222.</div>';
+    var c = $('#contacts') || $('#qcards');
+    if (c) c.innerHTML = '<div class="empty"><strong>This section could not load.</strong>In an emergency call 911. Crisis: call or text 988. Poison Help: 1-800-222-1222.</div>';
   });
-  if (loc.state) { loc.label = stateName[loc.state]; loadAlerts(); }
 })();
