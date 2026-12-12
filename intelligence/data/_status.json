@@ -1,8 +1,8 @@
 {
- "run_at": "2026-12-12T15:59:48Z",
+ "run_at": "2026-12-12T16:06:43Z",
  "log": [
   "--- fema",
-  "[FAILED] fema: Expecting value: line 1 column 1 (char 0)",
+  "[ok] fema",
   "--- kev",
   "[ok] kev",
   "--- federal_register",
@@ -12,6 +12,7 @@
   "  BLS note: Unable to get Catalog Data for series JTS000000000000000JOR",
   "[ok] workforce",
   "--- cfoi",
+  "  CFOI event rows mentioning violence or top-level 1: [('11XXXX', 'Homicides (Violent acts by other person)', '2'), ('12XXXX', 'Suicides (Intentional self-harm)', '2'), ('1XXXXX', 'VIOLENT ACTS', '1')]",
   "  CFOI violence event code: None | event sample: [('0000XX', 'All events and exposures'), ('111XXX', 'Shooting by other person'), ('112XXX', 'Stabbing, cutting, slashing by other person'), ('113XXX', 'Strangulation, asphyxiation by other person'), ('1141XX', 'Hitting, kicking, beating by other person while providing protective services'), ('1142XX', 'Hitting, kicking, beating by other person while providing medical or custodial care')]",
   "[ok] cfoi",
   "--- soii",
@@ -25,17 +26,17 @@
  "sources": {
   "fema": {
    "title": "FEMA disaster declarations",
-   "ok": false,
-   "refreshed_at": "2026-12-12T15:54:18Z",
-   "last_attempt": "2026-12-12T15:59:48Z",
-   "error": "Expecting value: line 1 column 1 (char 0)",
+   "ok": true,
+   "refreshed_at": "2026-12-12T16:06:43Z",
+   "last_attempt": "2026-12-12T16:06:43Z",
+   "error": null,
    "reporting_period": "Declarations dated 2011-01-26 to 2026-12-02"
   },
   "kev": {
    "title": "Known Exploited Vulnerabilities",
    "ok": true,
-   "refreshed_at": "2026-12-12T15:59:48Z",
-   "last_attempt": "2026-12-12T15:59:48Z",
+   "refreshed_at": "2026-12-12T16:06:43Z",
+   "last_attempt": "2026-12-12T16:06:43Z",
    "error": null,
    "reporting_period": "Catalog version 2026.12.11, released 2026-12-11"
   },
