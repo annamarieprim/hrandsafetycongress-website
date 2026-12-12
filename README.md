@@ -19,13 +19,13 @@ uses no cookies. To turn it on, paste a Cloudflare Web Analytics token into `CF_
 GitHub Pages ignores `_redirects`, so the old addresses (`/sponsortiers`, `/terms`,
 `/privacy`, `/registration`, ...) each have a small forwarding page in their own folder.
 
-## Workplace Intelligence Center (`/intelligence/`)
+## The Safety Pulse™ (`/the-safety-pulse/`)
 
-- Page: `intelligence/index.html`, `intel.css`, `intel.js`, `us-states.json` (map shapes).
-  Not linked from the site menu yet.
-- Data: `intelligence/data/*.json`, refreshed daily by `.github/workflows/intelligence-data.yml`
-  running `scripts/intel/fetch.py` (Python standard library only). Run it any time from
-  GitHub → Actions → "Workplace Intelligence data refresh" → Run workflow.
+- Page: `the-safety-pulse/index.html`, `intel.css`, `intel.js`, `us-states.json` (map shapes).
+  Not linked from the site menu yet. The old address /intelligence/ forwards here.
+- Data: `the-safety-pulse/data/*.json`, refreshed daily by `.github/workflows/safety-pulse-data.yml`
+  running `scripts/safety-pulse/fetch.py` (Python standard library only). Run it any time from
+  GitHub → Actions → "The Safety Pulse data refresh" → Run workflow.
 - Every file carries its source, reporting period, finality, last successful refresh and last
   attempt. A failed source keeps its last good data and is flagged on the page.
 - Live weather alerts are fetched by the visitor's browser from api.weather.gov.

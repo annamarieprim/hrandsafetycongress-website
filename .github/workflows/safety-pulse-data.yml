@@ -1,4 +1,4 @@
-name: Workplace Intelligence data refresh
+name: The Safety Pulse data refresh
 
 on:
   schedule:
@@ -7,14 +7,14 @@ on:
   push:
     branches: [main]
     paths:
-      - 'scripts/intel/**'
-      - '.github/workflows/intelligence-data.yml'
+      - 'scripts/safety-pulse/**'
+      - '.github/workflows/safety-pulse-data.yml'
 
 permissions:
   contents: write
 
 concurrency:
-  group: intelligence-data
+  group: safety-pulse-data
   cancel-in-progress: false
 
 jobs:
@@ -29,12 +29,12 @@ jobs:
       - name: Download and check public data
         env:
           BLS_API_KEY: ${{ secrets.BLS_API_KEY }}   # optional; never written to the site
-        run: python scripts/intel/fetch.py
+        run: python scripts/safety-pulse/fetch.py
       - name: Save refreshed data
         run: |
           git config user.name "hrsc-data-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add intelligence/data
+          git add the-safety-pulse/data
           if git diff --cached --quiet; then echo "No changes"; exit 0; fi
-          git commit -m "Workplace Intelligence: data refresh $(date -u +%Y-%m-%dT%H:%MZ)"
+          git commit -m "The Safety Pulse: data refresh $(date -u +%Y-%m-%dT%H:%MZ)"
           for i in 1 2 3; do git pull --rebase -q origin main && git push -q origin HEAD:main && break; sleep 5; done

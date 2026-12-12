@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""HR + Safety Congress Workplace Intelligence Center: data refresh.
+"""The Safety Pulse(TM), powered by HR + Safety Congress(TM): data refresh.
 
 Downloads published statistics from official public sources and writes one JSON file per
-source to intelligence/data/. Rules (see /intelligence/ "About the data"):
+source to the-safety-pulse/data/. Rules (see /the-safety-pulse/ "About the data"):
   * Only values returned by the source are written. Nothing is estimated or invented.
   * Every file records source, links, reporting period, finality and refresh times.
   * If a source fails, the previous good file is kept and its original refresh time is kept.
@@ -13,8 +13,8 @@ import csv, gzip, io, json, os, re, sys, time, traceback, urllib.parse, urllib.r
 from datetime import datetime, timezone, timedelta
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-OUT = os.path.join(ROOT, 'intelligence', 'data')
-UA = 'HRSC-WorkplaceIntelligence/1.0 (+https://hrandsafetycongress.com; info@hrandsafetycongress.com)'
+OUT = os.path.join(ROOT, 'the-safety-pulse', 'data')
+UA = 'HRSC-SafetyPulse/1.0 (+https://hrandsafetycongress.com; info@hrandsafetycongress.com)'
 NOW = datetime.now(timezone.utc)
 STAMP = NOW.strftime('%Y-%m-%dT%H:%M:%SZ')
 BLS_KEY = os.environ.get('BLS_API_KEY', '').strip()

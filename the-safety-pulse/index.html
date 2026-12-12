@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Safety Pulse™ | Workplace Safety &amp; Risk Intelligence Dashboard | HR + Safety Congress™</title>
+<meta name="description" content="The Safety Pulse™, powered by HR + Safety Congress™: keeping a pulse on workplace safety, health, risk and preparedness with live weather alerts and official U.S. data from BLS, CDC, FEMA, CISA and the Federal Register.">
+<link rel="canonical" href="https://hrandsafetycongress.com/the-safety-pulse/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="HR + Safety Congress™">
+<meta property="og:title" content="The Safety Pulse™ | Workplace Safety &amp; Risk Intelligence Dashboard">
+<meta property="og:description" content="Keeping a Pulse on Workplace Safety, Health, Risk &amp; Preparedness. Powered by HR + Safety Congress™.">
+<meta property="og:url" content="https://hrandsafetycongress.com/the-safety-pulse/">
+<meta property="og:image" content="https://hrandsafetycongress.com/the-safety-pulse/og-the-safety-pulse.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The Safety Pulse™, Workplace Safety &amp; Risk Intelligence Dashboard, powered by HR + Safety Congress™">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="The Safety Pulse™ | Workplace Safety &amp; Risk Intelligence Dashboard">
+<meta name="twitter:description" content="Keeping a Pulse on Workplace Safety, Health, Risk &amp; Preparedness. Powered by HR + Safety Congress™.">
+<meta name="twitter:image" content="https://hrandsafetycongress.com/the-safety-pulse/og-the-safety-pulse.png">
+<meta name="robots" content="noindex">
+<link rel="icon" type="image/png" href="/assets/hrsc-logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://api.weather.gov">
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+<script>try{var t=localStorage.getItem('ic-theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+<link rel="stylesheet" href="intel.css">
+<script defer src="intel.js"></script>
+<script defer src="/assets/analytics.js"></script>
+</head>
+<body>
+<a class="hsc-skip" href="#main">Skip to main content</a>
+
+<header class="ic-site">
+<div class="wrap">
+<a class="ic-brand" href="/"><img src="/assets/hrsc-logo.png" alt="HR + Safety Congress logo" width="60" height="60"><b>HR <span class="plus">+</span> Safety Congress<sup class="tm">TM</sup></b></a>
+<nav aria-label="Site"><a href="/">Home</a><a href="/renew/">RENEW.</a><a href="/subscribe/">Subscribe</a></nav>
+</div>
+</header>
+
+<nav class="ic-crumbs" aria-label="Breadcrumb"><div class="wrap"><ol><li><a href="/">Home</a></li><li aria-current="page">The Safety Pulse<sup class="tm">TM</sup></li></ol></div></nav>
+
+<section class="ic-hero" aria-labelledby="ic-title">
+
+<div class="wrap">
+<p class="ic-eyebrow">Powered by HR <span class="plus">+</span> Safety Congress<sup class="tm">TM</sup></p>
+<h1 id="ic-title">The Safety Pulse<sup class="tm">TM</sup></h1>
+<p class="ic-sub">Workplace Safety &amp; Risk Intelligence Dashboard</p>
+<p class="ic-tag">Keeping a Pulse on Workplace Safety, Health, Risk &amp; Preparedness.</p>
+<div class="ic-status" aria-live="polite">
+<span class="ic-pill" id="st-live"><span class="ic-dot"></span>Connecting to live alerts…</span>
+<span class="ic-pill" id="st-data"><span class="ic-dot"></span>Loading published data…</span>
+<a class="ic-pill" href="#about" style="text-decoration:none">How we source the data →</a>
+</div>
+<div class="ic-tools">
+<button class="ic-btn" type="button" id="theme" aria-pressed="false"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 3a9 9 0 1 0 9 9 7 7 0 0 1-9-9z"/></svg><span>Dark mode</span></button>
+<button class="ic-btn" type="button" id="pulse-toggle" aria-pressed="false" title="Pause or play the header animation">Pause animation</button>
+<button class="ic-btn" type="button" id="print"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6 2h12v6H6zM4 9h16a2 2 0 0 1 2 2v6h-4v5H6v-5H2v-6a2 2 0 0 1 2-2zm4 8v3h8v-3z"/></svg>Briefing PDF</button>
+</div>
+</div>
+<div class="ic-pulse" aria-hidden="true">
+<svg viewBox="0 0 1200 170" preserveAspectRatio="xMidYMid meet" focusable="false">
+<defs>
+<linearGradient id="sp-fade" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stop-color="#FFFFFF" stop-opacity="0"/><stop offset=".1" stop-color="#FFFFFF" stop-opacity=".26"/><stop offset=".9" stop-color="#FFFFFF" stop-opacity=".26"/><stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/></linearGradient>
+<linearGradient id="sp-ghost" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stop-color="#8FA3E6" stop-opacity="0"/><stop offset=".5" stop-color="#8FA3E6" stop-opacity=".18"/><stop offset="1" stop-color="#8FA3E6" stop-opacity="0"/></linearGradient>
+<filter id="sp-glow" x="-10%" y="-60%" width="120%" height="220%"><feGaussianBlur stdDeviation="3" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+</defs>
+<path class="sp-ghost" d="M0 130.2 L4 129.9 L8 129.5 L12 129.1 L16 128.6 L20 128.2 L24 128.0 L28 127.8 L32 127.8 L36 127.9 L40 128.0 L44 128.1 L48 128.2 L52 128.1 L56 127.9 L60 127.5 L64 127.1 L68 126.6 L72 126.2 L76 125.9 L80 125.8 L84 125.8 L88 126.1 L92 126.6 L96 127.2 L100 127.8 L104 128.5 L108 129.0 L112 129.4 L116 129.7 L120 129.7 L124 129.6 L128 129.3 L132 129.0 L136 128.7 L140 128.5 L144 128.5 L148 128.6 L152 128.9 L156 129.5 L160 130.3 L164 131.2 L168 132.0 L172 132.3 L176 131.7 L180 129.6 L184 125.6 L188 120.1 L192 113.6 L196 107.4 L200 103.0 L204 101.4 L208 103.1 L212 107.6 L216 113.8 L220 120.3 L224 125.9 L228 129.7 L232 131.8 L236 132.3 L240 131.9 L244 131.0 L248 130.1 L252 129.3 L256 128.8 L260 128.5 L264 128.5 L268 128.6 L272 128.9 L276 129.2 L280 129.5 L284 129.7 L288 129.8 L292 129.7 L296 129.3 L300 128.8 L304 128.2 L308 127.6 L312 126.9 L316 126.4 L320 126.0 L324 125.8 L328 125.9 L332 126.1 L336 126.4 L340 126.9 L344 127.3 L348 127.7 L352 128.0 L356 128.3 L360 128.5 L364 128.8 L368 129.3 L372 129.9 L376 130.4 L380 130.6 L384 130.1 L388 128.4 L392 125.4 L396 121.3 L400 116.8 L404 113.0 L408 110.8 L412 110.7 L416 112.9 L420 116.6 L424 121.0 L428 124.9 L432 127.7 L436 129.2 L440 129.5 L444 129.2 L448 128.5 L452 127.9 L456 127.6 L460 127.4 L464 127.5 L468 127.5 L472 127.6 L476 127.5 L480 127.4 L484 127.2 L488 127.0 L492 126.9 L496 126.9 L500 127.0 L504 127.3 L508 127.8 L512 128.3 L516 128.9 L520 129.5 L524 130.0 L528 130.3 L532 130.4 L536 130.3 L540 129.9 L544 129.5 L548 128.9 L552 128.4 L556 127.9 L560 127.5 L564 127.3 L568 127.2 L572 127.2 L576 127.4 L580 127.5 L584 127.6 L588 127.7 L592 127.6 L596 127.5 L600 127.4 L604 127.5 L608 127.8 L612 128.5 L616 129.6 L620 130.6 L624 131.1 L628 130.3 L632 127.6 L636 122.7 L640 116.0 L644 108.7 L648 102.4 L652 98.7 L656 98.7 L660 102.4 L664 108.8 L668 116.3 L672 123.2 L676 128.4 L680 131.5 L684 132.6 L688 132.4 L692 131.5 L696 130.6 L700 129.7 L704 129.1 L708 128.6 L712 128.2 L716 127.7 L720 127.3 L724 126.8 L728 126.3 L732 125.9 L736 125.7 L740 125.7 L744 125.9 L748 126.3 L752 126.9 L756 127.5 L760 128.2 L764 128.8 L768 129.2 L772 129.4 L776 129.5 L780 129.4 L784 129.2 L788 129.0 L792 128.7 L796 128.6 L800 128.5 L804 128.5 L808 128.6 L812 128.8 L816 129.0 L820 129.2 L824 129.2 L828 129.2 L832 129.0 L836 128.9 L840 128.8 L844 128.8 L848 128.9 L852 129.1 L856 128.9 L860 127.9 L864 125.7 L868 122.2 L872 117.5 L876 112.6 L880 108.6 L884 106.4 L888 106.7 L892 109.7 L896 114.4 L900 119.8 L904 124.7 L908 128.4 L912 130.6 L916 131.4 L920 131.4 L924 130.9 L928 130.5 L932 130.2 L936 130.1 L940 130.0 L944 130.0 L948 129.9 L952 129.6 L956 129.1 L960 128.5 L964 127.9 L968 127.2 L972 126.6 L976 126.2 L980 126.0 L984 125.9 L988 126.1 L992 126.4 L996 126.8 L1000 127.2 L1004 127.5 L1008 127.8 L1012 127.9 L1016 127.9 L1020 127.8 L1024 127.7 L1028 127.6 L1032 127.7 L1036 128.0 L1040 128.6 L1044 129.6 L1048 130.9 L1052 132.3 L1056 133.3 L1060 133.4 L1064 131.8 L1068 128.3 L1072 123.0 L1076 116.4 L1080 109.9 L1084 104.9 L1088 102.7 L1092 103.7 L1096 107.6 L1100 113.3 L1104 119.4 L1108 124.6 L1112 128.4 L1116 130.3 L1120 130.9 L1124 130.6 L1128 129.8 L1132 128.9 L1136 128.1 L1140 127.5 L1144 127.1 L1148 126.8 L1152 126.7 L1156 126.8 L1160 127.0 L1164 127.5 L1168 128.1 L1172 128.7 L1176 129.3 L1180 129.8 L1184 130.2 L1188 130.4 L1192 130.3 L1196 130.0 L1200 129.6"/>
+<path class="sp-ghost sp-ghost2" d="M0 105.9 L4 105.6 L8 105.5 L12 105.5 L16 105.6 L20 105.7 L24 105.8 L28 105.9 L32 105.8 L36 105.6 L40 105.4 L44 105.1 L48 104.8 L52 104.5 L56 104.4 L60 104.3 L64 104.5 L68 104.8 L72 105.3 L76 105.8 L80 106.4 L84 106.9 L88 107.3 L92 107.6 L96 107.7 L100 107.6 L104 107.4 L108 107.1 L112 106.8 L116 106.5 L120 106.3 L124 106.2 L128 106.1 L132 106.2 L136 106.3 L140 106.4 L144 106.5 L148 106.6 L152 106.6 L156 106.5 L160 106.6 L164 106.6 L168 106.7 L172 106.6 L176 106.2 L180 105.0 L184 102.9 L188 100.0 L192 96.6 L196 93.4 L200 91.3 L204 90.9 L208 92.2 L212 95.2 L216 98.9 L220 102.7 L224 105.8 L228 107.8 L232 108.6 L236 108.7 L240 108.3 L244 107.8 L248 107.4 L252 107.2 L256 107.2 L260 107.2 L264 107.2 L268 107.2 L272 107.0 L276 106.7 L280 106.2 L284 105.7 L288 105.2 L292 104.7 L296 104.3 L300 104.1 L304 104.1 L308 104.2 L312 104.5 L316 104.9 L320 105.3 L324 105.7 L328 106.1 L332 106.3 L336 106.4 L340 106.4 L344 106.3 L348 106.2 L352 106.2 L356 106.2 L360 106.4 L364 106.8 L368 107.5 L372 108.2 L376 108.9 L380 109.3 L384 109.0 L388 107.7 L392 105.4 L396 102.2 L400 98.6 L404 95.5 L408 93.4 L412 92.8 L416 93.9 L420 96.3 L424 99.3 L428 102.2 L432 104.6 L436 106.2 L440 107.0 L444 107.2 L448 107.0 L452 106.7 L456 106.3 L460 106.0 L464 105.7 L468 105.5 L472 105.4 L476 105.4 L480 105.6 L484 105.8 L488 106.2 L492 106.7 L496 107.1 L500 107.5 L504 107.8 L508 108.0 L512 107.9 L516 107.7 L520 107.4 L524 106.9 L528 106.4 L532 105.9 L536 105.4 L540 105.2 L544 105.0 L548 105.0 L552 105.1 L556 105.2 L560 105.4 L564 105.5 L568 105.6 L572 105.6 L576 105.5 L580 105.3 L584 105.0 L588 104.9 L592 104.8 L596 104.8 L600 105.1 L604 105.7 L608 106.5 L612 107.6 L616 108.9 L620 110.0 L624 110.5 L628 110.0 L632 107.9 L636 104.3 L640 99.3 L644 94.0 L648 89.3 L652 86.4 L656 86.1 L660 88.3 L664 92.5 L668 97.5 L672 102.2 L676 105.9 L680 108.1 L684 108.9 L688 108.7 L692 107.9 L696 107.0 L700 106.0 L704 105.3 L708 104.7 L712 104.4 L716 104.2 L720 104.3 L724 104.6 L728 105.0 L732 105.5 L736 106.1 L740 106.6 L744 107.1 L748 107.4 L752 107.5 L756 107.5 L760 107.4 L764 107.1 L768 106.9 L772 106.6 L776 106.4 L780 106.3 L784 106.3 L788 106.3 L792 106.5 L796 106.6 L800 106.7 L804 106.7 L808 106.5 L812 106.3 L816 105.9 L820 105.4 L824 105.0 L828 104.6 L832 104.3 L836 104.3 L840 104.6 L844 105.2 L848 106.1 L852 106.9 L856 107.5 L860 107.5 L864 106.4 L868 104.3 L872 101.2 L876 97.8 L880 94.8 L884 92.9 L888 92.8 L892 94.4 L896 97.2 L900 100.7 L904 104.1 L908 106.8 L912 108.4 L916 109.2 L920 109.2 L924 108.8 L928 108.2 L932 107.5 L936 106.8 L940 106.1 L944 105.5 L948 104.9 L952 104.5 L956 104.2 L960 104.1 L964 104.2 L968 104.4 L972 104.8 L976 105.2 L980 105.5 L984 105.9 L988 106.1 L992 106.2 L996 106.2 L1000 106.2 L1004 106.1 L1008 106.0 L1012 105.9 L1016 106.0 L1020 106.2 L1024 106.5 L1028 106.8 L1032 107.3 L1036 107.7 L1040 108.2 L1044 108.7 L1048 109.2 L1052 109.5 L1056 109.4 L1060 108.7 L1064 107.0 L1068 104.2 L1072 100.5 L1076 96.2 L1080 92.2 L1084 89.4 L1088 88.6 L1092 89.8 L1096 92.8 L1100 96.9 L1104 101.0 L1108 104.4 L1112 106.7 L1116 107.7 L1120 107.8 L1124 107.3 L1128 106.7 L1132 106.2 L1136 105.9 L1140 105.9 L1144 106.1 L1148 106.5 L1152 107.0 L1156 107.4 L1160 107.8 L1164 108.0 L1168 108.0 L1172 107.8 L1176 107.5 L1180 107.1 L1184 106.6 L1188 106.1 L1192 105.7 L1196 105.4 L1200 105.2"/>
+<path class="sp-base" d="M0 118.0 L4 118.9 L8 119.7 L12 120.3 L16 120.6 L20 120.7 L24 120.5 L28 120.1 L32 119.6 L36 119.1 L40 118.7 L44 118.4 L48 118.2 L52 118.3 L56 118.4 L60 118.6 L64 118.7 L68 118.8 L72 118.7 L76 118.4 L80 117.9 L84 117.3 L88 116.5 L92 115.9 L96 115.3 L100 114.9 L104 114.9 L108 115.1 L112 115.5 L116 116.2 L120 117.0 L124 117.9 L128 118.6 L132 119.2 L136 119.6 L140 119.8 L144 119.8 L148 119.8 L152 119.9 L156 120.3 L160 121.2 L164 122.6 L168 124.2 L172 125.3 L176 125.0 L180 122.3 L184 116.4 L188 107.4 L192 96.5 L196 85.8 L200 77.6 L204 74.1 L208 76.0 L212 82.7 L216 92.4 L220 102.7 L224 111.5 L228 117.6 L232 121.0 L236 122.1 L240 121.9 L244 121.1 L248 120.2 L252 119.6 L256 119.2 L260 118.9 L264 118.7 L268 118.5 L272 118.3 L276 118.1 L280 118.1 L284 118.3 L288 118.6 L292 119.1 L296 119.6 L300 120.1 L304 120.5 L308 120.7 L312 120.7 L316 120.4 L320 119.9 L324 119.1 L328 118.2 L332 117.3 L336 116.5 L340 115.9 L344 115.5 L348 115.5 L352 115.7 L356 116.3 L360 117.2 L364 118.4 L368 119.9 L372 121.4 L376 122.6 L380 122.8 L384 121.2 L388 117.3 L392 110.9 L396 102.5 L400 93.7 L404 86.4 L408 82.5 L412 83.2 L416 88.3 L420 96.6 L424 106.1 L428 114.8 L432 121.2 L436 124.8 L440 125.7 L444 124.8 L448 123.0 L452 120.9 L456 119.1 L460 117.7 L464 116.9 L468 116.5 L472 116.4 L476 116.6 L480 116.9 L484 117.1 L488 117.3 L492 117.4 L496 117.3 L500 117.0 L504 116.7 L508 116.4 L512 116.1 L516 116.0 L520 116.1 L524 116.4 L528 117.0 L532 117.7 L536 118.6 L540 119.4 L544 120.2 L548 120.7 L552 121.0 L556 121.0 L560 120.8 L564 120.3 L568 119.7 L572 119.0 L576 118.4 L580 117.9 L584 117.6 L588 117.5 L592 117.6 L596 117.9 L600 118.4 L604 119.3 L608 120.5 L612 122.0 L616 123.7 L620 124.9 L624 124.8 L628 121.9 L632 115.5 L636 105.1 L640 91.7 L644 77.7 L648 66.0 L652 59.6 L656 60.5 L660 68.5 L664 81.5 L668 96.5 L672 110.2 L676 120.5 L680 126.4 L684 128.4 L688 127.6 L692 125.4 L696 123.0 L700 121.0 L704 119.7 L708 119.0 L712 118.8 L716 118.9 L720 119.0 L724 119.1 L728 119.0 L732 118.7 L736 118.2 L740 117.6 L744 116.8 L748 116.1 L752 115.4 L756 115.0 L760 114.8 L764 114.9 L768 115.3 L772 115.9 L776 116.7 L780 117.5 L784 118.3 L788 118.9 L792 119.3 L796 119.5 L800 119.5 L804 119.3 L808 119.1 L812 118.8 L816 118.6 L820 118.6 L824 118.8 L828 119.1 L832 119.7 L836 120.6 L840 121.7 L844 123.1 L848 124.4 L852 125.2 L856 124.9 L860 122.6 L864 117.6 L868 109.8 L872 99.8 L876 89.3 L880 80.5 L884 75.6 L888 75.8 L892 81.1 L896 90.2 L900 100.7 L904 110.5 L908 118.0 L912 122.4 L916 124.1 L920 123.8 L924 122.5 L928 120.9 L932 119.6 L936 118.8 L940 118.5 L944 118.6 L948 118.9 L952 119.5 L956 120.0 L960 120.5 L964 120.8 L968 120.9 L972 120.7 L976 120.2 L980 119.5 L984 118.6 L988 117.7 L992 116.9 L996 116.2 L1000 115.8 L1004 115.6 L1008 115.7 L1012 115.9 L1016 116.3 L1020 116.8 L1024 117.2 L1028 117.5 L1032 117.8 L1036 118.2 L1040 118.8 L1044 119.7 L1048 121.0 L1052 122.5 L1056 123.5 L1060 123.1 L1064 120.4 L1068 114.7 L1072 106.0 L1076 95.5 L1080 85.3 L1084 77.9 L1088 75.2 L1092 78.0 L1096 85.6 L1100 95.9 L1104 106.4 L1108 115.1 L1112 120.7 L1116 123.3 L1120 123.5 L1124 122.4 L1128 120.8 L1132 119.4 L1136 118.5 L1140 118.0 L1144 117.7 L1148 117.5 L1152 117.3 L1156 117.0 L1160 116.7 L1164 116.3 L1168 115.9 L1172 115.7 L1176 115.8 L1180 116.1 L1184 116.6 L1188 117.3 L1192 118.2 L1196 119.0 L1200 119.9"/>
+<path class="sp-beam" d="M0 118.0 L4 118.9 L8 119.7 L12 120.3 L16 120.6 L20 120.7 L24 120.5 L28 120.1 L32 119.6 L36 119.1 L40 118.7 L44 118.4 L48 118.2 L52 118.3 L56 118.4 L60 118.6 L64 118.7 L68 118.8 L72 118.7 L76 118.4 L80 117.9 L84 117.3 L88 116.5 L92 115.9 L96 115.3 L100 114.9 L104 114.9 L108 115.1 L112 115.5 L116 116.2 L120 117.0 L124 117.9 L128 118.6 L132 119.2 L136 119.6 L140 119.8 L144 119.8 L148 119.8 L152 119.9 L156 120.3 L160 121.2 L164 122.6 L168 124.2 L172 125.3 L176 125.0 L180 122.3 L184 116.4 L188 107.4 L192 96.5 L196 85.8 L200 77.6 L204 74.1 L208 76.0 L212 82.7 L216 92.4 L220 102.7 L224 111.5 L228 117.6 L232 121.0 L236 122.1 L240 121.9 L244 121.1 L248 120.2 L252 119.6 L256 119.2 L260 118.9 L264 118.7 L268 118.5 L272 118.3 L276 118.1 L280 118.1 L284 118.3 L288 118.6 L292 119.1 L296 119.6 L300 120.1 L304 120.5 L308 120.7 L312 120.7 L316 120.4 L320 119.9 L324 119.1 L328 118.2 L332 117.3 L336 116.5 L340 115.9 L344 115.5 L348 115.5 L352 115.7 L356 116.3 L360 117.2 L364 118.4 L368 119.9 L372 121.4 L376 122.6 L380 122.8 L384 121.2 L388 117.3 L392 110.9 L396 102.5 L400 93.7 L404 86.4 L408 82.5 L412 83.2 L416 88.3 L420 96.6 L424 106.1 L428 114.8 L432 121.2 L436 124.8 L440 125.7 L444 124.8 L448 123.0 L452 120.9 L456 119.1 L460 117.7 L464 116.9 L468 116.5 L472 116.4 L476 116.6 L480 116.9 L484 117.1 L488 117.3 L492 117.4 L496 117.3 L500 117.0 L504 116.7 L508 116.4 L512 116.1 L516 116.0 L520 116.1 L524 116.4 L528 117.0 L532 117.7 L536 118.6 L540 119.4 L544 120.2 L548 120.7 L552 121.0 L556 121.0 L560 120.8 L564 120.3 L568 119.7 L572 119.0 L576 118.4 L580 117.9 L584 117.6 L588 117.5 L592 117.6 L596 117.9 L600 118.4 L604 119.3 L608 120.5 L612 122.0 L616 123.7 L620 124.9 L624 124.8 L628 121.9 L632 115.5 L636 105.1 L640 91.7 L644 77.7 L648 66.0 L652 59.6 L656 60.5 L660 68.5 L664 81.5 L668 96.5 L672 110.2 L676 120.5 L680 126.4 L684 128.4 L688 127.6 L692 125.4 L696 123.0 L700 121.0 L704 119.7 L708 119.0 L712 118.8 L716 118.9 L720 119.0 L724 119.1 L728 119.0 L732 118.7 L736 118.2 L740 117.6 L744 116.8 L748 116.1 L752 115.4 L756 115.0 L760 114.8 L764 114.9 L768 115.3 L772 115.9 L776 116.7 L780 117.5 L784 118.3 L788 118.9 L792 119.3 L796 119.5 L800 119.5 L804 119.3 L808 119.1 L812 118.8 L816 118.6 L820 118.6 L824 118.8 L828 119.1 L832 119.7 L836 120.6 L840 121.7 L844 123.1 L848 124.4 L852 125.2 L856 124.9 L860 122.6 L864 117.6 L868 109.8 L872 99.8 L876 89.3 L880 80.5 L884 75.6 L888 75.8 L892 81.1 L896 90.2 L900 100.7 L904 110.5 L908 118.0 L912 122.4 L916 124.1 L920 123.8 L924 122.5 L928 120.9 L932 119.6 L936 118.8 L940 118.5 L944 118.6 L948 118.9 L952 119.5 L956 120.0 L960 120.5 L964 120.8 L968 120.9 L972 120.7 L976 120.2 L980 119.5 L984 118.6 L988 117.7 L992 116.9 L996 116.2 L1000 115.8 L1004 115.6 L1008 115.7 L1012 115.9 L1016 116.3 L1020 116.8 L1024 117.2 L1028 117.5 L1032 117.8 L1036 118.2 L1040 118.8 L1044 119.7 L1048 121.0 L1052 122.5 L1056 123.5 L1060 123.1 L1064 120.4 L1068 114.7 L1072 106.0 L1076 95.5 L1080 85.3 L1084 77.9 L1088 75.2 L1092 78.0 L1096 85.6 L1100 95.9 L1104 106.4 L1108 115.1 L1112 120.7 L1116 123.3 L1120 123.5 L1124 122.4 L1128 120.8 L1132 119.4 L1136 118.5 L1140 118.0 L1144 117.7 L1148 117.5 L1152 117.3 L1156 117.0 L1160 116.7 L1164 116.3 L1168 115.9 L1172 115.7 L1176 115.8 L1180 116.1 L1184 116.6 L1188 117.3 L1192 118.2 L1196 119.0 L1200 119.9" pathLength="1000" filter="url(#sp-glow)"/>
+<g class="sp-nodes">
+<g class="sp-node" style="--t:1.19s"><line x1="204" x2="204" y1="68" y2="52"/><circle cx="204" cy="74.0" r="4.5"/><text x="204" y="44">Workplace Safety</text></g>
+<g class="sp-node" style="--t:2.39s"><line x1="410" x2="410" y1="76" y2="60"/><circle cx="410" cy="82.0" r="4.5"/><text x="410" y="52">Workplace Violence</text></g>
+<g class="sp-node" style="--t:3.82s"><line x1="654" x2="654" y1="54" y2="38"/><circle cx="654" cy="60.0" r="4.5"/><text x="654" y="30">Mental Health</text></g>
+<g class="sp-node" style="--t:5.17s"><line x1="886" x2="886" y1="72" y2="56"/><circle cx="886" cy="78.0" r="4.5"/><text x="886" y="48">Organizational Risk</text></g>
+<g class="sp-node" style="--t:6.35s"><line x1="1088" x2="1088" y1="66" y2="50"/><circle cx="1088" cy="72.0" r="4.5"/><text x="1088" y="42">Preparedness</text></g>
+</g>
+</svg>
+</div>
+</section>
+
+<div class="ic-ticker" role="region" aria-label="The Safety Pulse™ live weather alert ticker">
+<div class="wrap">
+<span class="ic-live"><span class="ic-dot"></span>LIVE</span>
+<div class="ic-track" id="ticker"><ul><li>Checking the National Weather Service for extreme and severe alerts…</li></ul></div>
+<span class="ic-tick-note">Severe and extreme NWS alerts · updates every 5 min</span>
+<button class="ic-btn" type="button" id="tick-pause" aria-pressed="false">Pause</button>
+</div>
+</div>
+
+<div class="ic-bar" role="region" aria-label="Sections and filters">
+<div class="wrap">
+<nav class="ic-cats" aria-label="Dashboard sections">
+<a href="#overview">Overview</a><a href="#safety">Workplace Safety</a><a href="#violence">Workplace Violence</a><a href="#mental">Mental Health &amp; Wellbeing</a><a href="#risk">Organizational Risk</a><a href="#ep">Emergency Preparedness</a><a href="#cyber">Cybersecurity</a><a href="#workforce">Workforce</a><a href="#regulatory">Regulatory</a>
+</nav>
+<div class="ic-filters">
+<label for="f-state">State<select id="f-state"><option value="">All states (United States)</option></select></label>
+<label for="f-ind">Industry<select id="f-ind"><option>Loading…</option></select></label>
+</div>
+</div>
+</div>
+<p class="sr" id="live-region" aria-live="polite"></p>
+
+<main id="main" tabindex="-1" style="outline:none">
+
+<section class="ic-sec" id="overview" aria-labelledby="h-over">
+<div class="wrap">
+<div class="ic-h2"><h2 id="h-over">At a glance</h2><p>Live alerts update every 5 minutes. Every other figure is the latest published statistic, shown with its reporting period.</p></div>
+<div class="ic-kpis" id="kpis"></div>
+
+<div class="ic-mapgrid" style="margin-top:16px">
+<div class="ic-panel">
+<div class="ic-panel-h"><h3 id="map-h">United States</h3>
+<div class="ic-seg" role="group" aria-label="Map layer" id="layers">
+<button type="button" data-layer="nws" aria-pressed="true">Live alerts</button>
+<button type="button" data-layer="fema" aria-pressed="false">Disasters</button>
+<button type="button" data-layer="cfoi" aria-pressed="false">Work deaths</button>
+<button type="button" data-layer="overdose" aria-pressed="false">Overdose deaths</button>
+</div></div>
+<div class="ic-map" id="map"><div class="ic-tip" id="map-tip" aria-hidden="true"></div></div>
+<div class="ic-legend" id="legend"></div>
+<p class="ic-mapmeta" id="mapmeta"></p>
+<details style="border-top:1px solid var(--line)"><summary style="padding:11px 16px;font-weight:800;cursor:pointer">View the map as a table</summary><div class="ic-more" style="padding:0 16px 14px"><div id="maptable"></div><div class="ic-dl"><button class="ic-btn" type="button" id="dl-map">Download CSV</button></div></div></details>
+</div>
+<aside class="ic-panel ic-side" id="side" aria-label="Selected area summary"></aside>
+</div>
+</div>
+</section>
+
+<section class="ic-sec" id="safety" aria-labelledby="h-safety">
+<div class="wrap">
+<div class="ic-h2"><h2 id="h-safety"><span class="ic-ico" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2 4 5v6c0 5 3.4 9.7 8 11 4.6-1.3 8-6 8-11V5z"/></svg></span>Workplace Safety</h2><p>Fatal and nonfatal work injuries from the Bureau of Labor Statistics. Annual data, released about 11 months after each year ends.</p></div>
+<div class="ic-grid" id="safety-cards"></div>
+</div>
+</section>
+
+<section class="ic-sec" id="violence" aria-labelledby="h-violence">
+<div class="wrap">
+<div class="ic-h2"><h2 id="h-violence"><span class="ic-ico" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2 1 21h22zm-1 7h2v6h-2zm0 8h2v2h-2z"/></svg></span>Workplace Violence</h2><p>The national measure of fatal violence at work, and what federal data does not yet cover.</p></div>
+<div class="ic-grid" id="violence-cards"></div>
+</div>
+</section>
+
+<section class="ic-sec" id="mental" aria-labelledby="h-mental">
+<div class="wrap">
+<div class="ic-h2"><h2 id="h-mental"><span class="ic-ico" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24"><path fill="currentColor" d="M12 21s-8-5.3-8-11a5 5 0 0 1 8-4 5 5 0 0 1 8 4c0 5.7-8 11-8 11z"/></svg></span>Mental Health &amp; Wellbeing</h2><p>Provisional overdose mortality from CDC, plus the annual national surveys and support lines.</p></div>
+<div class="ic-grid" id="mental-cards"></div>
+</div>
+</section>
+
+<section class="ic-sec" id="risk" aria-labelledby="h-risk">
+<div class="wrap">
+<div class="ic-h2"><h2 id="h-risk"><span class="ic-ico" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24"><path fill="currentColor" d="M3 3h2v16h16v2H3zm4 10h3v4H7zm5-4h3v8h-3zm5-5h3v13h-3z"/></svg></span>Organizational Risk</h2><p>Indicators leaders watch, side by side. No composite risk score is calculated.</p></div>
+<div id="risk-cards"></div>
+</div>
+</section>
+
+<section class="ic-sec" id="ep" aria-labelledby="h-ep">
+<div class="wrap">
+<div class="ic-h2"><h2 id="h-ep"><span class="ic-ico" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg></span>Emergency Preparedness</h2><p>Live National Weather Service alerts and FEMA disaster declarations.</p></div>
+<div class="ic-grid" id="ep-cards"></div>
+</div>
+</section>
+
+<section class="ic-sec" id="cyber" aria-labelledby="h-cyber">
+<div class="wrap">
+<div class="ic-h2"><h2 id="h-cyber"><span class="ic-ico" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24"><path fill="currentColor" d="M6 10V8a6 6 0 1 1 12 0v2h1a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V11a1 1 0 0 1 1-1zm2 0h8V8a4 4 0 1 0-8 0z"/></svg></span>Cybersecurity</h2><p>Vulnerabilities CISA has confirmed are being exploited, which federal agencies must patch by a set date.</p></div>
+<div class="ic-grid" id="cyber-cards"></div>
+</div>
+</section>
+
+<section class="ic-sec" id="workforce" aria-labelledby="h-wf">
+<div class="wrap">
+<div class="ic-h2"><h2 id="h-wf"><span class="ic-ico" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24"><path fill="currentColor" d="M16 11a3 3 0 1 0-3-3 3 3 0 0 0 3 3zm-8 0a3 3 0 1 0-3-3 3 3 0 0 0 3 3zm0 2c-2.7 0-8 1.3-8 4v3h10v-3c0-1.1.4-2.1 1.2-3A13 13 0 0 0 8 13zm8 0c-.3 0-.7 0-1.1.1 1.3.9 2.1 2.1 2.1 3.9v3h7v-3c0-2.7-5.3-4-8-4z"/></svg></span>Workforce Intelligence</h2><p>Monthly labor market indicators from BLS. The most recent months are preliminary and are revised.</p></div>
+<div class="ic-grid" id="workforce-cards"></div>
+</div>
+</section>
+
+<section class="ic-sec" id="regulatory" aria-labelledby="h-reg">
+<div class="wrap">
+<div class="ic-h2"><h2 id="h-reg"><span class="ic-ico" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24"><path fill="currentColor" d="M6 2h9l5 5v15H6zm8 1.5V8h4.5zM8 12h8v2H8zm0 4h8v2H8z"/></svg></span>Regulatory &amp; Safety Developments</h2><p>New rules, proposed rules and notices from OSHA, MSHA and FEMA, as published in the Federal Register.</p></div>
+<div id="reg"></div>
+</div>
+</section>
+
+<section class="ic-sec" id="about" aria-labelledby="h-about">
+<div class="wrap">
+<div class="ic-h2"><h2 id="h-about">About the data</h2><p>How this dashboard sources, labels and refreshes every figure.</p></div>
+<div class="ic-about">
+<div class="ic-panel"><h3>Our data integrity rules</h3><ul>
+<li>Every number comes directly from the official source named beside it. Nothing is estimated, filled in or modeled by us.</li>
+<li>Published statistics are never shown as real-time. Only items marked <span class="b b-live">Live</span> are current.</li>
+<li>Each figure shows its reporting period and the date we last refreshed it.</li>
+<li><span class="b b-prelim">Preliminary</span> and <span class="b b-prelim">Provisional</span> figures will be revised by the source. <span class="b b-final">Final</span> figures are the source’s published annual counts.</li>
+<li>If a source can’t be reached, we keep its last good data, show the real refresh date and say the refresh failed.</li>
+<li>No composite risk scores are calculated.</li>
+</ul></div>
+<div class="ic-panel"><h3>How it works</h3><ul>
+<li>Live weather alerts load in your browser from the National Weather Service every 5 minutes.</li>
+<li>Published data refresh automatically once a day through a secure, scheduled process on GitHub. Any API keys are stored as encrypted secrets and never appear in this page.</li>
+<li>Download any card as CSV. Each file includes its source, reporting period and refresh date.</li>
+<li>For official warnings, always follow your local National Weather Service office and emergency officials.</li>
+</ul></div>
+</div>
+<div class="ic-panel" style="margin-top:16px"><div class="ic-panel-h"><h3>Sources and refresh status</h3></div><div class="ic-tablewrap"><table class="ic-srcs" id="srcs"></table></div></div>
+</div>
+</section>
+
+</main>
+
+<footer class="ic-foot">
+<div class="wrap">
+<span>© 2026 HR <span style="color:#FFFFFF">+</span> Safety Congress<sup class="tm">TM</sup> · <span class="tagline">Creating Safer Workplaces and Communities Together<sup class="tm">TM</sup></span></span>
+<span style="display:flex;flex-wrap:wrap;gap:8px 24px"><a href="/">Home</a><a href="/privacypolicy/">Privacy Policy</a><a href="/termsofuse/">Terms of Use</a></span>
+</div>
+</footer>
+</body>
+</html>

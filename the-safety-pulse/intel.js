@@ -1,5 +1,5 @@
-/* HR + Safety Congress Workplace Intelligence Center
-   Data integrity: every figure shown comes from a file in /intelligence/data (refreshed daily by a
+/* The Safety Pulse(TM) · Workplace Safety & Risk Intelligence Dashboard · powered by HR + Safety Congress(TM)
+   Data integrity: every figure shown comes from a file in /the-safety-pulse/data (refreshed daily by a
    GitHub Action from the official source) or, for live alerts, straight from api.weather.gov.
    Nothing here estimates, fills gaps or scores risk. Missing data shows a notice instead. */
 (function () {
@@ -107,7 +107,7 @@
       (file ? '<a class="ic-btn" href="data/' + file + '.json" download>Source data (JSON)</a>' : '') + '</div>';
   }
   function provenanceRows(meta) {
-    return [[], ['Source', meta.source], ['Source link', meta.source_url], ['Reporting period', meta.reporting_period || ''], ['Last successful refresh (UTC)', meta.refreshed_at || 'never'], ['Status', meta.finality || ''], ['Note', meta.status_note || ''], ['Downloaded from', 'HR + Safety Congress Workplace Intelligence Center, ' + location.origin + '/intelligence/']];
+    return [[], ['Source', meta.source], ['Source link', meta.source_url], ['Reporting period', meta.reporting_period || ''], ['Last successful refresh (UTC)', meta.refreshed_at || 'never'], ['Status', meta.finality || ''], ['Note', meta.status_note || ''], ['Downloaded from', 'The Safety Pulse™ (HR + Safety Congress™), ' + location.origin + '/the-safety-pulse/']];
   }
 
   /* ---------------------------------------------------------------- card builder */
@@ -466,9 +466,10 @@
     $('#f-ind').addEventListener('change', function (e) { S.industry = e.target.value; renderSafety(); });
     $$('#layers button').forEach(function (b) { b.addEventListener('click', function () { S.layer = b.dataset.layer; S.layerChosen = true; renderMap(); }); });
     $('#tick-pause').addEventListener('click', function () { var t = $('#ticker'), p = t.classList.toggle('paused'); this.setAttribute('aria-pressed', String(p)); this.textContent = p ? 'Play' : 'Pause'; });
+    $('#pulse-toggle').addEventListener('click', function () { var h = $('.ic-hero'), p = h.classList.toggle('sp-paused'); this.setAttribute('aria-pressed', String(p)); this.textContent = p ? 'Play animation' : 'Pause animation'; });
     $('#print').addEventListener('click', function () { $$('details').forEach(function (d) { d.setAttribute('open', ''); }); window.print(); });
-    document.addEventListener('click', function (e) { var b = e.target.closest('[data-csv]'); if (!b) return; var f = CSV[b.dataset.csv]; if (f) download('hrsc-intelligence-' + b.dataset.csv + (S.state ? '-' + S.state : '') + '-' + new Date().toISOString().slice(0, 10) + '.csv', csv(f()), 'text/csv'); });
-    $('#dl-map').addEventListener('click', function () { if (CSV.map) download('hrsc-intelligence-map-' + S.layer + '-' + new Date().toISOString().slice(0, 10) + '.csv', csv(CSV.map()), 'text/csv'); });
+    document.addEventListener('click', function (e) { var b = e.target.closest('[data-csv]'); if (!b) return; var f = CSV[b.dataset.csv]; if (f) download('the-safety-pulse-' + b.dataset.csv + (S.state ? '-' + S.state : '') + '-' + new Date().toISOString().slice(0, 10) + '.csv', csv(f()), 'text/csv'); });
+    $('#dl-map').addEventListener('click', function () { if (CSV.map) download('the-safety-pulse-map-' + S.layer + '-' + new Date().toISOString().slice(0, 10) + '.csv', csv(CSV.map()), 'text/csv'); });
     var qs = new URLSearchParams(location.search); if (NAMES[qs.get('state')]) S.state = qs.get('state'), $('#f-state').value = S.state;
     // section highlight in the category bar
     if ('IntersectionObserver' in window) { var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) $$('.ic-cats a').forEach(function (a) { a.setAttribute('aria-current', String(a.getAttribute('href') === '#' + e.target.id)); }); }); }, { rootMargin: '-40% 0px -55% 0px' }); $$('.ic-sec[id]').forEach(function (s) { io.observe(s); }); }
