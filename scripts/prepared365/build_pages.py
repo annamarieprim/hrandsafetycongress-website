@@ -29,7 +29,8 @@ LENS = '<svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focus
 OGIMG = {'/prepared365/prepare/': 'og-p365-prepare.png', '/prepared365/respond/': 'og-p365-respond.png', '/prepared365/recover/': 'og-p365-recover.png',
          '/prepared365/local/': 'og-p365-local.png', '/prepared365/get-help/': 'og-p365-get-help.png', '/prepared365/learn/': 'og-p365-learn.png'}
 
-def head(title, desc, canonical):
+def head(title, desc, canonical, og=None, og_alt=None):
+    ogu = og or 'https://hrandsafetycongress.com/assets/og/' + OGIMG.get(canonical, 'og-prepared365.png')
     return f'''<!doctype html>
 <html lang="en" data-theme="light">
 <head>
@@ -43,12 +44,12 @@ def head(title, desc, canonical):
 <meta property="og:title" content="{E(title)}">
 <meta property="og:description" content="{E(desc)}">
 <meta property="og:url" content="https://hrandsafetycongress.com{canonical}">
-<meta property="og:image" content="https://hrandsafetycongress.com/assets/og/{OGIMG.get(canonical, 'og-prepared365.png')}">
+<meta property="og:image" content="{ogu}">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="{E(title.split(' | ')[0])}, Prepared365, powered by HR + Safety Congress™">
+<meta property="og:image:alt" content="{E(og_alt or (title.split(' | ')[0] + ', Prepared365, powered by HR + Safety Congress™'))}">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="https://hrandsafetycongress.com/assets/og/{OGIMG.get(canonical, 'og-prepared365.png')}">
+<meta name="twitter:image" content="{ogu}">
 <meta name="theme-color" content="#001257">
 <link rel="icon" type="image/png" href="/assets/hrsc-logo.png">
 <link rel="preconnect" href="https://api.weather.gov">
@@ -244,7 +245,70 @@ def fill(body):
     return re.sub(r"<!--PLANNED:([\w-]+)-->", lambda m: planned(m.group(1)), body)
 
 
+MON = ["jan", "feb", "mar", "apr", "may", "jun", "jul", "aug", "sep", "oct", "nov", "dec"]
+SHARE_ICO = '<svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="M12 3v12M7 8l5-5 5 5M5 14v5a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-5"/></svg>'
+
+
+def day_pages():
+    """One shareable page per day (Feb 29 included) with its own link-preview image and a square post to download."""
+    days = [(m, d) for m, mo in enumerate(C["calendar"]) for d in range(1, len(mo["days"]) + 1)]
+    root = OUT / "day"
+    for i, (m, d) in enumerate(days):
+        mo = C["calendar"][m]; tip = mo["days"][d - 1]
+        slug = f"{MON[m]}-{d:02d}"; url = f"/prepared365/day/{slug}/"
+        pm, pd = days[i - 1]; nm, nd = days[(i + 1) % len(days)]
+        prev = f"{MON[pm]}-{pd:02d}"; nxt = f"{MON[nm]}-{nd:02d}"
+        when = f"{mo['m']} {d}"
+        title = f"{when}: {tip['t']} | Prepared365"
+        img = f"https://hrandsafetycongress.com/prepared365/day/img/{slug}-wide.png"
+        body = f'''<section class="ptitle day-hero" aria-labelledby="pt-h">
+<div class="wrap">
+<a class="back" href="/prepared365/prepare/#tip-{m + 1}-{d}">← 365 Days of Preparedness</a>
+<p class="eyebrow">{E(when)} · {E(mo["theme"])}</p>
+<h1 id="pt-h" class="day-tip">{E(tip["t"])}</h1>
+<p class="day-src">Source: <a href="{E(tip["s"]["u"])}" rel="noopener">{E(tip["s"]["t"])}</a></p>
+<div class="day-actions">
+<button class="btn" type="button" data-share data-share-title="{E(when)}: preparedness action" data-share-text="{E(tip["t"])}">{SHARE_ICO} Share</button>
+<button class="btn ghost" type="button" data-copy-url>Copy link</button>
+<a class="btn ghost" href="/prepared365/day/img/{slug}-square.png" download="prepared365-{slug}.png">Download image</a>
+</div>
+<p class="day-msg" aria-live="polite"></p>
+</div>
+</section>
+<section class="blk day-body">
+<div class="wrap day-grid">
+<figure class="day-fig"><img src="/prepared365/day/img/{slug}-square.png" width="1080" height="1080" alt="{E(tip["t"])} Source: {E(tip["s"]["t"])}. Prepared365, HR + Safety Congress." loading="lazy"><figcaption>Square image for Instagram, LinkedIn and other posts. Links shared from this page show a wide version automatically.</figcaption></figure>
+<div>
+<h2>More from {E(mo["m"])}</h2>
+<p>{E(mo["m"])}'s theme is <b>{E(mo["theme"])}</b>.</p>
+<p><a class="btn ghost" href="/prepared365/prepare/#tip-{m + 1}-{d}">See every day in {E(mo["m"])}</a></p>
+<nav class="day-nav" aria-label="Other days"><a href="/prepared365/day/{prev}/" rel="prev">← {E(C["calendar"][pm]["m"])} {pd}</a><a href="/prepared365/day/{nxt}/" rel="next">{E(C["calendar"][nm]["m"])} {nd} →</a></nav>
+<p class="src">Prepared365 shares one action a day from official sources. It is general preparedness information, not medical or legal advice. In an emergency, call 911.</p>
+<p><a href="/subscribe/">Stay prepared: subscribe for updates</a></p>
+</div>
+</div>
+</section>'''
+        page = f'''{head(title, tip["t"] + " Source: " + tip["s"]["t"] + ". One preparedness action a day from Prepared365, powered by HR + Safety Congress™.", url, img, tip["t"] + " Source: " + tip["s"]["t"])}
+<body data-page="day">
+<a class="hsc-skip" href="#main">Skip to main content</a>
+{BANNER}
+{SITE}
+{crumbs([("Prepared365", "/prepared365/"), ("365 Days of Preparedness", "/prepared365/prepare/#calendar"), (when, url)])}
+{pnav("prepare")}
+<main id="main">
+{body}
+</main>
+{FOOT}
+</body>
+</html>
+'''
+        dd = root / slug; dd.mkdir(parents=True, exist_ok=True)
+        (dd / "index.html").write_text(page)
+    print(f"built {len(days)} day pages")
+
+
 def main():
+    day_pages()
     by_id = {s["id"]: s for s in NAV}
     for slug in BUILD:
         body = fill((PAGES / f"{slug}.html").read_text())
