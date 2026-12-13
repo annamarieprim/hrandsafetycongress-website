@@ -623,3 +623,42 @@ footer.ft .wrap{display:grid;gap:10px}
 .day-nav{display:flex;justify-content:space-between;gap:12px;margin:18px 0;font-weight:700}
 @media (max-width:760px){.day-grid{grid-template-columns:1fr}}
 @media print{.day-actions,.day-nav{display:none}}
+
+/* ===== Design pass: calmer, editorial layout (fewer boxes, stronger type, more space) ===== */
+.blk{padding-top:clamp(44px,6vw,72px);padding-bottom:clamp(44px,6vw,72px)}
+.blk h2{font-size:clamp(30px,3.6vw,44px);line-height:1.08;letter-spacing:-.025em;margin-bottom:10px}
+.blk h2 + .lede,.blk .lede{font-size:18px;line-height:1.55;max-width:64ch;margin-bottom:28px}
+.ptitle h1{font-size:clamp(40px,6vw,68px);letter-spacing:-.035em}
+.ptitle .lede{font-size:19px;max-width:60ch}
+/* plain link lists: no container */
+.blk .card:not(.modetail):has(> ul:only-child){background:none;border:0;box-shadow:none;padding:0}
+.blk .card:not(.modetail) > ul:only-child{font-size:17px;line-height:1.8}
+/* contacts: open columns instead of boxed cards */
+.ct{background:none;border:0;border-radius:0;padding:0 0 8px}
+.ct.hot{border:0;background:none}
+.ct.hot .num{color:var(--red)}
+.ct h3{font-size:17px}
+.ct .num{font-size:28px}
+.grid:has(> .ct){column-gap:40px;row-gap:36px}
+/* dashboard: today and emergency contacts as open blocks */
+.now-day,.now-help{background:none;border:0;border-radius:0;padding:0;box-shadow:none}
+.now-grid{gap:56px;align-items:start}
+.now-tip{font-size:clamp(24px,2.6vw,32px);line-height:1.2;letter-spacing:-.015em}
+.now-next{background:none;padding:0;border-radius:0;color:var(--muted)}
+.now-help{padding-top:4px}
+.now-help:hover,.now-help:focus-visible{background:none}
+.now-help:hover .now-go{text-decoration-thickness:2px}
+/* secondary row: open columns, no boxes */
+.tiles-secondary{gap:40px;margin-top:36px}
+.tiles-secondary .tile{background:none;border:0;box-shadow:none;padding:0;border-radius:0}
+.tiles-secondary .tile:hover{transform:none}
+.tiles-secondary .tile:hover h3 a{text-decoration:underline;text-underline-offset:4px}
+/* questions in the workplace check: spacing instead of boxes */
+.wc-q{border:0;border-radius:0;padding:10px 0 14px;margin:0}
+.wc-q p{font-size:16.5px}
+/* settings panel in the hero: lighter */
+.hero-panel{background:none;border:0;padding:0 0 0 8px}
+@media (max-width:860px){.now-grid{gap:36px}.tiles-secondary{gap:28px}}
+[data-theme="contrast"] .ct.hot .num{color:#000}
+[data-theme="dark"] .ct.hot .num{color:var(--accent)}
+[data-theme="contrast"] .d365-year .now a{background:#fff}
