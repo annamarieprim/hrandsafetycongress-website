@@ -1,8 +1,8 @@
 {
- "checked": "2026-12-13T22:21Z",
+ "checked": "2026-12-13T22:27Z",
  "total": 213,
- "ok": 162,
- "blocked": 51,
+ "ok": 163,
+ "blocked": 50,
  "broken": 0,
  "results": [
   {
@@ -1182,8 +1182,9 @@
   },
   {
    "url": "https://www.tn.gov/tema.html",
-   "status": 403,
-   "result": "blocked"
+   "status": 200,
+   "final": "https://www.tn.gov/tema.html",
+   "result": "ok"
   },
   {
    "url": "https://www.usfa.fema.gov/prevention/",
