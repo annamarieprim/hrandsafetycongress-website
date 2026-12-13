@@ -8,6 +8,7 @@
 <button class="chip" role="tab" type="button" id="t-sheet" aria-controls="p-sheet" aria-selected="false">Contact sheet</button>
 <button class="chip" role="tab" type="button" id="t-calc" aria-controls="p-calc" aria-selected="false">Supply calculator</button>
 <button class="chip" role="tab" type="button" id="t-work" aria-controls="p-work" aria-selected="false">Workplace check</button>
+<button class="chip" role="tab" type="button" id="t-plan-b" aria-controls="p-plan-b" aria-selected="false">Plan builder</button>
 </div>
 <div class="card" role="tabpanel" id="p-kit" aria-labelledby="t-kit">
 <h3>Emergency supply kit</h3>
@@ -65,6 +66,15 @@
 <div id="wc"></div>
 <div class="wc-out" id="wc-out" aria-live="polite"></div>
 <div class="hero-actions noprint" style="margin-top:12px"><button class="btn ghost" type="button" data-p365-print="#p-work" data-p365-print-title="Workplace preparedness check">Print my next steps</button><button class="btn ghost" type="button" id="wc-reset">Clear answers</button></div>
+</div>
+<div class="card pb-card" role="tabpanel" id="p-plan-b" aria-labelledby="t-plan-b" hidden>
+<h3>Plan builder</h3>
+<p class="src" style="margin:0 0 6px">Fill in each section to build a written plan you can print or download. Your answers stay in this browser.</p>
+<p class="wc-note"><b>A starting point, not legal advice or a certification.</b> Check which OSHA standards apply to your workplace, and have a qualified person review the finished plan.</p>
+<div class="pb-pick" role="group" aria-label="Choose a plan" id="pb-pick"></div>
+<div class="pb-grid"><form class="pb-form" id="pb-form" onsubmit="return false"></form>
+<div class="pb-doc-wrap"><p class="pb-doc-l">Your plan</p><div class="pb-doc" id="pb-doc" data-print-card></div>
+<div class="hero-actions noprint" style="margin-top:12px"><button class="btn" type="button" data-p365-print="#pb-doc" data-p365-print-title="Emergency action plan">Print plan</button><button class="btn ghost" type="button" id="pb-dl">Download (Word)</button><button class="btn ghost" type="button" id="pb-clear">Clear</button></div></div></div>
 </div>
 </div>
 </section>
