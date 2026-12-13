@@ -575,6 +575,10 @@
      "a": "workplace-check"
     },
     {
+     "t": "Plan builder",
+     "a": "plan-builder"
+    },
+    {
      "t": "365 Days of Preparedness",
      "a": "calendar"
     }
@@ -5352,6 +5356,226 @@
    "aud": [
     "home",
     "work"
+   ]
+  }
+ ],
+ "plans": [
+  {
+   "id": "eap",
+   "title": "Emergency action plan",
+   "for": "Workplaces",
+   "intro": "Builds a written emergency action plan covering OSHA's minimum elements. Many workplaces must have one; check whether 29 CFR 1910.38 applies to yours.",
+   "src": [
+    {
+     "t": "OSHA: 29 CFR 1910.38, emergency action plans",
+     "u": "https://www.osha.gov/laws-regs/regulations/standardnumber/1910/1910.38"
+    },
+    {
+     "t": "OSHA: emergency action plans",
+     "u": "https://www.osha.gov/etools/evacuation-plans-procedures/eap"
+    }
+   ],
+   "sections": [
+    {
+     "id": "org",
+     "h": "About this plan",
+     "fields": [
+      {
+       "id": "org",
+       "l": "Organization",
+       "t": "text"
+      },
+      {
+       "id": "site",
+       "l": "Site or building this plan covers",
+       "t": "text"
+      },
+      {
+       "id": "date",
+       "l": "Plan date",
+       "t": "date"
+      },
+      {
+       "id": "contact",
+       "l": "Who employees contact for more information about the plan or their duties (name or job title)",
+       "t": "text",
+       "req": "(c)(6)"
+      },
+      {
+       "id": "contact_how",
+       "l": "How to reach them (work phone or extension, email)",
+       "t": "text"
+      }
+     ]
+    },
+    {
+     "id": "report",
+     "h": "Reporting a fire or other emergency",
+     "req": "(c)(1)",
+     "fields": [
+      {
+       "id": "how",
+       "l": "How employees report a fire or other emergency",
+       "t": "area",
+       "ph": "Call 911 first. Then tell a supervisor and activate the nearest fire alarm pull station."
+      }
+     ]
+    },
+    {
+     "id": "alarm",
+     "h": "Employee alarm system",
+     "req": "(d)",
+     "fields": [
+      {
+       "id": "type",
+       "l": "Alarm system and the distinct signal for each purpose",
+       "t": "area",
+       "ph": "Fire: continuous horn and strobes, evacuate. Severe weather: overhead announcement, go to shelter areas."
+      }
+     ]
+    },
+    {
+     "id": "evac",
+     "h": "Evacuation procedures and exit routes",
+     "req": "(c)(2)",
+     "fields": [
+      {
+       "id": "types",
+       "l": "Types of evacuation used (for example full evacuation, partial evacuation, shelter in place)",
+       "t": "area"
+      },
+      {
+       "id": "routes",
+       "l": "Exit route assignments",
+       "t": "rows",
+       "cols": [
+        "Area or department",
+        "Primary exit",
+        "Secondary exit"
+       ]
+      },
+      {
+       "id": "assembly",
+       "l": "Assembly area(s) outside the building",
+       "t": "text"
+      }
+     ]
+    },
+    {
+     "id": "critical",
+     "h": "Employees who remain for critical operations",
+     "req": "(c)(3)",
+     "na": true,
+     "fields": [
+      {
+       "id": "who",
+       "l": "Job titles of employees who stay to operate critical plant operations before they evacuate",
+       "t": "area"
+      },
+      {
+       "id": "what",
+       "l": "What they do, and when they must leave",
+       "t": "area"
+      }
+     ]
+    },
+    {
+     "id": "account",
+     "h": "Accounting for employees after evacuation",
+     "req": "(c)(4)",
+     "fields": [
+      {
+       "id": "how",
+       "l": "How every employee is accounted for after an evacuation",
+       "t": "area",
+       "ph": "Supervisors take a headcount at the assembly area using the daily roster and report to the incident lead."
+      },
+      {
+       "id": "who",
+       "l": "Who collects the count and reports missing people to responders",
+       "t": "text"
+      }
+     ]
+    },
+    {
+     "id": "rescue",
+     "h": "Rescue and medical duties",
+     "req": "(c)(5)",
+     "na": true,
+     "fields": [
+      {
+       "id": "who",
+       "l": "Job titles of employees who perform rescue or medical duties",
+       "t": "text"
+      },
+      {
+       "id": "what",
+       "l": "Their procedures",
+       "t": "area"
+      }
+     ]
+    },
+    {
+     "id": "train",
+     "h": "Training and review",
+     "req": "(e), (f)",
+     "fields": [
+      {
+       "id": "helpers",
+       "l": "Employees designated and trained to assist in a safe and orderly evacuation (job titles)",
+       "t": "text"
+      },
+      {
+       "id": "review",
+       "l": "When the plan is reviewed with each employee",
+       "t": "area",
+       "ph": "When the plan is developed or the employee is first assigned, when their responsibilities under the plan change, and when the plan changes."
+      }
+     ]
+    },
+    {
+     "id": "hazards",
+     "h": "Hazard-specific procedures (optional)",
+     "fields": [
+      {
+       "id": "list",
+       "l": "Hazards this plan also covers",
+       "t": "checks",
+       "opts": [
+        [
+         "fire",
+         "Fire",
+         "fire"
+        ],
+        [
+         "tornado",
+         "Tornado and severe weather",
+         "tornado"
+        ],
+        [
+         "chemical",
+         "Chemical release",
+         "chemical"
+        ],
+        [
+         "active",
+         "Active threat",
+         "active"
+        ],
+        [
+         "flood",
+         "Flooding",
+         "flood"
+        ],
+        [
+         "power-outage",
+         "Power outage",
+         "power-outage"
+        ]
+       ]
+      }
+     ]
+    }
    ]
   }
  ]
