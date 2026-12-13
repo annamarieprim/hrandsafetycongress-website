@@ -705,8 +705,12 @@
    "id": "learn",
    "title": "Learn",
    "url": "/prepared365/learn/",
-   "desc": "The hazard library A–K and how we source and check our information.",
+   "desc": "Browse every resource by topic, the hazard library A–K and how we source our information.",
    "subs": [
+    {
+     "t": "Browse by topic",
+     "a": "browse"
+    },
     {
      "t": "Hazard library A–K",
      "a": "hazards"
@@ -738,7 +742,10 @@
     "t": "FCC: 911 and E911 services",
     "u": "https://www.fcc.gov/general/9-1-1-and-e9-1-1-services"
    },
-   "cat": "emergency"
+   "cat": "emergency",
+   "hz": [
+    "general"
+   ]
   },
   {
    "id": "988",
@@ -764,7 +771,10 @@
     "t": "988lifeline.org",
     "u": "https://988lifeline.org/"
    },
-   "cat": "crisis"
+   "cat": "crisis",
+   "hz": [
+    "mental"
+   ]
   },
   {
    "id": "poison",
@@ -782,7 +792,11 @@
     "t": "HRSA Poison Help",
     "u": "https://poisonhelp.hrsa.gov/"
    },
-   "cat": "medical"
+   "cat": "medical",
+   "hz": [
+    "medical",
+    "chemical"
+   ]
   },
   {
    "id": "ddh",
@@ -804,7 +818,11 @@
     "t": "SAMHSA Disaster Distress Helpline",
     "u": "https://www.samhsa.gov/find-help/helplines/disaster-distress-helpline"
    },
-   "cat": "crisis"
+   "cat": "crisis",
+   "hz": [
+    "mental",
+    "recovery"
+   ]
   },
   {
    "id": "samhsa",
@@ -826,7 +844,11 @@
     "t": "SAMHSA National Helpline",
     "u": "https://www.samhsa.gov/find-help/helplines/national-helpline"
    },
-   "cat": "crisis"
+   "cat": "crisis",
+   "hz": [
+    "mental",
+    "medical"
+   ]
   },
   {
    "id": "dv",
@@ -852,7 +874,10 @@
     "t": "thehotline.org",
     "u": "https://www.thehotline.org/"
    },
-   "cat": "safety"
+   "cat": "safety",
+   "hz": [
+    "violence"
+   ]
   },
   {
    "id": "trafficking",
@@ -882,7 +907,10 @@
     "t": "humantraffickinghotline.org",
     "u": "https://humantraffickinghotline.org/"
    },
-   "cat": "safety"
+   "cat": "safety",
+   "hz": [
+    "violence"
+   ]
   },
   {
    "id": "fema",
@@ -904,7 +932,11 @@
     "t": "DisasterAssistance.gov: contact us",
     "u": "https://www.disasterassistance.gov/help/contact-us"
    },
-   "cat": "recover"
+   "cat": "recover",
+   "hz": [
+    "recovery",
+    "weather"
+   ]
   },
   {
    "id": "sba",
@@ -926,7 +958,10 @@
     "t": "SBA disaster assistance",
     "u": "https://www.sba.gov/funding-programs/disaster-assistance"
    },
-   "cat": "recover"
+   "cat": "recover",
+   "hz": [
+    "recovery"
+   ]
   },
   {
    "id": "osha",
@@ -948,7 +983,10 @@
     "t": "OSHA: report a fatality or severe injury",
     "u": "https://www.osha.gov/report"
    },
-   "cat": "work"
+   "cat": "work",
+   "hz": [
+    "work"
+   ]
   },
   {
    "id": "cisa",
@@ -970,7 +1008,11 @@
     "t": "CISA: report",
     "u": "https://www.cisa.gov/report"
    },
-   "cat": "work"
+   "cat": "work",
+   "hz": [
+    "cyber",
+    "work"
+   ]
   },
   {
    "id": "211",
@@ -992,7 +1034,11 @@
     "t": "FCC: dial 211",
     "u": "https://www.fcc.gov/consumers/guides/dial-211-essential-community-services"
    },
-   "cat": "recover"
+   "cat": "recover",
+   "hz": [
+    "general",
+    "recovery"
+   ]
   }
  ],
  "cards": [
@@ -1018,6 +1064,13 @@
      "t": "FCC: text to 911",
      "u": "https://www.fcc.gov/consumers/guides/what-you-need-know-about-text-911"
     }
+   ],
+   "hz": [
+    "general"
+   ],
+   "aud": [
+    "home",
+    "work"
    ]
   },
   {
@@ -1041,7 +1094,14 @@
    "train": {
     "t": "Find a CPR class (American Heart Association)",
     "u": "https://cpr.heart.org/en/course-catalog-search"
-   }
+   },
+   "hz": [
+    "medical"
+   ],
+   "aud": [
+    "home",
+    "work"
+   ]
   },
   {
    "id": "heart-attack",
@@ -1065,6 +1125,13 @@
      "t": "CDC: about heart attack",
      "u": "https://www.cdc.gov/heart-disease/about/heart-attack.html"
     }
+   ],
+   "hz": [
+    "medical"
+   ],
+   "aud": [
+    "home",
+    "work"
    ]
   },
   {
@@ -1084,6 +1151,13 @@
      "t": "CDC: signs and symptoms of stroke",
      "u": "https://www.cdc.gov/stroke/signs-symptoms/index.html"
     }
+   ],
+   "hz": [
+    "medical"
+   ],
+   "aud": [
+    "home",
+    "work"
    ]
   },
   {
@@ -1108,6 +1182,13 @@
      "t": "DHS: Stop the Bleed",
      "u": "https://www.dhs.gov/stopthebleed"
     }
+   ],
+   "hz": [
+    "medical"
+   ],
+   "aud": [
+    "home",
+    "work"
    ]
   },
   {
@@ -1132,6 +1213,13 @@
      "t": "MedlinePlus: abdominal thrusts",
      "u": "https://medlineplus.gov/ency/article/000047.htm"
     }
+   ],
+   "hz": [
+    "medical"
+   ],
+   "aud": [
+    "home",
+    "work"
    ]
   },
   {
@@ -1160,7 +1248,14 @@
    "train": {
     "t": "SAMHSA National Helpline: 1-800-662-4357",
     "u": "https://www.samhsa.gov/find-help/helplines/national-helpline"
-   }
+   },
+   "hz": [
+    "medical"
+   ],
+   "aud": [
+    "home",
+    "work"
+   ]
   },
   {
    "id": "seizure",
@@ -1180,6 +1275,13 @@
      "t": "CDC: first aid for seizures",
      "u": "https://www.cdc.gov/epilepsy/first-aid-for-seizures/index.html"
     }
+   ],
+   "hz": [
+    "medical"
+   ],
+   "aud": [
+    "home",
+    "work"
    ]
   },
   {
@@ -1199,6 +1301,13 @@
      "t": "Asthma and Allergy Foundation of America: anaphylaxis",
      "u": "https://www.aafa.org/anaphylaxis-severe-allergic-reaction/"
     }
+   ],
+   "hz": [
+    "medical"
+   ],
+   "aud": [
+    "home",
+    "work"
    ]
   },
   {
@@ -1222,6 +1331,15 @@
      "t": "NIOSH: heat-related illnesses",
      "u": "https://www.cdc.gov/niosh/heat-stress/about/illnesses.html"
     }
+   ],
+   "hz": [
+    "medical",
+    "weather",
+    "work"
+   ],
+   "aud": [
+    "home",
+    "work"
    ]
   },
   {
@@ -1242,6 +1360,14 @@
      "t": "CDC: preventing hypothermia",
      "u": "https://www.cdc.gov/winter-weather/prevention/index.html"
     }
+   ],
+   "hz": [
+    "medical",
+    "weather"
+   ],
+   "aud": [
+    "home",
+    "work"
    ]
   },
   {
@@ -1266,6 +1392,13 @@
      "t": "Ready.gov: home fires",
      "u": "https://www.ready.gov/home-fires"
     }
+   ],
+   "hz": [
+    "fire"
+   ],
+   "aud": [
+    "home",
+    "work"
    ]
   },
   {
@@ -1285,6 +1418,14 @@
      "t": "PHMSA: pipeline leak recognition and what to do",
      "u": "https://www.phmsa.dot.gov/safety-awareness/pipeline/pipeline-leak-recognition-and-what-do"
     }
+   ],
+   "hz": [
+    "utilities",
+    "fire"
+   ],
+   "aud": [
+    "home",
+    "work"
    ]
   },
   {
@@ -1308,6 +1449,14 @@
      "t": "CPSC: carbon monoxide questions and answers",
      "u": "https://www.cpsc.gov/Safety-Education/Safety-Education-Centers/Carbon-Monoxide-Information-Center/Carbon-Monoxide-Questions-and-Answers"
     }
+   ],
+   "hz": [
+    "utilities",
+    "chemical"
+   ],
+   "aud": [
+    "home",
+    "work"
    ]
   },
   {
@@ -1331,6 +1480,13 @@
      "t": "CDC: getting chemicals off your body",
      "u": "https://www.cdc.gov/chemical-emergencies/response/get-chemical-off-body.html"
     }
+   ],
+   "hz": [
+    "chemical"
+   ],
+   "aud": [
+    "home",
+    "work"
    ]
   },
   {
@@ -1358,6 +1514,13 @@
      "t": "CDC: during a tornado",
      "u": "https://www.cdc.gov/tornadoes/safety/stay-safe-during-a-tornado-safety.html"
     }
+   ],
+   "hz": [
+    "weather"
+   ],
+   "aud": [
+    "home",
+    "work"
    ]
   },
   {
@@ -1382,6 +1545,13 @@
      "t": "National Weather Service: during a flood",
      "u": "https://www.weather.gov/safety/flood-during"
     }
+   ],
+   "hz": [
+    "weather"
+   ],
+   "aud": [
+    "home",
+    "work"
    ]
   },
   {
@@ -1401,6 +1571,13 @@
      "t": "National Weather Service: lightning safety",
      "u": "https://www.weather.gov/safety/lightning"
     }
+   ],
+   "hz": [
+    "weather"
+   ],
+   "aud": [
+    "home",
+    "work"
    ]
   },
   {
@@ -1420,6 +1597,13 @@
      "t": "Ready.gov: hurricanes",
      "u": "https://www.ready.gov/hurricanes"
     }
+   ],
+   "hz": [
+    "weather"
+   ],
+   "aud": [
+    "home",
+    "work"
    ]
   },
   {
@@ -1444,6 +1628,13 @@
      "t": "CDC: during an earthquake",
      "u": "https://www.cdc.gov/earthquakes/safety/stay-safe-during-an-earthquake.html"
     }
+   ],
+   "hz": [
+    "weather"
+   ],
+   "aud": [
+    "home",
+    "work"
    ]
   },
   {
@@ -1463,6 +1654,13 @@
      "t": "Ready.gov: winter weather",
      "u": "https://www.ready.gov/winter-weather"
     }
+   ],
+   "hz": [
+    "weather"
+   ],
+   "aud": [
+    "home",
+    "work"
    ]
   },
   {
@@ -1483,6 +1681,14 @@
      "t": "Ready.gov: power outages",
      "u": "https://www.ready.gov/power-outages"
     }
+   ],
+   "hz": [
+    "utilities",
+    "weather"
+   ],
+   "aud": [
+    "home",
+    "work"
    ]
   },
   {
@@ -1511,7 +1717,14 @@
    "train": {
     "t": "Ready.gov: get involved, including You Are the Help Until Help Arrives training",
     "u": "https://www.ready.gov/get-involved"
-   }
+   },
+   "hz": [
+    "violence"
+   ],
+   "aud": [
+    "home",
+    "work"
+   ]
   },
   {
    "id": "suspicious-item",
@@ -1535,6 +1748,13 @@
      "t": "CISA: Bomb Threat Checklist",
      "u": "https://www.cisa.gov/resources-tools/resources/dhs-bomb-threat-checklist"
     }
+   ],
+   "hz": [
+    "violence"
+   ],
+   "aud": [
+    "home",
+    "work"
    ]
   },
   {
@@ -1554,6 +1774,15 @@
      "t": "Ready.gov: shelter",
      "u": "https://www.ready.gov/shelter"
     }
+   ],
+   "hz": [
+    "weather",
+    "chemical",
+    "violence"
+   ],
+   "aud": [
+    "home",
+    "work"
    ]
   },
   {
@@ -1578,6 +1807,15 @@
      "t": "OSHA: emergency action plans",
      "u": "https://www.osha.gov/etools/evacuation-plans-procedures/eap"
     }
+   ],
+   "hz": [
+    "weather",
+    "fire",
+    "chemical"
+   ],
+   "aud": [
+    "home",
+    "work"
    ]
   },
   {
@@ -1602,6 +1840,13 @@
      "t": "OSHA: workplace violence fact sheet",
      "u": "https://www.osha.gov/sites/default/files/publications/factsheet-workplace-violence.pdf"
     }
+   ],
+   "hz": [
+    "violence",
+    "work"
+   ],
+   "aud": [
+    "work"
    ]
   },
   {
@@ -1624,6 +1869,13 @@
      "t": "CISA: report",
      "u": "https://www.cisa.gov/report"
     }
+   ],
+   "hz": [
+    "cyber",
+    "work"
+   ],
+   "aud": [
+    "work"
    ]
   },
   {
@@ -1647,6 +1899,13 @@
      "t": "SAMHSA: Disaster Distress Helpline",
      "u": "https://www.samhsa.gov/find-help/helplines/disaster-distress-helpline"
     }
+   ],
+   "hz": [
+    "mental"
+   ],
+   "aud": [
+    "home",
+    "work"
    ]
   }
  ],
@@ -1754,6 +2013,10 @@
      "t": "National Domestic Violence Hotline",
      "u": "https://www.thehotline.org/"
     }
+   ],
+   "hz": [
+    "violence",
+    "work"
    ]
   },
   {
@@ -1785,6 +2048,9 @@
      "t": "Poison Help (HRSA)",
      "u": "https://poisonhelp.hrsa.gov/"
     }
+   ],
+   "hz": [
+    "medical"
    ]
   },
   {
@@ -1812,6 +2078,9 @@
      "t": "OSHA: medical and first aid",
      "u": "https://www.osha.gov/medical-first-aid"
     }
+   ],
+   "hz": [
+    "medical"
    ]
   },
   {
@@ -1835,6 +2104,9 @@
      "t": "NIOSH: Total Worker Health®",
      "u": "https://www.cdc.gov/niosh/twh/"
     }
+   ],
+   "hz": [
+    "mental"
    ]
   },
   {
@@ -1866,6 +2138,9 @@
      "t": "NIOSH",
      "u": "https://www.cdc.gov/niosh/"
     }
+   ],
+   "hz": [
+    "work"
    ]
   },
   {
@@ -1893,6 +2168,9 @@
      "t": "OSHA: fire safety",
      "u": "https://www.osha.gov/fire-safety"
     }
+   ],
+   "hz": [
+    "fire"
    ]
   },
   {
@@ -1932,6 +2210,9 @@
      "t": "USGS: earthquake hazards",
      "u": "https://www.usgs.gov/programs/earthquake-hazards"
     }
+   ],
+   "hz": [
+    "weather"
    ]
   },
   {
@@ -1963,6 +2244,10 @@
      "t": "CDC: mold",
      "u": "https://www.cdc.gov/mold-health/"
     }
+   ],
+   "hz": [
+    "chemical",
+    "medical"
    ]
   },
   {
@@ -1994,6 +2279,9 @@
      "t": "Ready.gov: cybersecurity",
      "u": "https://www.ready.gov/cybersecurity"
     }
+   ],
+   "hz": [
+    "cyber"
    ]
   },
   {
@@ -2025,6 +2313,9 @@
      "t": "211",
      "u": "https://www.211.org/"
     }
+   ],
+   "hz": [
+    "violence"
    ]
   },
   {
@@ -2048,6 +2339,9 @@
      "t": "Ready.gov: business continuity",
      "u": "https://www.ready.gov/business"
     }
+   ],
+   "hz": [
+    "utilities"
    ]
   }
  ],
@@ -4874,6 +5168,190 @@
       "u": "https://www.ready.gov/plan"
      }
     }
+   ]
+  }
+ ],
+ "topics": [
+  {
+   "id": "medical",
+   "t": "Medical emergencies"
+  },
+  {
+   "id": "weather",
+   "t": "Weather and natural disasters"
+  },
+  {
+   "id": "fire",
+   "t": "Fire"
+  },
+  {
+   "id": "utilities",
+   "t": "Utilities and power"
+  },
+  {
+   "id": "chemical",
+   "t": "Chemical and environmental"
+  },
+  {
+   "id": "violence",
+   "t": "Violence and security"
+  },
+  {
+   "id": "cyber",
+   "t": "Cyber incidents"
+  },
+  {
+   "id": "mental",
+   "t": "Mental health and support"
+  },
+  {
+   "id": "work",
+   "t": "Workplace safety and compliance"
+  },
+  {
+   "id": "recovery",
+   "t": "Recovery and assistance"
+  },
+  {
+   "id": "general",
+   "t": "Any emergency"
+  }
+ ],
+ "tools": [
+  {
+   "t": "Emergency supply kit",
+   "s": "Ready.gov's basic disaster supplies, checked off as you go.",
+   "u": "prepare/#kit",
+   "hz": [
+    "general",
+    "weather"
+   ],
+   "aud": [
+    "home",
+    "work"
+   ]
+  },
+  {
+   "t": "Plans and checklists",
+   "s": "Household, workplace and personal plan checklists.",
+   "u": "prepare/#checklists",
+   "hz": [
+    "general"
+   ],
+   "aud": [
+    "home",
+    "work"
+   ]
+  },
+  {
+   "t": "Emergency contact sheet",
+   "s": "A printable sheet with your contacts and a QR code.",
+   "u": "prepare/#contact-sheet",
+   "hz": [
+    "general"
+   ],
+   "aud": [
+    "home"
+   ]
+  },
+  {
+   "t": "Emergency supply calculator",
+   "s": "Water and food for your household, from Ready.gov guidance.",
+   "u": "prepare/#supply-calculator",
+   "hz": [
+    "general",
+    "weather",
+    "utilities"
+   ],
+   "aud": [
+    "home"
+   ]
+  },
+  {
+   "t": "Workplace preparedness check",
+   "s": "OSHA emergency action plan elements and next steps.",
+   "u": "prepare/#workplace-check",
+   "hz": [
+    "work",
+    "general"
+   ],
+   "aud": [
+    "work"
+   ]
+  },
+  {
+   "t": "365 Days of Preparedness",
+   "s": "One sourced action a day and a theme each month.",
+   "u": "prepare/#calendar",
+   "hz": [
+    "general"
+   ],
+   "aud": [
+    "home",
+    "work"
+   ]
+  },
+  {
+   "t": "Live alerts and forecast",
+   "s": "National Weather Service alerts and forecast for your area.",
+   "u": "local/#alerts",
+   "hz": [
+    "weather"
+   ],
+   "aud": [
+    "home",
+    "work"
+   ]
+  },
+  {
+   "t": "Roads and travel",
+   "s": "Your state's official 511 road conditions.",
+   "u": "local/#travel",
+   "hz": [
+    "weather"
+   ],
+   "aud": [
+    "home",
+    "work"
+   ]
+  },
+  {
+   "t": "Air quality",
+   "s": "AirNow air quality and fire and smoke map.",
+   "u": "local/#air-quality",
+   "hz": [
+    "weather",
+    "chemical"
+   ],
+   "aud": [
+    "home",
+    "work"
+   ]
+  },
+  {
+   "t": "Disaster assistance",
+   "s": "Where to apply for help, loans and support after a disaster.",
+   "u": "recover/#assistance",
+   "hz": [
+    "recovery",
+    "weather"
+   ],
+   "aud": [
+    "home",
+    "work"
+   ]
+  },
+  {
+   "t": "State emergency management agencies",
+   "s": "All 56 state and territory agencies.",
+   "u": "get-help/#state-ema",
+   "hz": [
+    "general",
+    "recovery"
+   ],
+   "aud": [
+    "home",
+    "work"
    ]
   }
  ]

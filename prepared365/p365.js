@@ -449,12 +449,49 @@
     var sup = $('#support-lines');
     if (sup) sup.innerHTML = ['fema', 'sba', '211', 'ddh'].map(function (id) { return C.contacts.filter(function (c) { return c.id === id; })[0]; }).filter(Boolean).map(function (c) { return contactCard(c, 'h3'); }).join('');
   }
+  /* ---------- topics: related resources and the topic browser ---------- */
+  function topicName(id) { var t = (C.topics || []).filter(function (x) { return x.id === id; })[0]; return t ? t.t : ''; }
+  function shares(a, b) { a = a || []; b = b || []; for (var i = 0; i < a.length; i++) if (a[i] !== 'general' && b.indexOf(a[i]) > -1) return true; return false; }
+  function relatedHTML(c) {
+    if (!c.hz) return '';
+    var cards = C.cards.filter(function (x) { return x.id !== c.id && shares(c.hz, x.hz); }).sort(function (a, b) { return (b.cat === c.cat) - (a.cat === c.cat); }).slice(0, 3);
+    var hz = C.hazards.filter(function (h) { return shares(c.hz, h.hz); }).slice(0, 1);
+    if (!cards.length && !hz.length) return '';
+    return '<p class="related noprint"><span>Related:</span> ' + cards.map(function (x) { return '<a href="' + BASE + 'respond/#' + esc(x.id) + '">' + esc(x.title) + '</a>'; })
+      .concat(hz.map(function (h) { return '<a href="' + BASE + 'learn/#hazard-' + esc(h.k.toLowerCase()) + '">Hazard library ' + esc(h.k) + '</a>'; })).join(' · ') + '</p>';
+  }
+  function renderBrowse() {
+    var tb = $('#br-topics'), ab = $('#br-aud'), out = $('#br-out'); if (!tb || !C.topics) return;
+    var st = { t: 'medical', a: 'all' };
+    var hm = /^#browse-([a-z]+)$/.exec(location.hash); if (hm && topicName(hm[1])) st.t = hm[1];
+    var AUD = [['all', 'Everyone'], ['home', 'Home and family'], ['work', 'Workplaces']];
+    function chips() {
+      tb.innerHTML = C.topics.map(function (t) { return '<button type="button" class="chip" aria-pressed="' + (st.t === t.id) + '" data-t="' + t.id + '">' + esc(t.t) + '</button>'; }).join('');
+      ab.innerHTML = AUD.map(function (a) { return '<button type="button" class="chip" aria-pressed="' + (st.a === a[0]) + '" data-a="' + a[0] + '">' + a[1] + '</button>'; }).join('');
+    }
+    function has(x) { return (x.hz || []).indexOf(st.t) > -1 && (st.a === 'all' || !x.aud || x.aud.indexOf(st.a) > -1); }
+    function draw() {
+      chips();
+      var cards = C.cards.filter(has), tools = (C.tools || []).filter(has), lines = C.contacts.filter(has), hz = C.hazards.filter(has);
+      var grp = function (title, list, fn) { return list.length ? '<div class="br-g"><h3>' + title + ' <span>' + list.length + '</span></h3><ul>' + list.map(fn).join('') + '</ul></div>' : ''; };
+      var h = grp('Quick cards', cards, function (c) { return '<li><a href="' + BASE + 'respond/#' + esc(c.id) + '">' + esc(c.title) + '</a><span>' + esc(c.for) + '</span></li>'; }) +
+        grp('Tools and live information', tools, function (t) { return '<li><a href="' + BASE + t.u + '">' + esc(t.t) + '</a><span>' + esc(t.s) + '</span></li>'; }) +
+        grp('Help lines', lines, function (c) { return '<li><a href="' + BASE + 'get-help/#' + (c.id === '911' ? 'call-911' : esc(c.id)) + '">' + esc(c.name) + ' · ' + esc(c.primary) + '</a><span>' + esc(c.note) + '</span></li>'; }) +
+        grp('Hazard library', hz, function (x) { return '<li><a href="' + BASE + 'learn/#hazard-' + esc(x.k.toLowerCase()) + '">' + esc(x.k) + '. ' + esc(x.title) + '</a><span>' + esc(x.sum) + '</span></li>'; });
+      out.innerHTML = h ? '<div class="br-grid">' + h + '</div>' : '<p class="empty">Nothing for this combination yet. Try “Everyone”.</p>';
+    }
+    tb.addEventListener('click', function (e) { var b = e.target.closest('[data-t]'); if (!b) return; st.t = b.getAttribute('data-t'); draw(); $('[data-t="' + st.t + '"]', tb).focus(); });
+    ab.addEventListener('click', function (e) { var b = e.target.closest('[data-a]'); if (!b) return; st.a = b.getAttribute('data-a'); draw(); $('[data-a="' + st.a + '"]', ab).focus(); });
+    draw();
+  }
+
   function cardHTML(c) {
       return '<article class="qc" id="' + esc(c.id) + '" data-cat="' + esc(c.cat || '') + '" data-print-card><header><h3>' + esc(c.title) + '</h3><p>' + esc(c.for) + '</p></header><div class="body"><ol>' +
         c.steps.map(function (s) { return '<li>' + esc(s) + '</li>'; }).join('') + '</ol>' +
         (c.note ? '<p class="note">' + esc(c.note) + '</p>' : '') +
         '<p class="src">Source: ' + c.src.map(srcLink).join(' · ') + '. Reviewed ' + longDate(C.verified) + '.</p>' +
         (c.train ? '<p class="src" style="margin-top:4px">Learn more: ' + srcLink(c.train) + '</p>' : '') +
+        relatedHTML(c) +
         '<div class="tools noprint"><button class="chip" type="button" data-p365-print>Print this card</button><button class="chip" type="button" data-copy-link="' + esc(c.id) + '">Copy link</button></div></div>' +
         '<a class="call" href="tel:911">Emergency? Call 911</a></article>';
   }
@@ -530,7 +567,10 @@
     var box = $('#hz'); if (!box) return;
     box.innerHTML = C.hazards.map(function (h) {
       return '<details class="hz" id="hazard-' + esc(h.k.toLowerCase()) + '" data-q="' + esc((h.title + ' ' + h.sum + ' ' + h.links.map(function (l) { return l.t; }).join(' ')).toLowerCase()) + '"><summary><span class="k" aria-hidden="true">' + esc(h.k) + '</span>' + esc(h.title) + '</summary><div class="in"><p style="margin:0">' + esc(h.sum) + '</p><ul>' +
-        h.links.map(function (l) { return '<li>' + srcLink(l) + '</li>'; }).join('') + '</ul></div></details>';
+        h.links.map(function (l) { return '<li>' + srcLink(l) + '</li>'; }).join('') + '</ul>' + (function () {
+          var cs = C.cards.filter(function (x) { return shares(h.hz, x.hz); });
+          return cs.length ? '<p class="related"><span>Quick cards:</span> ' + cs.map(function (x) { return '<a href="' + BASE + 'respond/#' + esc(x.id) + '">' + esc(x.title) + '</a>'; }).join(' · ') + '</p>' : '';
+        })() + '<p class="related"><a href="' + BASE + 'learn/#browse-' + esc((h.hz || ['general'])[0]) + '">Everything on this topic</a></p></div></details>';
     }).join('') + '<p class="empty" id="hz-none" hidden>No category matches. Try a broader word, or browse <a href="https://www.ready.gov/" rel="noopener">Ready.gov</a>.</p>';
     var q = $('#hz-q');
     if (q) q.addEventListener('input', function (e) {
@@ -794,8 +834,10 @@
       add(n.title, n.title, n.desc, n.url, 'section');
       n.subs.forEach(function (x) { if (!x.planned) add(n.title, x.t, n.title, n.url + '#' + x.a); });
     });
-    C.cards.forEach(function (c) { add(secTitle('respond'), c.title, c.for, BASE + 'respond/#' + c.id, (KEYWORDS[c.id] || '') + ' ' + c.steps.join(' ')); });
-    C.contacts.forEach(function (c) { add(secTitle('get-help'), c.name + ' · ' + c.primary, c.note, BASE + 'get-help/#' + (c.id === '911' ? 'call-911' : c.id), 'call phone hotline help line number ' + c.primary); });
+    var tn = function (x) { return (x.hz || []).map(topicName).join(' ') + ' ' + ((x.hz || []).indexOf('work') > -1 ? 'workplace employer employees' : ''); };
+    C.cards.forEach(function (c) { add(secTitle('respond'), c.title, c.for, BASE + 'respond/#' + c.id, (KEYWORDS[c.id] || '') + ' ' + c.steps.join(' ') + ' ' + tn(c)); });
+    C.contacts.forEach(function (c) { add(secTitle('get-help'), c.name + ' · ' + c.primary, c.note, BASE + 'get-help/#' + (c.id === '911' ? 'call-911' : c.id), 'call phone hotline help line number ' + c.primary + ' ' + tn(c)); });
+    (C.topics || []).forEach(function (t) { add(secTitle('learn'), 'Browse: ' + t.t, 'Every quick card, tool, help line and guide on this topic', BASE + 'learn/#browse-' + t.id, t.t + ' topic browse'); });
     C.hazards.forEach(function (h) { add(secTitle('learn'), h.k + '. ' + h.title, h.sum, BASE + 'learn/#hazard-' + h.k.toLowerCase(), h.links.map(function (l) { return l.t; }).join(' ')); });
     add(secTitle('prepare'), 'Emergency supply kit', 'Ready.gov basic disaster supplies kit checklist', BASE + 'prepare/#kit', C.kit.basic.concat(C.kit.extra).join(' ') + ' supplies');
     C.checklists.forEach(function (cl) { add(secTitle('prepare'), cl.title, 'Checklist', BASE + 'prepare/#checklists', cl.items.join(' ') + ' plan'); });
@@ -941,6 +983,7 @@
     $$('.subnav [href]').forEach(function (a) { a.classList.toggle('on', a.getAttribute('href') === '#' + h); });
     var el;
     if (TAB_FOR[h] && $('#' + TAB_FOR[h])) { $('#' + TAB_FOR[h]).click(); el = $('#tools'); }
+    else if (/^browse-/.test(h) && $('#browse')) { el = $('#browse'); var chip = $('#br-topics [data-t="' + h.slice(7) + '"]'); if (chip && chip.getAttribute('aria-pressed') !== 'true') chip.click(); }
     else el = document.getElementById(h);
     if (!el) return;
     for (var d = el; d; d = d.parentElement) if (d.tagName === 'DETAILS') d.open = true;
@@ -952,7 +995,7 @@
   locChanged();
   fetch(BASE + 'content.json', { cache: 'no-cache' }).then(function (r) { return r.json(); }).then(function (j) {
     C = j;
-    renderContacts(); renderCards(); renderKit(); renderChecklists(); initSheet(); initCalc(); renderWorkCheck(); renderHazards(); renderRecover(); renderCalendar(); daysBg($('#calendar')); renderAbout();
+    renderContacts(); renderCards(); renderKit(); renderChecklists(); initSheet(); initCalc(); renderWorkCheck(); renderHazards(); renderBrowse(); renderRecover(); renderCalendar(); daysBg($('#calendar')); renderAbout();
     renderDashboard(); initRespond(); renderArea(); renderEmaDirectory(); buildIndex();
     searchBoxes.forEach(function (b) { if (b._run) b._run(); });
     if (PAGE !== 'respond') { goToHash(); window.addEventListener('hashchange', goToHash); }
