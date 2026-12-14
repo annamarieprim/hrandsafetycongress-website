@@ -1,8 +1,8 @@
 {
- "checked": "2026-12-14T20:30Z",
- "total": 216,
- "ok": 164,
- "blocked": 52,
+ "checked": "2026-12-14T20:42Z",
+ "total": 217,
+ "ok": 166,
+ "blocked": 51,
  "broken": 0,
  "results": [
   {
@@ -669,6 +669,12 @@
    "result": "ok"
   },
   {
+   "url": "https://www.cisa.gov/resources-tools/services/cisa-tabletop-exercise-packages",
+   "status": 200,
+   "final": "https://www.cisa.gov/resources-tools/services/cisa-tabletop-exercise-packages",
+   "result": "ok"
+  },
+  {
    "url": "https://www.cisa.gov/secure-our-world",
    "status": 200,
    "final": "https://www.cisa.gov/cybersecurity-awareness-month",
@@ -1199,8 +1205,9 @@
   },
   {
    "url": "https://www.tn.gov/tema.html",
-   "status": 403,
-   "result": "blocked"
+   "status": 200,
+   "final": "https://www.tn.gov/tema.html",
+   "result": "ok"
   },
   {
    "url": "https://www.usfa.fema.gov/prevention/",
