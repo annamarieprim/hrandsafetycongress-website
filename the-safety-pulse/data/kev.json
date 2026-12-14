@@ -6,8 +6,8 @@
   "kind": "published",
   "finality": "Catalog of record; entries added continuously",
   "reporting_period": "Catalog version 2026.12.11, released 2026-12-11",
-  "refreshed_at": "2026-12-12T16:53:30Z",
-  "last_attempt": "2026-12-12T16:53:30Z",
+  "refreshed_at": "2026-12-14T02:28:04Z",
+  "last_attempt": "2026-12-14T02:28:04Z",
   "ok": true,
   "error": null
  },
@@ -23,8 +23,8 @@
    "2022": 555,
    "2021": 311
   },
-  "added_last_30_days": 47,
-  "last_30_from": "2026-11-12",
+  "added_last_30_days": 45,
+  "last_30_from": "2026-11-14",
   "known_ransomware_use": 364,
   "top_vendors": [
    [
