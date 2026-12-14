@@ -96,9 +96,21 @@ if(!l){var a=document.createElement('link');a.rel='stylesheet';a.href='https://f
 <p class="eyebrow">Prepared365</p>
 <h1 id="pt-h">Recover</h1>
 <p class="lede">Apply for assistance, find support and rebuild after a disaster.</p>
-<nav class="subnav" aria-label="Recover topics"><a class="chip" href="#assistance" data-sub="assistance">Assistance</a><a class="chip" href="#support" data-sub="support">Support lines</a></nav>
+<nav class="subnav" aria-label="Recover topics"><a class="chip" href="#roadmap" data-sub="roadmap">Recovery roadmap</a><a class="chip" href="#assistance" data-sub="assistance">Assistance</a><a class="chip" href="#support" data-sub="support">Support lines</a></nav>
 </div>
 </section>
+<section class="blk" id="roadmap" aria-labelledby="h-rm">
+<div class="wrap" data-print-card id="rm-card">
+<h2 id="h-rm">Recovery roadmap</h2>
+<p class="lede">Step-by-step recovery after a disaster, from official guidance. Tick steps off as you go; your progress stays in this browser.</p>
+<div class="rm-top noprint"><div class="br-chips" id="rm-who" role="group" aria-label="Roadmap for"><button type="button" class="chip" data-rm-who="home" aria-pressed="true">Individuals and households</button><button type="button" class="chip" data-rm-who="work" aria-pressed="false">Organizations</button></div>
+<div class="rm-prog"><p id="rm-count" aria-live="polite"></p><div class="rm-track" aria-hidden="true"><div class="rm-bar" id="rm-bar"></div></div></div></div>
+<div id="rm"></div>
+<p class="src">In an emergency, call 911. This roadmap is general guidance, not legal, insurance or financial advice.</p>
+<div class="hero-actions noprint"><button class="btn ghost" type="button" data-p365-print="#rm-card" data-p365-print-title="Recovery roadmap">Print roadmap</button><button class="btn ghost" type="button" id="rm-reset">Clear progress</button></div>
+</div>
+</section>
+
 <section class="blk" id="assistance" aria-labelledby="h-rec">
 <div class="wrap">
 <h2 id="h-rec">Apply for assistance</h2>

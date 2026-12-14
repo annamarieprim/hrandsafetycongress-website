@@ -698,17 +698,27 @@
   /* ---------- Prepare: plan builder (templates in content.json "plans") ---------- */
   function renderPlanBuilder() {
     var form = $('#pb-form'), doc = $('#pb-doc'); if (!form || !C.plans) return;
-    var plan = C.plans[0], key = function () { return 'p365-plan-' + plan.id; }, v = {};
+    var pick0 = location.hash === '#after-action' ? 'aar' : (store.get('p365-plan-cur') || C.plans[0].id);
+    var plan = C.plans.filter(function (p) { return p.id === pick0; })[0] || C.plans[0], key = function () { return 'p365-plan-' + plan.id; }, v = {};
     function load() { try { v = JSON.parse(store.get(key()) || '{}') || {}; } catch (e) { v = {}; } }
     function save() { try { store.set(key(), JSON.stringify(v)); } catch (e) {} }
     function fid(sec, f) { return 'pb-' + sec.id + '-' + f.id; }
     function val(sec, f) { return v[sec.id + '.' + f.id]; }
-    $('#pb-pick').innerHTML = C.plans.length > 1 ? C.plans.map(function (p, i) { return '<button type="button" class="chip" aria-pressed="' + (i === 0) + '" data-plan="' + p.id + '">' + esc(p.title) + '</button>'; }).join('') : '';
+    function drawPick() {
+      $('#pb-pick').innerHTML = C.plans.length > 1 ? C.plans.map(function (p) { return '<button type="button" class="chip" aria-pressed="' + (p.id === plan.id) + '" data-plan="' + p.id + '">' + esc(p.title) + '</button>'; }).join('') + '<p class="pb-intro">' + esc(plan.intro) + '</p>' : '';
+      var pb = $('[data-p365-print="#pb-doc"]'); if (pb) pb.setAttribute('data-p365-print-title', plan.title);
+    }
+    $('#pb-pick').addEventListener('click', function (e) {
+      var b = e.target.closest('[data-plan]'); if (!b) return;
+      plan = C.plans.filter(function (p) { return p.id === b.getAttribute('data-plan'); })[0];
+      try { store.set('p365-plan-cur', plan.id); } catch (er) {}
+      load(); drawPick(); drawForm(); drawDoc(); $('[data-plan="' + plan.id + '"]').focus();
+    });
     function field(sec, f) {
       var id = fid(sec, f), cur = val(sec, f), lab = '<label for="' + id + '">' + esc(f.l) + '</label>';
       if (f.t === 'area') return '<div class="pb-f">' + lab + '<textarea id="' + id + '" rows="3" data-k="' + sec.id + '.' + f.id + '"' + (f.ph ? ' placeholder="' + esc(f.ph) + '"' : '') + '>' + esc(cur || '') + '</textarea></div>';
       if (f.t === 'rows') {
-        var rows = (cur && cur.length ? cur : [['', '', '']]);
+        var rows = (cur && cur.length ? cur : [f.cols.map(function () { return ''; })]);
         return '<div class="pb-f"><p class="pb-lbl" id="' + id + '-l">' + esc(f.l) + '</p><table class="pb-rows" aria-labelledby="' + id + '-l"><thead><tr>' + f.cols.map(function (c) { return '<th scope="col">' + esc(c) + '</th>'; }).join('') + '<th><span class="sr">Remove</span></th></tr></thead><tbody>' +
           rows.map(function (r, ri) { return '<tr>' + f.cols.map(function (c, ci) { return '<td><input type="text" aria-label="' + esc(c) + ', row ' + (ri + 1) + '" data-row="' + sec.id + '.' + f.id + '" data-ri="' + ri + '" data-ci="' + ci + '" value="' + esc(r[ci] || '') + '"></td>'; }).join('') + '<td><button type="button" class="chip pb-del" data-del="' + sec.id + '.' + f.id + '" data-ri="' + ri + '" aria-label="Remove row ' + (ri + 1) + '">×</button></td></tr>'; }).join('') +
           '</tbody></table><button type="button" class="chip" data-add="' + sec.id + '.' + f.id + '" data-n="' + f.cols.length + '">Add a row</button></div>';
@@ -719,18 +729,19 @@
     function drawForm() {
       form.innerHTML = plan.sections.map(function (sec, i) {
         var na = v[sec.id + '.__na'];
-        return '<fieldset class="pb-sec"><legend><span class="pb-n">' + (i + 1) + '</span>' + esc(sec.h) + (sec.req ? ' <span class="pb-req">1910.38' + esc(sec.req) + '</span>' : '') + '</legend>' +
+        return '<fieldset class="pb-sec"><legend><span class="pb-n">' + (i + 1) + '</span>' + esc(sec.h) + (sec.req ? ' <span class="pb-req">' + (plan.id === 'eap' ? '1910.38' : '') + esc(sec.req) + '</span>' : '') + '</legend>' +
           (sec.na ? '<label class="toggle pb-na"><input type="checkbox" data-na="' + sec.id + '"' + (na ? ' checked' : '') + '> Doesn’t apply to this site</label>' : '') +
           '<div class="pb-fields"' + (na ? ' hidden' : '') + '>' + sec.fields.map(function (f) { return field(sec, f); }).join('') + '</div></fieldset>';
       }).join('');
     }
     function para(t) { return esc(t).replace(/\n/g, '<br>'); }
     function drawDoc() {
-      var o = v['org.org'] || '[Organization]', h = '<p class="pb-d-k">Emergency action plan</p><h4>' + esc(o) + '</h4>' +
-        '<p class="pb-d-meta">' + esc(v['org.site'] || '[Site]') + (v['org.date'] ? ' · ' + esc(longDate(v['org.date'])) : '') + '</p>';
+      var o = v['org.org'] || '[Organization]', h = '<p class="pb-d-k">' + esc(plan.title) + '</p><h4>' + esc(o) + '</h4>' +
+        '<p class="pb-d-meta">' + esc(v['org.site'] || (plan.id === 'eap' ? '[Site]' : '[Incident or exercise]')) + (v['org.date'] ? ' · ' + esc(longDate(v['org.date'])) : '') + '</p>';
       plan.sections.forEach(function (sec) {
         if (sec.id === 'org') {
-          h += '<h5>Plan contact</h5><p>' + (v['org.contact'] ? esc(v['org.contact']) + (v['org.contact_how'] ? ', ' + esc(v['org.contact_how']) : '') : '<span class="pb-todo">Add the person or job title to contact.</span>') + '</p>';
+          var cf = sec.fields.filter(function (f) { return f.id === 'contact'; })[0];
+          h += '<h5>' + (plan.id === 'eap' ? 'Plan contact' : esc(cf.l)) + '</h5><p>' + (v['org.contact'] ? esc(v['org.contact']) + (v['org.contact_how'] ? ', ' + esc(v['org.contact_how']) : '') : '<span class="pb-todo">' + (plan.id === 'eap' ? 'Add the person or job title to contact.' : 'Add who led the review.') + '</span>') + '</p>';
           return;
         }
         h += '<h5>' + esc(sec.h) + '</h5>';
@@ -739,7 +750,7 @@
           var x = val(sec, f);
           if (f.t === 'rows') {
             var rows = (x || []).filter(function (r) { return r.some(Boolean); });
-            h += rows.length ? '<table><thead><tr>' + f.cols.map(function (c) { return '<th>' + esc(c) + '</th>'; }).join('') + '</tr></thead><tbody>' + rows.map(function (r) { return '<tr>' + f.cols.map(function (c, ci) { return '<td>' + esc(r[ci] || '') + '</td>'; }).join('') + '</tr>'; }).join('') + '</tbody></table>' : '<p class="pb-todo">Add exit route assignments.</p>';
+            h += rows.length ? '<table><thead><tr>' + f.cols.map(function (c) { return '<th>' + esc(c) + '</th>'; }).join('') + '</tr></thead><tbody>' + rows.map(function (r) { return '<tr>' + f.cols.map(function (c, ci) { return '<td>' + esc(r[ci] || '') + '</td>'; }).join('') + '</tr>'; }).join('') + '</tbody></table>' : '<p class="pb-todo">' + esc(f.l) + '.</p>';
           } else if (f.t === 'checks') {
             var on = f.opts.filter(function (op) { return (x || []).indexOf(op[0]) > -1; });
             if (on.length) h += '<ul>' + on.map(function (op) { var card = C.cards.filter(function (c) { return c.id === op[2]; })[0]; return '<li>' + esc(op[1]) + (card ? ': follow the Prepared365 quick card “' + esc(card.title) + '” (' + location.origin + BASE + 'respond/#' + op[2] + ')' : '') + '</li>'; }).join('') + '</ul>';
@@ -752,7 +763,8 @@
       h += '<p class="pb-d-foot">Prepared with Prepared365 (hrandsafetycongress.com/prepared365), based on ' + plan.src.map(function (s) { return esc(s.t); }).join(' and ') + '. A planning aid, not legal advice or a certification. In an emergency, call 911.</p>';
       doc.innerHTML = h;
     }
-    function rowsOf(k) { var r = v[k]; if (!r || !r.length) r = v[k] = [['', '', '']]; return r; }
+    function blank(k) { var n = 3; plan.sections.forEach(function (sc) { sc.fields.forEach(function (f) { if (sc.id + '.' + f.id === k && f.cols) n = f.cols.length; }); }); return new Array(n).fill(''); }
+    function rowsOf(k) { var r = v[k]; if (!r || !r.length) r = v[k] = [blank(k)]; return r; }
     form.addEventListener('input', function (e) {
       var t = e.target;
       if (t.hasAttribute('data-k')) v[t.getAttribute('data-k')] = t.value;
@@ -770,17 +782,42 @@
     form.addEventListener('click', function (e) {
       var a = e.target.closest('[data-add],[data-del]'); if (!a) return;
       if (a.hasAttribute('data-add')) { var k = a.getAttribute('data-add'); rowsOf(k).push(new Array(+a.getAttribute('data-n')).fill('')); }
-      else { var k2 = a.getAttribute('data-del'), r = rowsOf(k2); r.splice(+a.getAttribute('data-ri'), 1); if (!r.length) r.push(['', '', '']); }
+      else { var k2 = a.getAttribute('data-del'), r = rowsOf(k2); r.splice(+a.getAttribute('data-ri'), 1); if (!r.length) r.push(blank(k2)); }
       save(); drawForm(); drawDoc();
     });
     $('#pb-clear').addEventListener('click', function () { if (!window.confirm('Clear every answer in this plan? This can’t be undone.')) return; v = {}; save(); drawForm(); drawDoc(); });
     $('#pb-dl').addEventListener('click', function () {
       var html = '<html><head><meta charset="utf-8"><title>' + esc(plan.title) + '</title><style>body{font-family:Calibri,Arial,sans-serif;font-size:11pt;color:#111}h4{font-size:18pt;color:#001257;margin:0}h5{font-size:13pt;color:#001257;margin:16pt 0 4pt}table{border-collapse:collapse;width:100%}th,td{border:1px solid #999;padding:4pt;text-align:left}.pb-d-k{font-size:9pt;letter-spacing:2pt;text-transform:uppercase;color:#BD2024;font-weight:bold}.pb-todo{color:#777;font-style:italic}.pb-d-foot{font-size:9pt;color:#555;margin-top:18pt}</style></head><body>' + doc.innerHTML + '</body></html>';
       var blob = new Blob(['﻿', html], { type: 'application/msword' }), a = document.createElement('a');
-      a.href = URL.createObjectURL(blob); a.download = (v['org.org'] ? v['org.org'].replace(/[^\w]+/g, '-') + '-' : '') + 'emergency-action-plan.doc';
+      a.href = URL.createObjectURL(blob); a.download = (v['org.org'] ? v['org.org'].replace(/[^\w]+/g, '-') + '-' : '') + plan.title.toLowerCase().replace(/[^\w]+/g, '-') + '.doc';
       document.body.appendChild(a); a.click(); setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 500);
     });
-    load(); drawForm(); drawDoc();
+    load(); drawPick(); drawForm(); drawDoc();
+  }
+
+  /* ---------- Recover: recovery roadmap with progress saved on the device ---------- */
+  function renderRoadmap() {
+    var box = $('#rm'); if (!box || !C.recovery) return;
+    var who = store.get('p365-rm-who') || 'home', done = {};
+    try { done = JSON.parse(store.get('p365-rm') || '{}') || {}; } catch (e) {}
+    function draw() {
+      var phases = C.recovery[who], total = 0, n = 0;
+      phases.forEach(function (ph, pi) { ph.steps.forEach(function (st, si) { total++; if (done[who + '-' + pi + '-' + si]) n++; }); });
+      $$('[data-rm-who]').forEach(function (b) { b.setAttribute('aria-pressed', b.getAttribute('data-rm-who') === who); });
+      $('#rm-count').textContent = n + ' of ' + total + ' steps done';
+      $('#rm-bar').style.width = (total ? Math.round(n / total * 100) : 0) + '%';
+      box.innerHTML = phases.map(function (ph, pi) {
+        var pn = ph.steps.filter(function (st, si) { return done[who + '-' + pi + '-' + si]; }).length;
+        return '<div class="rm-ph"><h3><span class="rm-pn">' + (pi + 1) + '</span>' + esc(ph.p) + ' <span class="rm-pc">' + pn + ' of ' + ph.steps.length + '</span></h3><ul>' + ph.steps.map(function (st, si) {
+          var id = who + '-' + pi + '-' + si;
+          return '<li><label class="rm-step"><input type="checkbox" data-rm="' + id + '"' + (done[id] ? ' checked' : '') + '><span><b>' + esc(st[0]) + '</b><span class="src">Source: ' + srcLink(st[1]) + '</span></span></label></li>';
+        }).join('') + '</ul></div>';
+      }).join('') + (who === 'work' ? '<p class="rm-more"><a href="' + BASE + 'prepare/#after-action">Start an after-action review in the Plan builder</a></p>' : '');
+    }
+    $('#rm-who').addEventListener('click', function (e) { var b = e.target.closest('[data-rm-who]'); if (!b) return; who = b.getAttribute('data-rm-who'); try { store.set('p365-rm-who', who); } catch (er) {} draw(); });
+    box.addEventListener('change', function (e) { var c = e.target; if (!c.hasAttribute('data-rm')) return; if (c.checked) done[c.getAttribute('data-rm')] = 1; else delete done[c.getAttribute('data-rm')]; try { store.set('p365-rm', JSON.stringify(done)); } catch (er) {} var y = window.scrollY; draw(); window.scrollTo(0, y); $('[data-rm="' + c.getAttribute('data-rm') + '"]').focus(); });
+    $('#rm-reset').addEventListener('click', function () { if (!window.confirm('Clear your progress on this roadmap?')) return; Object.keys(done).forEach(function (k) { if (k.indexOf(who + '-') === 0) delete done[k]; }); try { store.set('p365-rm', JSON.stringify(done)); } catch (er) {} draw(); });
+    draw();
   }
 
   function renderDashboard() {
@@ -1065,7 +1102,7 @@
   window.P365Print = P365Print;
 
   /* ---------- direct links: open the right tab or section, then scroll ---------- */
-  var TAB_FOR = { kit: 't-kit', checklists: 't-plan', 'contact-sheet': 't-sheet', 'supply-calculator': 't-calc', 'workplace-check': 't-work', 'plan-builder': 't-plan-b' };
+  var TAB_FOR = { kit: 't-kit', checklists: 't-plan', 'contact-sheet': 't-sheet', 'supply-calculator': 't-calc', 'workplace-check': 't-work', 'plan-builder': 't-plan-b', 'after-action': 't-plan-b' };
   function goToHash() {
     var h = location.hash.slice(1); if (!h) return;
     $$('.subnav [href]').forEach(function (a) { a.classList.toggle('on', a.getAttribute('href') === '#' + h); });
@@ -1083,7 +1120,7 @@
   locChanged();
   fetch(BASE + 'content.json', { cache: 'no-cache' }).then(function (r) { return r.json(); }).then(function (j) {
     C = j;
-    renderContacts(); renderCards(); renderKit(); renderChecklists(); initSheet(); initCalc(); renderWorkCheck(); renderPlanBuilder(); renderHazards(); renderBrowse(); renderRecover(); renderCalendar(); daysBg($('#calendar')); renderAbout();
+    renderContacts(); renderCards(); renderKit(); renderChecklists(); initSheet(); initCalc(); renderWorkCheck(); renderPlanBuilder(); renderHazards(); renderBrowse(); renderRecover(); renderRoadmap(); renderCalendar(); daysBg($('#calendar')); renderAbout();
     renderDashboard(); initRespond(); renderArea(); renderEmaDirectory(); buildIndex();
     searchBoxes.forEach(function (b) { if (b._run) b._run(); });
     if (PAGE !== 'respond') { goToHash(); window.addEventListener('hashchange', goToHash); }

@@ -629,6 +629,10 @@
    "desc": "Apply for assistance, find support and rebuild after a disaster.",
    "subs": [
     {
+     "t": "Recovery roadmap",
+     "a": "roadmap"
+    },
+    {
      "t": "Assistance",
      "a": "assistance"
     },
@@ -5577,6 +5581,338 @@
      ]
     }
    ]
+  },
+  {
+   "id": "aar",
+   "title": "After-action review",
+   "for": "Workplaces and teams",
+   "intro": "Records what happened after an incident or exercise, what worked, what needs to improve, and who will fix it by when.",
+   "src": [
+    {
+     "t": "FEMA Emergency Management Institute: using training and exercises for improvement",
+     "u": "https://emilms.fema.gov/is_0554/groups/83.html"
+    }
+   ],
+   "sections": [
+    {
+     "id": "org",
+     "h": "About the review",
+     "fields": [
+      {
+       "id": "org",
+       "l": "Organization",
+       "t": "text"
+      },
+      {
+       "id": "site",
+       "l": "Incident or exercise reviewed",
+       "t": "text"
+      },
+      {
+       "id": "date",
+       "l": "Date it happened",
+       "t": "date"
+      },
+      {
+       "id": "contact",
+       "l": "Who led this review (name or job title)",
+       "t": "text"
+      }
+     ]
+    },
+    {
+     "id": "what",
+     "h": "What happened",
+     "fields": [
+      {
+       "id": "summary",
+       "l": "Short summary of the incident or exercise",
+       "t": "area"
+      },
+      {
+       "id": "who",
+       "l": "Teams and partners involved",
+       "t": "area"
+      }
+     ]
+    },
+    {
+     "id": "worked",
+     "h": "What worked",
+     "fields": [
+      {
+       "id": "list",
+       "l": "Strengths to keep",
+       "t": "area"
+      }
+     ]
+    },
+    {
+     "id": "improve",
+     "h": "Areas for improvement and corrective actions",
+     "fields": [
+      {
+       "id": "rows",
+       "l": "Improvement plan",
+       "t": "rows",
+       "cols": [
+        "Area for improvement",
+        "Corrective action",
+        "Owner",
+        "Due"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "next",
+     "h": "Follow-up",
+     "fields": [
+      {
+       "id": "plan",
+       "l": "Plans, training or supplies to update",
+       "t": "area"
+      },
+      {
+       "id": "check",
+       "l": "When the team will check progress",
+       "t": "text"
+      }
+     ]
+    }
+   ]
   }
- ]
+ ],
+ "recovery": {
+  "home": [
+   {
+    "p": "First days",
+    "steps": [
+     [
+      "Return home only when officials say it's safe.",
+      {
+       "t": "Ready.gov: hurricanes",
+       "u": "https://www.ready.gov/hurricanes"
+      }
+     ],
+     [
+      "Stay out of flood water; it may have electricity in it.",
+      {
+       "t": "National Weather Service: during a flood",
+       "u": "https://www.weather.gov/safety/flood-during"
+      }
+     ],
+     [
+      "Before you clean up, take photos of the damage and make a list.",
+      {
+       "t": "Ready.gov: recovering from disaster",
+       "u": "https://www.ready.gov/recovering-disaster"
+      }
+     ],
+     [
+      "Save every receipt for repairs and cleanup.",
+      {
+       "t": "Ready.gov: recovering from disaster",
+       "u": "https://www.ready.gov/recovering-disaster"
+      }
+     ],
+     [
+      "Wear protective clothing during cleanup.",
+      {
+       "t": "Ready.gov: hurricanes",
+       "u": "https://www.ready.gov/hurricanes"
+      }
+     ],
+     [
+      "Run generators only outdoors and away from windows.",
+      {
+       "t": "Ready.gov: power outages",
+       "u": "https://www.ready.gov/power-outages"
+      }
+     ]
+    ]
+   },
+   {
+    "p": "First weeks",
+    "steps": [
+     [
+      "If you have insurance, contact your agent to file a claim.",
+      {
+       "t": "Ready.gov: recovering from disaster",
+       "u": "https://www.ready.gov/recovering-disaster"
+      }
+     ],
+     [
+      "Apply for FEMA assistance at DisasterAssistance.gov, in the FEMA app or by calling 1‑800‑621‑3362.",
+      {
+       "t": "FEMA: Disaster Survivor's Checklist",
+       "u": "https://www.fema.gov/fact-sheet/disaster-survivors-checklist"
+      }
+     ],
+     [
+      "Before you apply, have your insurance information and a description of your damage ready.",
+      {
+       "t": "DisasterAssistance.gov: application checklist",
+       "u": "https://www.disasterassistance.gov/get-assistance/application-checklist"
+      }
+     ],
+     [
+      "Expect a FEMA inspector to contact you, typically within 10 days of applying.",
+      {
+       "t": "FEMA: Disaster Survivor's Checklist",
+       "u": "https://www.fema.gov/fact-sheet/disaster-survivors-checklist"
+      }
+     ],
+     [
+      "Read your FEMA decision letter carefully.",
+      {
+       "t": "FEMA: Disaster Survivor's Checklist",
+       "u": "https://www.fema.gov/fact-sheet/disaster-survivors-checklist"
+      }
+     ],
+     [
+      "Ask about SBA disaster loans, which help homeowners and renters as well as businesses.",
+      {
+       "t": "SBA: disaster loans",
+       "u": "https://www.sba.gov/funding-programs/disaster-assistance"
+      }
+     ],
+     [
+      "Talk to someone if you're struggling: call or text the Disaster Distress Helpline at 1‑800‑985‑5990.",
+      {
+       "t": "SAMHSA: Disaster Distress Helpline",
+       "u": "https://www.samhsa.gov/find-help/helplines/disaster-distress-helpline"
+      }
+     ]
+    ]
+   },
+   {
+    "p": "Months ahead",
+    "steps": [
+     [
+      "Keep records of how assistance funds were used, and of all repair and cleanup costs, for at least three years.",
+      {
+       "t": "FEMA: Disaster Survivor's Checklist",
+       "u": "https://www.fema.gov/fact-sheet/disaster-survivors-checklist"
+      }
+     ],
+     [
+      "Keep your FEMA application up to date at DisasterAssistance.gov or by phone.",
+      {
+       "t": "FEMA: Disaster Survivor's Checklist",
+       "u": "https://www.fema.gov/fact-sheet/disaster-survivors-checklist"
+      }
+     ],
+     [
+      "Update your household plan and kit with what you learned.",
+      {
+       "t": "Ready.gov: make a plan",
+       "u": "https://www.ready.gov/plan"
+      }
+     ]
+    ]
+   }
+  ],
+  "work": [
+   {
+    "p": "First days",
+    "steps": [
+     [
+      "Account for every employee.",
+      {
+       "t": "OSHA: 29 CFR 1910.38, emergency action plans",
+       "u": "https://www.osha.gov/laws-regs/regulations/standardnumber/1910/1910.38"
+      }
+     ],
+     [
+      "Report a work-related fatality to OSHA within 8 hours, and an inpatient hospitalization, amputation or loss of an eye within 24 hours.",
+      {
+       "t": "OSHA: report a fatality or severe injury",
+       "u": "https://www.osha.gov/report"
+      }
+     ],
+     [
+      "Before cleanup, photograph the damage and make a list.",
+      {
+       "t": "Ready.gov: recovering from disaster",
+       "u": "https://www.ready.gov/recovering-disaster"
+      }
+     ],
+     [
+      "Save every receipt for repairs and cleanup.",
+      {
+       "t": "Ready.gov: recovering from disaster",
+       "u": "https://www.ready.gov/recovering-disaster"
+      }
+     ],
+     [
+      "If systems were hit by ransomware, disconnect affected devices from the network and report it.",
+      {
+       "t": "CISA: I've been hit by ransomware",
+       "u": "https://www.cisa.gov/stopransomware/ive-been-hit-ransomware"
+      }
+     ]
+    ]
+   },
+   {
+    "p": "First weeks",
+    "steps": [
+     [
+      "File insurance claims.",
+      {
+       "t": "Ready.gov: recovering from disaster",
+       "u": "https://www.ready.gov/recovering-disaster"
+      }
+     ],
+     [
+      "Share support with employees: the Disaster Distress Helpline (1‑800‑985‑5990) and 988.",
+      {
+       "t": "SAMHSA: Disaster Distress Helpline",
+       "u": "https://www.samhsa.gov/find-help/helplines/disaster-distress-helpline"
+      }
+     ],
+     [
+      "Ask about SBA disaster loans for businesses.",
+      {
+       "t": "SBA: disaster loans",
+       "u": "https://www.sba.gov/funding-programs/disaster-assistance"
+      }
+     ],
+     [
+      "Restore your essential functions in the order your business continuity plan sets.",
+      {
+       "t": "Ready.gov: business continuity",
+       "u": "https://www.ready.gov/business"
+      }
+     ]
+    ]
+   },
+   {
+    "p": "Months ahead",
+    "steps": [
+     [
+      "Hold an after-action review: what worked, what needs to improve, and who will fix it by when.",
+      {
+       "t": "FEMA Emergency Management Institute: using training and exercises for improvement",
+       "u": "https://emilms.fema.gov/is_0554/groups/83.html"
+      }
+     ],
+     [
+      "Update your emergency action plan, and review it with each employee when it changes.",
+      {
+       "t": "OSHA: 29 CFR 1910.38, emergency action plans",
+       "u": "https://www.osha.gov/laws-regs/regulations/standardnumber/1910/1910.38"
+      }
+     ],
+     [
+      "Keep records of all disaster-related costs.",
+      {
+       "t": "Ready.gov: recovering from disaster",
+       "u": "https://www.ready.gov/recovering-disaster"
+      }
+     ]
+    ]
+   }
+  ]
+ }
 }
