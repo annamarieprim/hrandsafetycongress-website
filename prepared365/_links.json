@@ -1,8 +1,8 @@
 {
- "checked": "2026-12-13T22:27Z",
- "total": 213,
- "ok": 163,
- "blocked": 50,
+ "checked": "2026-12-14T20:30Z",
+ "total": 216,
+ "ok": 164,
+ "blocked": 52,
  "broken": 0,
  "results": [
   {
@@ -215,6 +215,12 @@
    "url": "https://emd.wv.gov/",
    "status": 200,
    "final": "https://emd.wv.gov/",
+   "result": "ok"
+  },
+  {
+   "url": "https://emilms.fema.gov/is_0554/groups/83.html",
+   "status": 200,
+   "final": "https://emilms.fema.gov/is_0554/groups/83.html",
    "result": "ok"
   },
   {
@@ -744,6 +750,12 @@
    "result": "ok"
   },
   {
+   "url": "https://www.disasterassistance.gov/get-assistance/application-checklist",
+   "status": 200,
+   "final": "https://www.disasterassistance.gov/get-assistance/application-checklist",
+   "result": "ok"
+  },
+  {
    "url": "https://www.disasterassistance.gov/help/contact-us",
    "status": 200,
    "final": "https://www.disasterassistance.gov/help/contact-us",
@@ -788,6 +800,11 @@
   },
   {
    "url": "https://www.fema.gov/assistance/individual",
+   "status": 403,
+   "result": "blocked"
+  },
+  {
+   "url": "https://www.fema.gov/fact-sheet/disaster-survivors-checklist",
    "status": 403,
    "result": "blocked"
   },
@@ -1182,9 +1199,8 @@
   },
   {
    "url": "https://www.tn.gov/tema.html",
-   "status": 200,
-   "final": "https://www.tn.gov/tema.html",
-   "result": "ok"
+   "status": 403,
+   "result": "blocked"
   },
   {
    "url": "https://www.usfa.fema.gov/prevention/",
