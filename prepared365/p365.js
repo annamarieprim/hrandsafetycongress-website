@@ -792,6 +792,7 @@
       a.href = URL.createObjectURL(blob); a.download = (v['org.org'] ? v['org.org'].replace(/[^\w]+/g, '-') + '-' : '') + plan.title.toLowerCase().replace(/[^\w]+/g, '-') + '.doc';
       document.body.appendChild(a); a.click(); setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 500);
     });
+    window.addEventListener('hashchange', function () { if (location.hash === '#after-action' && plan.id !== 'aar') { var b = $('[data-plan="aar"]'); if (b) b.click(); } });
     load(); drawPick(); drawForm(); drawDoc();
   }
 
@@ -817,6 +818,42 @@
     $('#rm-who').addEventListener('click', function (e) { var b = e.target.closest('[data-rm-who]'); if (!b) return; who = b.getAttribute('data-rm-who'); try { store.set('p365-rm-who', who); } catch (er) {} draw(); });
     box.addEventListener('change', function (e) { var c = e.target; if (!c.hasAttribute('data-rm')) return; if (c.checked) done[c.getAttribute('data-rm')] = 1; else delete done[c.getAttribute('data-rm')]; try { store.set('p365-rm', JSON.stringify(done)); } catch (er) {} var y = window.scrollY; draw(); window.scrollTo(0, y); $('[data-rm="' + c.getAttribute('data-rm') + '"]').focus(); });
     $('#rm-reset').addEventListener('click', function () { if (!window.confirm('Clear your progress on this roadmap?')) return; Object.keys(done).forEach(function (k) { if (k.indexOf(who + '-') === 0) delete done[k]; }); try { store.set('p365-rm', JSON.stringify(done)); } catch (er) {} draw(); });
+    draw();
+  }
+
+  /* ---------- Prepare: tabletop exercise generator (content.json "ttx") ---------- */
+  function wordDownload(node, title, name) {
+    var html = '<html><head><meta charset="utf-8"><title>' + esc(title) + '</title><style>body{font-family:Calibri,Arial,sans-serif;font-size:11pt;color:#111}h4{font-size:18pt;color:#001257;margin:0}h5{font-size:13pt;color:#001257;margin:16pt 0 4pt}table{border-collapse:collapse;width:100%}th,td{border:1px solid #999;padding:4pt;text-align:left}.pb-d-k{font-size:9pt;letter-spacing:2pt;text-transform:uppercase;color:#BD2024;font-weight:bold}.pb-todo{color:#777;font-style:italic}.pb-d-foot{font-size:9pt;color:#555;margin-top:18pt}.tx-notes{border-bottom:1px solid #999;height:18pt}</style></head><body>' + node.innerHTML + '</body></html>';
+    var blob = new Blob(['﻿', html], { type: 'application/msword' }), a = document.createElement('a');
+    a.href = URL.createObjectURL(blob); a.download = name; document.body.appendChild(a); a.click(); setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 500);
+  }
+  function renderTTX() {
+    var doc = $('#tx-doc'); if (!doc || !C.ttx) return;
+    var T = C.ttx, st = {}; try { st = JSON.parse(store.get('p365-ttx') || '{}') || {}; } catch (e) {}
+    st.s = st.s || T.scenarios[0].id;
+    ['org', 'date', 'start', 'len'].forEach(function (k) { if (st[k]) $('#tx-' + k).value = st[k]; });
+    function save() { try { store.set('p365-ttx', JSON.stringify(st)); } catch (e) {} }
+    function clock(min) { var h = Math.floor(min / 60) % 24, m = min % 60, ap = h < 12 ? 'a.m.' : 'p.m.', hh = h % 12 || 12; return hh + ':' + (m < 10 ? '0' : '') + m + ' ' + ap; }
+    function draw() {
+      var sc = T.scenarios.filter(function (x) { return x.id === st.s; })[0] || T.scenarios[0];
+      $('#tx-scen').innerHTML = T.scenarios.map(function (x) { return '<button type="button" class="chip" aria-pressed="' + (x.id === sc.id) + '" data-sc="' + x.id + '">' + esc(x.t) + '</button>'; }).join('');
+      var org = $('#tx-org').value.trim(), date = $('#tx-date').value, len = +$('#tx-len').value, t0 = ($('#tx-start').value || '09:00').split(':'), start = (+t0[0]) * 60 + (+t0[1] || 0);
+      var intro = 10, wash = len >= 90 ? 20 : 15, mod = Math.floor((len - intro - wash) / sc.mods.length / 5) * 5, t = start;
+      var agenda = [['Welcome, objectives and ground rules', intro]].concat(sc.mods.map(function (m, i) { return ['Module ' + (i + 1) + ': ' + m.h, mod]; }), [['Hot wash', len - intro - wash - mod * sc.mods.length + wash]]);
+      var card = C.cards.filter(function (c) { return c.id === sc.card; })[0];
+      var h = '<p class="pb-d-k">Tabletop exercise</p><h4>' + esc(sc.t) + '</h4><p class="pb-d-meta">' + esc(org || '[Organization]') + (date ? ' · ' + esc(longDate(date)) : '') + ' · ' + (len === 60 ? '1 hour' : len === 120 ? '2 hours' : '90 minutes') + '</p>' +
+        '<h5>Objectives</h5><ul>' + sc.obj.map(function (o) { return '<li>' + esc(o) + '</li>'; }).join('') + '</ul>' +
+        '<h5>Ground rules</h5><ul>' + T.rules.map(function (r) { return '<li>' + esc(r) + '</li>'; }).join('') + '</ul>' +
+        '<h5>Agenda</h5><table><tbody>' + agenda.map(function (a) { var row = '<tr><td>' + clock(t) + '</td><td>' + esc(a[0]) + '</td></tr>'; t += a[1]; return row; }).join('') + '<tr><td>' + clock(t) + '</td><td>End</td></tr></tbody></table>' +
+        sc.mods.map(function (m, i) { return '<h5>Module ' + (i + 1) + ': ' + esc(m.h) + '</h5><p><i>' + esc(m.s) + '</i></p><p><b>Discussion questions</b></p><ol>' + m.q.map(function (q) { return '<li>' + esc(q) + '</li>'; }).join('') + '</ol><p class="tx-nl">Notes</p><div class="tx-notes"></div><div class="tx-notes"></div>'; }).join('') +
+        '<h5>Hot wash</h5><ol>' + T.hotwash.map(function (q) { return '<li>' + esc(q) + '</li>'; }).join('') + '</ol>' +
+        '<h5>After the exercise</h5><p>Record what worked, what needs to improve, and who will fix it by when in an after-action review (Prepared365 Plan builder: ' + location.origin + BASE + 'prepare/#after-action).' + (card ? ' For reference during discussion, see the quick card “' + esc(card.title) + '” (' + location.origin + BASE + 'respond/#' + card.id + ').' : '') + '</p>' +
+        '<p class="pb-d-foot">Prepared with Prepared365 (hrandsafetycongress.com/prepared365) in the format of ' + T.src.map(function (s) { return esc(s.t); }).join(' and ') + '. The scenario is fictional and for discussion only. In a real emergency, call 911.</p>';
+      doc.innerHTML = h;
+    }
+    $('#tx-scen').addEventListener('click', function (e) { var b = e.target.closest('[data-sc]'); if (!b) return; st.s = b.getAttribute('data-sc'); save(); draw(); $('[data-sc="' + st.s + '"]').focus(); });
+    ['org', 'date', 'start', 'len'].forEach(function (k) { $('#tx-' + k).addEventListener('input', function () { st[k] = this.value; save(); draw(); }); $('#tx-' + k).addEventListener('change', function () { st[k] = this.value; save(); draw(); }); });
+    $('#tx-dl').addEventListener('click', function () { var sc = T.scenarios.filter(function (x) { return x.id === st.s; })[0]; wordDownload(doc, 'Tabletop exercise: ' + sc.t, 'tabletop-exercise-' + sc.id + '.doc'); });
     draw();
   }
 
@@ -1102,7 +1139,7 @@
   window.P365Print = P365Print;
 
   /* ---------- direct links: open the right tab or section, then scroll ---------- */
-  var TAB_FOR = { kit: 't-kit', checklists: 't-plan', 'contact-sheet': 't-sheet', 'supply-calculator': 't-calc', 'workplace-check': 't-work', 'plan-builder': 't-plan-b', 'after-action': 't-plan-b' };
+  var TAB_FOR = { kit: 't-kit', checklists: 't-plan', 'contact-sheet': 't-sheet', 'supply-calculator': 't-calc', 'workplace-check': 't-work', 'plan-builder': 't-plan-b', 'after-action': 't-plan-b', 'tabletop': 't-ttx' };
   function goToHash() {
     var h = location.hash.slice(1); if (!h) return;
     $$('.subnav [href]').forEach(function (a) { a.classList.toggle('on', a.getAttribute('href') === '#' + h); });
@@ -1120,7 +1157,7 @@
   locChanged();
   fetch(BASE + 'content.json', { cache: 'no-cache' }).then(function (r) { return r.json(); }).then(function (j) {
     C = j;
-    renderContacts(); renderCards(); renderKit(); renderChecklists(); initSheet(); initCalc(); renderWorkCheck(); renderPlanBuilder(); renderHazards(); renderBrowse(); renderRecover(); renderRoadmap(); renderCalendar(); daysBg($('#calendar')); renderAbout();
+    renderContacts(); renderCards(); renderKit(); renderChecklists(); initSheet(); initCalc(); renderWorkCheck(); renderPlanBuilder(); renderTTX(); renderHazards(); renderBrowse(); renderRecover(); renderRoadmap(); renderCalendar(); daysBg($('#calendar')); renderAbout();
     renderDashboard(); initRespond(); renderArea(); renderEmaDirectory(); buildIndex();
     searchBoxes.forEach(function (b) { if (b._run) b._run(); });
     if (PAGE !== 'respond') { goToHash(); window.addEventListener('hashchange', goToHash); }

@@ -9,6 +9,7 @@
 <button class="chip" role="tab" type="button" id="t-calc" aria-controls="p-calc" aria-selected="false">Supply calculator</button>
 <button class="chip" role="tab" type="button" id="t-work" aria-controls="p-work" aria-selected="false">Workplace check</button>
 <button class="chip" role="tab" type="button" id="t-plan-b" aria-controls="p-plan-b" aria-selected="false">Plan builder</button>
+<button class="chip" role="tab" type="button" id="t-ttx" aria-controls="p-ttx" aria-selected="false">Tabletop exercise</button>
 </div>
 <div class="card" role="tabpanel" id="p-kit" aria-labelledby="t-kit">
 <h3>Emergency supply kit</h3>
@@ -75,6 +76,21 @@
 <div class="pb-grid"><form class="pb-form" id="pb-form" onsubmit="return false"></form>
 <div class="pb-doc-wrap"><p class="pb-doc-l">Your plan</p><div class="pb-doc" id="pb-doc" data-print-card></div>
 <div class="hero-actions noprint" style="margin-top:12px"><button class="btn" type="button" data-p365-print="#pb-doc" data-p365-print-title="Emergency action plan">Print plan</button><button class="btn ghost" type="button" id="pb-dl">Download (Word)</button><button class="btn ghost" type="button" id="pb-clear">Clear</button></div></div></div>
+</div>
+<div class="card pb-card" role="tabpanel" id="p-ttx" aria-labelledby="t-ttx" hidden>
+<h3>Tabletop exercise</h3>
+<p class="src" style="margin:0 0 6px">Build a ready-to-run, discussion-based exercise for your leadership, HR and safety teams, in the format of CISA's tabletop exercise packages. Print it or download it as a Word file.</p>
+<div class="tx-controls">
+<div class="pb-f"><p class="pb-lbl" id="tx-s-l">Scenario</p><div class="br-chips" id="tx-scen" role="group" aria-labelledby="tx-s-l"></div></div>
+<div class="tx-row">
+<div class="pb-f"><label for="tx-org">Organization</label><input type="text" id="tx-org"></div>
+<div class="pb-f"><label for="tx-date">Exercise date</label><input type="date" id="tx-date"></div>
+<div class="pb-f"><label for="tx-start">Start time</label><input type="time" id="tx-start" value="09:00"></div>
+<div class="pb-f"><label for="tx-len">Length</label><select id="tx-len"><option value="60">1 hour</option><option value="90" selected>90 minutes</option><option value="120">2 hours</option></select></div>
+</div></div>
+<p class="pb-doc-l">Your exercise</p>
+<div class="pb-doc tx-doc" id="tx-doc" data-print-card></div>
+<div class="hero-actions noprint" style="margin-top:12px"><button class="btn" type="button" data-p365-print="#tx-doc" data-p365-print-title="Tabletop exercise">Print exercise</button><button class="btn ghost" type="button" id="tx-dl">Download (Word)</button><a class="btn ghost" href="#after-action">Record results: after-action review</a></div>
 </div>
 </div>
 </section>

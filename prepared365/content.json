@@ -579,6 +579,10 @@
      "a": "plan-builder"
     },
     {
+     "t": "Tabletop exercise",
+     "a": "tabletop"
+    },
+    {
      "t": "365 Days of Preparedness",
      "a": "calendar"
     }
@@ -5911,6 +5915,236 @@
        "u": "https://www.ready.gov/recovering-disaster"
       }
      ]
+    ]
+   }
+  ]
+ },
+ "ttx": {
+  "src": [
+   {
+    "t": "CISA: Tabletop Exercise Packages",
+    "u": "https://www.cisa.gov/resources-tools/services/cisa-tabletop-exercise-packages"
+   },
+   {
+    "t": "FEMA Emergency Management Institute: using training and exercises for improvement",
+    "u": "https://emilms.fema.gov/is_0554/groups/83.html"
+   }
+  ],
+  "rules": [
+   "This is a discussion, not a test. There are no wrong answers.",
+   "Respond based on your current plans, policies and resources.",
+   "Take your time. Decisions are not made under time pressure.",
+   "Assume the scenario is real, and speak for your own role.",
+   "Note gaps and ideas; they become the after-action review."
+  ],
+  "hotwash": [
+   "What went well in our discussion today?",
+   "Where were our plans unclear, missing or out of date?",
+   "What should we change first, who will own it and by when?",
+   "Which people or partners should join the next exercise?"
+  ],
+  "scenarios": [
+   {
+    "id": "tornado",
+    "t": "Tornado",
+    "card": "tornado",
+    "obj": [
+     "Review how the organization receives warnings and moves people to shelter.",
+     "Confirm how everyone is accounted for afterward.",
+     "Identify the first steps to restore operations."
+    ],
+    "mods": [
+     {
+      "h": "Warning",
+      "s": "On a weekday afternoon, the National Weather Service issues a tornado watch for your county. About 40 minutes later, a tornado warning is issued for your area. Employees, visitors and contractors are on site.",
+      "q": [
+       "How would we learn about the watch and the warning, and who is watching for them?",
+       "Who decides that people move to shelter, and how is that announced?",
+       "Where are our shelter areas, and is there room for everyone, including visitors and people who need help moving?",
+       "How do remote or traveling employees find out?"
+      ]
+     },
+     {
+      "h": "Impact",
+      "s": "The tornado passes near the building. Part of the roof is damaged, power is out and phone service is spotty. A few people report minor injuries.",
+      "q": [
+       "How do we account for every person, and who reports missing people to responders?",
+       "Who calls 911, and who meets emergency crews?",
+       "How do we communicate with employees and families if phones and email are down?",
+       "Who decides whether anyone can go back into the building?"
+      ]
+     },
+     {
+      "h": "Recovery",
+      "s": "Two days later the area is safe, but the building will be closed for several weeks for repairs.",
+      "q": [
+       "Which essential functions must restart first, and where?",
+       "How do we support employees, including pay, schedules and emotional support?",
+       "Who documents damage for insurance, and when?",
+       "What do we tell customers, partners and the public, and who approves it?"
+      ]
+     }
+    ]
+   },
+   {
+    "id": "power",
+    "t": "Extended power outage",
+    "card": "power-outage",
+    "obj": [
+     "Review how the organization operates without power.",
+     "Identify safety risks such as heat, cold and generator use.",
+     "Decide when to close or relocate operations."
+    ],
+    "mods": [
+     {
+      "h": "Outage begins",
+      "s": "A regional outage cuts power to your facility at 9 a.m. The utility estimates restoration in 24 to 48 hours. Temperatures are extreme for the season.",
+      "q": [
+       "Which systems lose power first, and which have backup?",
+       "How do we keep people safe from heat or cold inside the building?",
+       "Who decides whether to send people home, and how is that communicated?",
+       "What do we do about medications, refrigeration or equipment that needs power?"
+      ]
+     },
+     {
+      "h": "Day two",
+      "s": "Power is still out. Some employees cannot reach work, and phone and internet service is unreliable.",
+      "q": [
+       "If we use generators, who makes sure they run only outdoors and away from windows?",
+       "How do we reach employees who have no power at home?",
+       "Which essential functions can run remotely or at another site?",
+       "What do customers and partners need to hear from us?"
+      ]
+     },
+     {
+      "h": "Restoration",
+      "s": "Power returns on the third morning.",
+      "q": [
+       "What must be checked before normal operations restart?",
+       "What costs and losses need to be documented?",
+       "What would we change in our plan or supplies?"
+      ]
+     }
+    ]
+   },
+   {
+    "id": "ransomware",
+    "t": "Ransomware attack",
+    "card": "cyber-incident",
+    "obj": [
+     "Review the cyber incident response plan and decision-making.",
+     "Confirm how the organization reports the incident.",
+     "Identify how essential work continues without key systems."
+    ],
+    "mods": [
+     {
+      "h": "Discovery",
+      "s": "Early Monday, employees cannot open files on the shared drive. A ransom note appears on several computers. Email still works.",
+      "q": [
+       "Who do employees tell first, and how quickly does that person act?",
+       "Who has authority to disconnect systems from the network?",
+       "Who reports the incident outside the organization, and to which agencies?",
+       "How do we communicate if we stop trusting our own email?"
+      ]
+     },
+     {
+      "h": "Spread",
+      "s": "By midday, payroll and scheduling systems are unavailable. A reporter calls asking about a data breach.",
+      "q": [
+       "Which essential functions can continue on paper or through other means?",
+       "Do we have backups we trust, and who confirms they are clean?",
+       "Who speaks to the media, and what do we say before the facts are known?",
+       "What do we tell employees about pay and personal information?"
+      ]
+     },
+     {
+      "h": "Recovery",
+      "s": "A week later, most systems are restored.",
+      "q": [
+       "What do we need to document for insurance, regulators and law enforcement?",
+       "What would have shortened the outage?",
+       "Which training or controls should change first?"
+      ]
+     }
+    ]
+   },
+   {
+    "id": "flood",
+    "t": "Flooding",
+    "card": "flood",
+    "obj": [
+     "Review flood warnings, travel decisions and closures.",
+     "Confirm how employees are kept off flooded roads.",
+     "Identify recovery steps for a damaged facility."
+    ],
+    "mods": [
+     {
+      "h": "Heavy rain",
+      "s": "After two days of heavy rain, a flood warning is issued for your area during the morning commute. Some roads near the facility are closing.",
+      "q": [
+       "Who decides whether to delay opening or close, and how fast can we announce it?",
+       "How do we tell employees not to drive through flood water?",
+       "Which employees, deliveries or visitors are already on the way?"
+      ]
+     },
+     {
+      "h": "Water rising",
+      "s": "Water begins entering the ground floor of the building. Employees are on site.",
+      "q": [
+       "When do we move people to higher floors or evacuate, and who decides?",
+       "How do we account for everyone?",
+       "Which equipment, records or supplies are at risk, and can they be protected safely?"
+      ]
+     },
+     {
+      "h": "Aftermath",
+      "s": "The water recedes overnight. The ground floor is damaged.",
+      "q": [
+       "Who confirms the building is safe to enter?",
+       "Who documents damage before cleanup begins?",
+       "How and where do essential functions continue in the meantime?"
+      ]
+     }
+    ]
+   },
+   {
+    "id": "threat",
+    "t": "Workplace violence threat",
+    "card": "workplace-violence",
+    "obj": [
+     "Review how threats are reported and escalated.",
+     "Confirm coordination with law enforcement.",
+     "Plan support for employees afterward."
+    ],
+    "mods": [
+     {
+      "h": "Concern reported",
+      "s": "An employee tells a supervisor that a former contractor has posted threatening messages about the workplace online.",
+      "q": [
+       "How do employees report threats, and do they know how?",
+       "Who reviews the report, and how quickly?",
+       "When do we contact law enforcement, and who does it?",
+       "What changes, if any, do we make to access to the building today?"
+      ]
+     },
+     {
+      "h": "Escalation",
+      "s": "The next morning, the former contractor is seen in the parking lot. A receptionist calls 911.",
+      "q": [
+       "How are employees alerted, and what are they told to do?",
+       "Who meets law enforcement, and what information do they need from us?",
+       "How do we account for everyone afterward?"
+      ]
+     },
+     {
+      "h": "Aftermath",
+      "s": "Police detain the person without injuries. Employees are shaken.",
+      "q": [
+       "What support do we offer employees, and who arranges it?",
+       "What do we communicate internally and externally, and who approves it?",
+       "What would we change in our threat reporting or building access?"
+      ]
+     }
     ]
    }
   ]
