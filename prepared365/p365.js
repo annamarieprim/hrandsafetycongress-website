@@ -857,6 +857,72 @@
     draw();
   }
 
+  /* ---------- Dashboard: "Help me find" guided helper (rules only, no AI) ---------- */
+  function renderHelpMeFind() {
+    var box = $('#hmf'); if (!box || !C.tools) return;
+    var a = {}, step = 0;
+    try { a = JSON.parse(store.get('p365-hmf') || '{}') || {}; if (a.done) step = 99; } catch (e) {}
+    var Q = [
+      { k: 'who', q: 'Who are you preparing?', o: [['home', 'Myself and my household'], ['work', 'A workplace'], ['both', 'Both']] },
+      { k: 'when', q: 'Where are you right now?', o: [['prepare', 'Getting ready'], ['now', 'Something is happening now'], ['after', 'Recovering after an emergency']] },
+      { k: 'hz', q: 'What concerns you most? Choose any that apply.', multi: true },
+      { k: 'size', q: 'How many employees work at the site?', o: [['small', '10 or fewer'], ['large', '11 or more']], only: function () { return a.who !== 'home' && a.when === 'prepare'; } }];
+    function save() { try { store.set('p365-hmf', JSON.stringify(a)); } catch (e) {} }
+    function steps() { return Q.filter(function (q) { return !q.only || q.only(); }).filter(function (q) { return !(a.when === 'now' && q.k === 'hz' && false); }); }
+    function chips(q) {
+      if (q.multi) {
+        var tp = C.topics.filter(function (t) { return t.id !== 'general' && t.id !== 'recovery' && (a.who !== 'home' || t.id !== 'work'); });
+        var sel = a.hz || [];
+        return '<div class="br-chips">' + tp.map(function (t) { return '<button type="button" class="chip" aria-pressed="' + (sel.indexOf(t.id) > -1) + '" data-hz="' + t.id + '">' + esc(t.t) + '</button>'; }).join('') + '</div>' +
+          '<div class="hmf-nav"><button type="button" class="btn" data-next>' + (sel.length ? 'Show my starting points' : 'Not sure: show the basics') + '</button></div>';
+      }
+      return '<div class="br-chips">' + q.o.map(function (o) { return '<button type="button" class="chip" aria-pressed="' + (a[q.k] === o[0]) + '" data-ans="' + q.k + '" data-v="' + o[0] + '">' + esc(o[1]) + '</button>'; }).join('') + '</div>';
+    }
+    function aud(x) { return a.who === 'both' || !x.aud || x.aud.indexOf(a.who) > -1; }
+    function hzScore(x) { var h = a.hz && a.hz.length ? a.hz : ['general']; return (x.hz || []).filter(function (z) { return h.indexOf(z) > -1; }).length; }
+    function results() {
+      var stage = a.when === 'now' ? 'respond' : a.when === 'after' ? 'recover' : 'prepare';
+      var tools = C.tools.filter(function (t) { return t.st === stage && aud(t); }).map(function (t) { return [t, hzScore(t) + ((t.hz || []).indexOf('general') > -1 ? 0.5 : 0) + (a.who !== 'home' && (t.hz || []).indexOf('work') > -1 ? 2 : 0) + (a.who === 'home' && t.aud && t.aud.length === 1 && t.aud[0] === 'home' ? 2 : 0) + (a.who !== 'home' && t.u === 'prepare/#workplace-check' ? 3 : 0) + (a.who !== 'home' && t.u === 'prepare/#plan-builder' ? 2 : 0)]; }).filter(function (x) { return a.when !== 'now' || hzScore(x[0]) > 0 || !(a.hz && a.hz.length); })
+        .sort(function (x, y) { return y[1] - x[1]; }).slice(0, 4).map(function (x) { return x[0]; });
+      var hz = a.hz && a.hz.length ? a.hz : [];
+      var cards = [];
+      if (hz.length) {
+        var pools = hz.map(function (z) { return C.cards.filter(function (c) { return aud(c) && (c.hz || [])[0] === z; }).concat(C.cards.filter(function (c) { return aud(c) && (c.hz || []).indexOf(z) > 0; })); });
+        for (var r = 0; cards.length < 6 && r < 12; r++) pools.forEach(function (pl) { var c = pl[r]; if (c && cards.indexOf(c) < 0 && cards.length < 6) cards.push(c); });
+      } else if (a.when !== 'after') cards = C.cards.filter(function (c) { return ['call-911', 'cpr', 'fire', 'tornado', 'evacuation', 'shelter-in-place'].indexOf(c.id) > -1; });
+      var lines = C.contacts.filter(function (c) { return c.id === '911' || (hz.length ? hz.some(function (z) { return (c.hz || []).indexOf(z) > -1; }) : false) || (a.when === 'after' && (c.hz || []).indexOf('recovery') > -1); }).slice(0, 5);
+      var li = function (href, t, s) { return '<li><a href="' + href + '">' + esc(t) + '</a>' + (s ? '<span>' + esc(s) + '</span>' : '') + '</li>'; };
+      var h = '';
+      if (a.when === 'now') h += '<div class="hmf-911"><b>If anyone is in danger, call 911 now.</b> Prepared365 is not an emergency or dispatch service.</div>';
+      h += '<div class="br-grid hmf-res">';
+      var cardsHTML = cards.length ? '<div class="br-g"><h3>' + (a.when === 'now' ? 'What to do right now' : 'Know what to do') + '</h3><ul>' + cards.map(function (c) { return li(BASE + 'respond/#' + c.id, c.title, c.for); }).join('') + '</ul></div>' : '';
+      if (a.when === 'now') h += cardsHTML;
+      if (tools.length) h += '<div class="br-g"><h3>' + (a.when === 'now' ? 'Live information' : 'Start here') + '</h3><ul>' + tools.map(function (t) { return li(BASE + t.u, t.t, t.s); }).join('') + '</ul>' +
+        (a.size === 'small' ? '<p class="hmf-note">OSHA allows an employer with 10 or fewer employees to communicate an emergency action plan orally instead of in writing. A written plan is still a good reference. <a href="https://www.osha.gov/laws-regs/regulations/standardnumber/1910/1910.38" rel="noopener">29 CFR 1910.38(b)</a></p>' : '') + '</div>';
+      if (a.when !== 'now') h += cardsHTML;
+      if (lines.length) h += '<div class="br-g"><h3>Help lines</h3><ul>' + lines.map(function (c) { return li(BASE + 'get-help/#' + (c.id === '911' ? 'call-911' : c.id), c.name + ' · ' + c.primary, c.note); }).join('') + '</ul></div>';
+      if (hz.length) h += '<div class="br-g"><h3>Everything on your topics</h3><ul>' + hz.map(function (z) { return li(BASE + 'learn/#browse-' + z, topicName(z), ''); }).join('') + '</ul></div>';
+      h += '</div><div class="hmf-nav"><button type="button" class="btn ghost" data-restart>Start over</button></div>';
+      return h;
+    }
+    function draw() {
+      var ss = steps();
+      if (step >= ss.length) { a.done = 1; save(); box.innerHTML = '<p class="hmf-k">Your starting points</p>' + results(); return; }
+      var q = ss[step];
+      box.innerHTML = '<p class="hmf-k">Question ' + (step + 1) + ' of ' + ss.length + '</p><h3 class="hmf-q" tabindex="-1">' + esc(q.q) + '</h3>' + chips(q) + (step ? '<div class="hmf-nav"><button type="button" class="chip" data-back>Back</button></div>' : '');
+    }
+    function focusQ() { var h = $('.hmf-q, .hmf-k', box); if (h) { h.setAttribute('tabindex', '-1'); h.focus({ preventScroll: true }); } }
+    box.addEventListener('click', function (e) {
+      var t = e.target.closest('button'); if (!t) return;
+      if (t.hasAttribute('data-ans')) { a[t.getAttribute('data-ans')] = t.getAttribute('data-v'); delete a.done; if (a.who === 'home') delete a.size; step++; save(); draw(); focusQ(); }
+      else if (t.hasAttribute('data-hz')) { var z = t.getAttribute('data-hz'); a.hz = a.hz || []; var i = a.hz.indexOf(z); if (i > -1) a.hz.splice(i, 1); else a.hz.push(z); save(); draw(); var b2 = $('[data-hz="' + z + '"]', box); if (b2) b2.focus(); }
+      else if (t.hasAttribute('data-next')) { step++; draw(); focusQ(); }
+      else if (t.hasAttribute('data-back')) { step = Math.max(0, step - 1); delete a.done; draw(); focusQ(); }
+      else if (t.hasAttribute('data-restart')) { a = {}; step = 0; save(); draw(); focusQ(); }
+    });
+    draw();
+  }
+
   function renderDashboard() {
     var t;
     if ((t = $('[data-tile="prepare"]'))) {
@@ -1158,7 +1224,7 @@
   fetch(BASE + 'content.json', { cache: 'no-cache' }).then(function (r) { return r.json(); }).then(function (j) {
     C = j;
     renderContacts(); renderCards(); renderKit(); renderChecklists(); initSheet(); initCalc(); renderWorkCheck(); renderPlanBuilder(); renderTTX(); renderHazards(); renderBrowse(); renderRecover(); renderRoadmap(); renderCalendar(); daysBg($('#calendar')); renderAbout();
-    renderDashboard(); initRespond(); renderArea(); renderEmaDirectory(); buildIndex();
+    renderDashboard(); renderHelpMeFind(); initRespond(); renderArea(); renderEmaDirectory(); buildIndex();
     searchBoxes.forEach(function (b) { if (b._run) b._run(); });
     if (PAGE !== 'respond') { goToHash(); window.addEventListener('hashchange', goToHash); }
   }).catch(function () {
