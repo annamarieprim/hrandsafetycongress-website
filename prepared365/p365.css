@@ -732,3 +732,14 @@ footer.ft .wrap{display:grid;gap:10px}
 .pb-pick .chip[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
 @media (prefers-reduced-motion:reduce){.rm-bar{transition:none}}
 @media (max-width:900px){#rm{grid-template-columns:1fr;gap:28px}}
+/* tabletop exercise */
+.tx-controls{margin:16px 0 22px}
+.tx-row{display:grid;grid-template-columns:2fr 1.2fr 1fr 1fr;gap:12px}
+.pb-f select{width:100%;font:inherit;font-size:16px;padding:10px 12px;border:1.5px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink)}
+.pb-f input[type=time]{width:100%;font:inherit;font-size:16px;padding:10px 12px;border:1.5px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink)}
+.tx-doc{max-height:none}
+.tx-doc ol,.tx-doc ul{margin:0 0 8px;padding-left:20px}
+.tx-doc li{margin:0 0 4px}
+.tx-nl{font-size:12px;font-weight:700;color:#4A5470;margin:8px 0 0!important;text-transform:uppercase;letter-spacing:.08em}
+.tx-notes{border-bottom:1px solid #c9ccd6;height:26px}
+@media (max-width:760px){.tx-row{grid-template-columns:1fr 1fr}}
