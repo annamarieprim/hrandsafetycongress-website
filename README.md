@@ -1,6 +1,6 @@
 # hrandsafetycongress.com
 
-Static website for HR + Safety Congress™. Plain HTML, no build step.
+Static website for HR + Safety Congress®. Plain HTML, no build step.
 
 - Pages live in folders (`/renew/index.html` → hrandsafetycongress.com/renew).
 - Images and the recap video are in `/assets`.

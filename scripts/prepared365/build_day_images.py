@@ -40,7 +40,7 @@ sup{{font-size:.42em;vertical-align:super;line-height:0;margin-left:.06em}}
 .cta i{{display:block;font-style:normal;font-size:{18 if sq else 15}px;color:#4A5470;margin-top:4px}}
 '''
     body=f'''<div class="main"><p class="tip">{tip["t"]}</p><p class="src">Source: {tip["s"]["t"]}</p></div>
-<div class="band"><div class="brand"><img class="seal" src="{LOGO}" alt=""><div class="wmb"><p class="by">HR + Safety Congress<sup>TM</sup></p><div class="wm">Prepared<span class="n">365{RING}</span></div></div></div>
+<div class="band"><div class="brand"><img class="seal" src="{LOGO}" alt=""><div class="wmb"><p class="by">HR + Safety Congress<sup>®</sup></p><div class="wm">Prepared<span class="n">365{RING}</span></div></div></div>
 <div class="cta"><b>Stay prepared.</b><span>Subscribe today</span><i>hrandsafetycongress.com/subscribe</i></div></div>'''
     return f'<!doctype html><html><head><meta charset="utf-8"><style>{css}</style></head><body>{body}</body></html>'
 def main():
