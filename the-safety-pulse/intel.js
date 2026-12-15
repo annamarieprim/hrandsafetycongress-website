@@ -107,7 +107,7 @@
       (file ? '<a class="ic-btn" href="data/' + file + '.json" download>Source data (JSON)</a>' : '') + '</div>';
   }
   function provenanceRows(meta) {
-    return [[], ['Source', meta.source], ['Source link', meta.source_url], ['Reporting period', meta.reporting_period || ''], ['Last successful refresh (UTC)', meta.refreshed_at || 'never'], ['Status', meta.finality || ''], ['Note', meta.status_note || ''], ['Downloaded from', 'The Safety Pulse™ (HR + Safety Congress™), ' + location.origin + '/the-safety-pulse/']];
+    return [[], ['Source', meta.source], ['Source link', meta.source_url], ['Reporting period', meta.reporting_period || ''], ['Last successful refresh (UTC)', meta.refreshed_at || 'never'], ['Status', meta.finality || ''], ['Note', meta.status_note || ''], ['Downloaded from', 'The Safety Pulse™ (HR + Safety Congress®), ' + location.origin + '/the-safety-pulse/']];
   }
 
   /* ---------------------------------------------------------------- card builder */

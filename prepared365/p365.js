@@ -1182,7 +1182,7 @@
       var today = new Date().toLocaleDateString(undefined, { year: 'numeric', month: 'long', day: 'numeric' });
       box = document.createElement('div');
       box.id = 'p365-print';
-      box.innerHTML = '<div class="pp-head"><span class="pp-mark">Prepared<span>365</span></span><span class="pp-by">Powered by HR <span class="plus">+</span> Safety Congress<sup class="tm">TM</sup></span></div>' +
+      box.innerHTML = '<div class="pp-head"><span class="pp-mark">Prepared<span>365</span></span><span class="pp-by">Powered by HR <span class="plus">+</span> Safety Congress<sup class="tm">®</sup></span></div>' +
         (title ? '<h2 class="pp-title">' + esc(title) + '</h2>' : '') +
         '<div class="pp-body"></div>' +
         '<div class="pp-foot"><b>In an emergency, call 911.</b> Prepared365 shares information from official sources and is not an emergency service.<br>' +

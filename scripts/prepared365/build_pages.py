@@ -40,14 +40,14 @@ def head(title, desc, canonical, og=None, og_alt=None):
 <meta name="description" content="{E(desc)}">
 <link rel="canonical" href="https://hrandsafetycongress.com{canonical}">
 <meta property="og:type" content="website">
-<meta property="og:site_name" content="HR + Safety Congress™">
+<meta property="og:site_name" content="HR + Safety Congress®">
 <meta property="og:title" content="{E(title)}">
 <meta property="og:description" content="{E(desc)}">
 <meta property="og:url" content="https://hrandsafetycongress.com{canonical}">
 <meta property="og:image" content="{ogu}">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="{E(og_alt or (title.split(' | ')[0] + ', Prepared365, powered by HR + Safety Congress™'))}">
+<meta property="og:image:alt" content="{E(og_alt or (title.split(' | ')[0] + ', Prepared365, powered by HR + Safety Congress®'))}">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="{ogu}">
 <meta name="theme-color" content="#001257">
@@ -80,7 +80,7 @@ BANNER = '''<div class="e911" role="region" aria-label="Emergency contacts">
 
 SITE = '''<header class="site">
 <div class="wrap">
-<a class="brand" href="/"><img src="/assets/hrsc-logo.png" alt="HR + Safety Congress logo" width="44" height="44"><span>HR <span class="plus">+</span> Safety Congress<sup class="tm">TM</sup></span></a>
+<a class="brand" href="/"><img src="/assets/hrsc-logo.png" alt="HR + Safety Congress logo" width="44" height="44"><span>HR <span class="plus">+</span> Safety Congress<sup class="tm">®</sup></span></a>
 <nav aria-label="Site"><a href="/">Home</a><a href="/the-safety-pulse/">Safety Pulse</a><a href="/renew/">RENEW.</a><a href="/subscribe/">Subscribe</a></nav>
 </div>
 </header>'''
@@ -165,7 +165,7 @@ def subnav(sec):
 
 
 def section_page(sec, body):
-    return f'''{head(sec["title"] + " | Prepared365 | HR + Safety Congress™", "Prepared365 " + sec["title"] + ": " + sec["desc"], sec["url"])}
+    return f'''{head(sec["title"] + " | Prepared365 | HR + Safety Congress®", "Prepared365 " + sec["title"] + ": " + sec["desc"], sec["url"])}
 <body data-page="{sec["id"]}">
 <a class="hsc-skip" href="#main">Skip to main content</a>
 {BANNER}
@@ -221,7 +221,7 @@ def tiles():
 
 
 def dashboard(body):
-    return f'''{head("Prepared365 | HR + Safety Congress™", "Prepared365, powered by HR + Safety Congress™: verified emergency help lines, live National Weather Service alerts, quick reference cards from official sources, and free preparedness tools for workplaces and families.", "/prepared365/")}
+    return f'''{head("Prepared365 | HR + Safety Congress®", "Prepared365, powered by HR + Safety Congress®: verified emergency help lines, live National Weather Service alerts, quick reference cards from official sources, and free preparedness tools for workplaces and families.", "/prepared365/")}
 <body data-page="dashboard">
 <a class="hsc-skip" href="#main">Skip to main content</a>
 {BANNER}
@@ -288,7 +288,7 @@ def day_pages():
 </div>
 </div>
 </section>'''
-        page = f'''{head(title, tip["t"] + " Source: " + tip["s"]["t"] + ". One preparedness action a day from Prepared365, powered by HR + Safety Congress™.", url, img, tip["t"] + " Source: " + tip["s"]["t"])}
+        page = f'''{head(title, tip["t"] + " Source: " + tip["s"]["t"] + ". One preparedness action a day from Prepared365, powered by HR + Safety Congress®.", url, img, tip["t"] + " Source: " + tip["s"]["t"])}
 <body data-page="day">
 <a class="hsc-skip" href="#main">Skip to main content</a>
 {BANNER}
