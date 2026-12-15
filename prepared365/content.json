@@ -5234,6 +5234,7 @@
    "t": "Emergency supply kit",
    "s": "Ready.gov's basic disaster supplies, checked off as you go.",
    "u": "prepare/#kit",
+   "st": "prepare",
    "hz": [
     "general",
     "weather"
@@ -5247,6 +5248,7 @@
    "t": "Plans and checklists",
    "s": "Household, workplace and personal plan checklists.",
    "u": "prepare/#checklists",
+   "st": "prepare",
    "hz": [
     "general"
    ],
@@ -5259,6 +5261,7 @@
    "t": "Emergency contact sheet",
    "s": "A printable sheet with your contacts and a QR code.",
    "u": "prepare/#contact-sheet",
+   "st": "prepare",
    "hz": [
     "general"
    ],
@@ -5270,6 +5273,7 @@
    "t": "Emergency supply calculator",
    "s": "Water and food for your household, from Ready.gov guidance.",
    "u": "prepare/#supply-calculator",
+   "st": "prepare",
    "hz": [
     "general",
     "weather",
@@ -5283,6 +5287,7 @@
    "t": "Workplace preparedness check",
    "s": "OSHA emergency action plan elements and next steps.",
    "u": "prepare/#workplace-check",
+   "st": "prepare",
    "hz": [
     "work",
     "general"
@@ -5295,6 +5300,7 @@
    "t": "365 Days of Preparedness",
    "s": "One sourced action a day and a theme each month.",
    "u": "prepare/#calendar",
+   "st": "prepare",
    "hz": [
     "general"
    ],
@@ -5307,6 +5313,7 @@
    "t": "Live alerts and forecast",
    "s": "National Weather Service alerts and forecast for your area.",
    "u": "local/#alerts",
+   "st": "respond",
    "hz": [
     "weather"
    ],
@@ -5319,6 +5326,7 @@
    "t": "Roads and travel",
    "s": "Your state's official 511 road conditions.",
    "u": "local/#travel",
+   "st": "respond",
    "hz": [
     "weather"
    ],
@@ -5331,6 +5339,7 @@
    "t": "Air quality",
    "s": "AirNow air quality and fire and smoke map.",
    "u": "local/#air-quality",
+   "st": "respond",
    "hz": [
     "weather",
     "chemical"
@@ -5341,9 +5350,70 @@
    ]
   },
   {
+   "t": "Plan builder: emergency action plan",
+   "s": "A written plan covering OSHA's minimum elements, to print or download.",
+   "u": "prepare/#plan-builder",
+   "hz": [
+    "work",
+    "general",
+    "fire",
+    "weather"
+   ],
+   "aud": [
+    "work"
+   ],
+   "st": "prepare"
+  },
+  {
+   "t": "Tabletop exercise",
+   "s": "A ready-to-run exercise packet for five scenarios.",
+   "u": "prepare/#tabletop",
+   "hz": [
+    "work",
+    "weather",
+    "utilities",
+    "cyber",
+    "violence"
+   ],
+   "aud": [
+    "work"
+   ],
+   "st": "prepare"
+  },
+  {
+   "t": "Recovery roadmap",
+   "s": "Step-by-step recovery for households and organizations, with progress saved.",
+   "u": "recover/#roadmap",
+   "hz": [
+    "recovery",
+    "general",
+    "weather",
+    "fire"
+   ],
+   "aud": [
+    "home",
+    "work"
+   ],
+   "st": "recover"
+  },
+  {
+   "t": "After-action review",
+   "s": "Record what worked, what to improve and who owns each fix.",
+   "u": "prepare/#after-action",
+   "hz": [
+    "recovery",
+    "work"
+   ],
+   "aud": [
+    "work"
+   ],
+   "st": "recover"
+  },
+  {
    "t": "Disaster assistance",
    "s": "Where to apply for help, loans and support after a disaster.",
    "u": "recover/#assistance",
+   "st": "recover",
    "hz": [
     "recovery",
     "weather"
@@ -5357,6 +5427,7 @@
    "t": "State emergency management agencies",
    "s": "All 56 state and territory agencies.",
    "u": "get-help/#state-ema",
+   "st": "respond",
    "hz": [
     "general",
     "recovery"
