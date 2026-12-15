@@ -7,9 +7,9 @@
   "finality": "Official publications",
   "reporting_period": "Published through 2026-12-08; 2026 counts are year to date",
   "refreshed_at": "2026-12-12T15:54:18Z",
-  "last_attempt": "2026-12-12T15:54:18Z",
-  "ok": true,
-  "error": null
+  "last_attempt": "2026-12-15T08:38:37Z",
+  "ok": false,
+  "error": "HTTP Error 403: Forbidden"
  },
  "data": {
   "documents": [

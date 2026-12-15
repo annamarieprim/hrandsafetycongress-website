@@ -1,13 +1,12 @@
 {
- "run_at": "2026-12-14T02:28:04Z",
+ "run_at": "2026-12-15T08:38:37Z",
  "log": [
   "--- fema",
   "[ok] fema",
   "--- kev",
   "[ok] kev",
   "--- federal_register",
-  "  Federal Register agencies matched: {'federal-emergency-management-agency': 'FEMA', 'mine-safety-and-health-administration': 'MSHA', 'occupational-safety-and-health-administration': 'OSHA'}",
-  "[ok] federal_register",
+  "[FAILED] federal_register: HTTP Error 403: Forbidden",
   "--- workforce",
   "  BLS note: Unable to get Catalog Data for series JTS000000000000000JOR",
   "[ok] workforce",
@@ -33,17 +32,17 @@
   "kev": {
    "title": "Known Exploited Vulnerabilities",
    "ok": true,
-   "refreshed_at": "2026-12-14T02:28:04Z",
-   "last_attempt": "2026-12-14T02:28:04Z",
+   "refreshed_at": "2026-12-15T08:38:37Z",
+   "last_attempt": "2026-12-15T08:38:37Z",
    "error": null,
    "reporting_period": "Catalog version 2026.12.11, released 2026-12-11"
   },
   "federal_register": {
    "title": "Regulatory and safety developments",
-   "ok": true,
+   "ok": false,
    "refreshed_at": "2026-12-12T15:54:18Z",
-   "last_attempt": "2026-12-12T15:54:18Z",
-   "error": null,
+   "last_attempt": "2026-12-15T08:38:37Z",
+   "error": "HTTP Error 403: Forbidden",
    "reporting_period": "Published through 2026-12-08; 2026 counts are year to date"
   },
   "workforce": {
