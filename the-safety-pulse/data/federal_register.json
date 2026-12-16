@@ -5,14 +5,47 @@
   "source_url": "https://www.federalregister.gov/developers/documentation/api/v1",
   "kind": "published",
   "finality": "Official publications",
-  "reporting_period": "Published through 2026-12-08; 2026 counts are year to date",
-  "refreshed_at": "2026-12-12T15:54:18Z",
-  "last_attempt": "2026-12-15T08:38:37Z",
-  "ok": false,
-  "error": "HTTP Error 403: Forbidden"
+  "reporting_period": "Published through 2026-12-15; 2026 counts are year to date",
+  "refreshed_at": "2026-12-16T05:01:38Z",
+  "last_attempt": "2026-12-16T05:01:38Z",
+  "ok": true,
+  "error": null
  },
  "data": {
   "documents": [
+   {
+    "id": "2026-25508",
+    "title": "Agency Information Collection Activities: Proposed Collection; Comment Request; Generic Clearance for the Multi-Modal Mixed Methods Collection of Information To Inform Agency Marketing and Outreach",
+    "type": "Notice",
+    "date": "2026-12-15",
+    "url": "https://www.federalregister.gov/documents/2026/12/15/2026-25508/agency-information-collection-activities-proposed-collection-comment-request-generic-clearance-for",
+    "abstract": "The Federal Emergency Management Agency (FEMA), as part of its continuing effort to reduce paperwork and respondent burden, invites the general public to take this opportunity to comment on extension of a currently approved information collection. In accordance with the Paperwork Reduction Act of 1995, this notice seeks comments concerning gathering insights from customers and stakeholders about t",
+    "agencies": [
+     "FEMA"
+    ]
+   },
+   {
+    "id": "2026-25519",
+    "title": "CCP Joint Venture; Application for Permanent Variance and Interim Order; Grant of Interim Order; Request for Comments",
+    "type": "Notice",
+    "date": "2026-12-15",
+    "url": "https://www.federalregister.gov/documents/2026/12/15/2026-25519/ccp-joint-venture-application-for-permanent-variance-and-interim-order-grant-of-interim-order",
+    "abstract": "In this notice, OSHA announces the application of CPP Joint Venture (CCP) for a permanent variance and interim order from provisions of the OSHA standard that regulates work in compressed-air environments, presents the agency's preliminary finding on CCP's application, and announces the granting of an interim order. OSHA invites the public to submit comments on the variance application to assist t",
+    "agencies": [
+     "OSHA"
+    ]
+   },
+   {
+    "id": "2026-25510",
+    "title": "Maritime Advisory Committee on Occupational Safety and Health (MACOSH); Charter Renewal",
+    "type": "Notice",
+    "date": "2026-12-15",
+    "url": "https://www.federalregister.gov/documents/2026/12/15/2026-25510/maritime-advisory-committee-on-occupational-safety-and-health-macosh-charter-renewal",
+    "abstract": "The Secretary of Labor has approved the renewal of the MACOSH charter. The renewed charter will expire two years from its filing date.",
+    "agencies": [
+     "OSHA"
+    ]
+   },
    {
     "id": "2026-24822",
     "title": "Agency Information Collection Activities: Proposed Collection, Comment Request; Fire Management Assistance Grant Program",
@@ -124,17 +157,6 @@
     ]
    },
    {
-    "id": "2026-24186",
-    "title": "Changes in Flood Hazard Determinations",
-    "type": "Notice",
-    "date": "2026-11-30",
-    "url": "https://www.federalregister.gov/documents/2026/11/30/2026-24186/changes-in-flood-hazard-determinations",
-    "abstract": "New or modified Base (1-percent annual chance) Flood Elevations (BFEs), base flood depths, Special Flood Hazard Area (SFHA) boundaries or zone designations, and/or regulatory floodways (hereinafter referred to as flood hazard determinations) as shown on the indicated Letter of Map Revision (LOMR) for each of the communities listed in the table below are finalized. Each LOMR revises the Flood Insur",
-    "agencies": [
-     "FEMA"
-    ]
-   },
-   {
     "id": "2026-23500",
     "title": "Advisory Committee on Construction Safety and Health (ACCSH): Charter Renewal",
     "type": "Notice",
@@ -163,28 +185,6 @@
     "date": "2026-11-18",
     "url": "https://www.federalregister.gov/documents/2026/11/18/2026-23492/tuv-sud-america-inc-applications-for-expansion-of-recognition",
     "abstract": "In this notice, OSHA announces the applications of TUV SUD America, Inc. for expansion of the scope of recognition as a Nationally Recognized Testing Laboratory (NRTL) and presents the agency's preliminary finding to grant the application.",
-    "agencies": [
-     "OSHA"
-    ]
-   },
-   {
-    "id": "2026-23491",
-    "title": "The Hazard Communication Standard; Extension of the Office of Management and Budget's Approval of Information Collection (Paperwork) Requirements",
-    "type": "Notice",
-    "date": "2026-11-18",
-    "url": "https://www.federalregister.gov/documents/2026/11/18/2026-23491/the-hazard-communication-standard-extension-of-the-office-of-management-and-budgets-approval-of",
-    "abstract": "OSHA solicits public comments concerning the proposal to extend the Office of Management and Budget's (OMB) approval of the information collection requirements specified in the Hazard Communication Standard.",
-    "agencies": [
-     "OSHA"
-    ]
-   },
-   {
-    "id": "2026-23486",
-    "title": "Electric Power Generation, Transmission, and Distribution Standards for Construction and General Industry and Electrical Protective Equipment Standards for Construction and General Industry; Extension of the Office of Management and Budget's (OMB) Approval of Information Collection (Paperwork) Requirements",
-    "type": "Notice",
-    "date": "2026-11-18",
-    "url": "https://www.federalregister.gov/documents/2026/11/18/2026-23486/electric-power-generation-transmission-and-distribution-standards-for-construction-and-general",
-    "abstract": "OSHA solicits public comments concerning the proposal to extend the Office of Management and Budget's (OMB) approval of the information collection requirements specified in the Electric Power Generation, Transmission, and Distribution Standards for Construction and General Industry and Electrical Protective Equipment Standards for Construction and General Industry.",
     "agencies": [
      "OSHA"
     ]
@@ -285,7 +285,7 @@
     "2023": 509,
     "2024": 606,
     "2025": 226,
-    "2026": 228
+    "2026": 229
    },
    "MSHA": {
     "2021": 42,
@@ -301,7 +301,7 @@
     "2023": 117,
     "2024": 147,
     "2025": 124,
-    "2026": 99
+    "2026": 101
    }
   }
  }
