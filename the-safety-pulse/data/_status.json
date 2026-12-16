@@ -1,5 +1,5 @@
 {
- "run_at": "2026-12-16T05:01:38Z",
+ "run_at": "2026-12-16T20:16:05Z",
  "log": [
   "--- fema",
   "[ok] fema",
@@ -9,6 +9,7 @@
   "  Federal Register agencies matched: {'federal-emergency-management-agency': 'FEMA', 'mine-safety-and-health-administration': 'MSHA', 'occupational-safety-and-health-administration': 'OSHA'}",
   "[ok] federal_register",
   "--- workforce",
+  "  BLS note: Unable to get Catalog Data for series JTS000000000000000QUR",
   "  BLS note: Unable to get Catalog Data for series JTS000000000000000JOR",
   "[ok] workforce",
   "--- cfoi",
@@ -33,10 +34,10 @@
   "kev": {
    "title": "Known Exploited Vulnerabilities",
    "ok": true,
-   "refreshed_at": "2026-12-16T05:01:38Z",
-   "last_attempt": "2026-12-16T05:01:38Z",
+   "refreshed_at": "2026-12-16T20:16:05Z",
+   "last_attempt": "2026-12-16T20:16:05Z",
    "error": null,
-   "reporting_period": "Catalog version 2026.12.15, released 2026-12-15"
+   "reporting_period": "Catalog version 2026.12.16, released 2026-12-16"
   },
   "federal_register": {
    "title": "Regulatory and safety developments",
@@ -73,10 +74,10 @@
   "overdose": {
    "title": "Provisional drug overdose deaths",
    "ok": true,
-   "refreshed_at": "2026-12-12T15:46:38Z",
-   "last_attempt": "2026-12-12T15:46:38Z",
+   "refreshed_at": "2026-12-16T20:16:05Z",
+   "last_attempt": "2026-12-16T20:16:05Z",
    "error": null,
-   "reporting_period": "12-month periods ending 2020-01 to 2026-06"
+   "reporting_period": "12-month periods ending 2020-01 to 2026-07"
   }
  }
 }
