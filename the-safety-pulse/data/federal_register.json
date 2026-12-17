@@ -5,14 +5,58 @@
   "source_url": "https://www.federalregister.gov/developers/documentation/api/v1",
   "kind": "published",
   "finality": "Official publications",
-  "reporting_period": "Published through 2026-12-15; 2026 counts are year to date",
-  "refreshed_at": "2026-12-16T05:01:38Z",
-  "last_attempt": "2026-12-16T05:01:38Z",
+  "reporting_period": "Published through 2026-12-17; 2026 counts are year to date",
+  "refreshed_at": "2026-12-17T17:13:13Z",
+  "last_attempt": "2026-12-17T17:13:13Z",
   "ok": true,
   "error": null
  },
  "data": {
   "documents": [
+   {
+    "id": "2026-25739",
+    "title": "Concrete and Masonry Construction Standard; Extension of the Office of Management and Budget's (OMB) Approval of Information Collection (Paperwork) Requirements",
+    "type": "Notice",
+    "date": "2026-12-17",
+    "url": "https://www.federalregister.gov/documents/2026/12/17/2026-25739/concrete-and-masonry-construction-standard-extension-of-the-office-of-management-and-budgets-omb",
+    "abstract": "OSHA solicits public comments concerning the proposal to extend the Office of Management and Budget's (OMB) approval of the information collection requirements specified in the Concrete and Masonry Construction Standard.",
+    "agencies": [
+     "OSHA"
+    ]
+   },
+   {
+    "id": "2026-25737",
+    "title": "Personal Protective Equipment for General Industry; Extension of the Office of Management and Budget's (OMB) Approval of Information Collection (Paperwork) Requirements",
+    "type": "Notice",
+    "date": "2026-12-17",
+    "url": "https://www.federalregister.gov/documents/2026/12/17/2026-25737/personal-protective-equipment-for-general-industry-extension-of-the-office-of-management-and-budgets",
+    "abstract": "OSHA solicits public comments concerning the proposal to extend the Office of Management and Budget's (OMB) approval of the information collection requirements specified in the Personal Protective Equipment for General Industry.",
+    "agencies": [
+     "OSHA"
+    ]
+   },
+   {
+    "id": "2026-25736",
+    "title": "Powered Industrial Trucks Standard; Extension of the Office of Management and Budget's (OMB) Approval of Information Collection (Paperwork) Requirements",
+    "type": "Notice",
+    "date": "2026-12-17",
+    "url": "https://www.federalregister.gov/documents/2026/12/17/2026-25736/powered-industrial-trucks-standard-extension-of-the-office-of-management-and-budgets-omb-approval-of",
+    "abstract": "OSHA solicits public comments concerning the proposal to extend the Office of Management and Budget's (OMB) approval of the information collection requirements specified in the Powered Industrial Trucks Standard.",
+    "agencies": [
+     "OSHA"
+    ]
+   },
+   {
+    "id": "2026-25734",
+    "title": "Standard on Material Hoists, Personnel Hoists, and Elevators; Extension of the Office of Management and Budget's (OMB) Approval of Information Collection (Paperwork) Requirements",
+    "type": "Notice",
+    "date": "2026-12-17",
+    "url": "https://www.federalregister.gov/documents/2026/12/17/2026-25734/standard-on-material-hoists-personnel-hoists-and-elevators-extension-of-the-office-of-management-and",
+    "abstract": "OSHA solicits public comments concerning the proposal to extend the Office of Management and Budget's (OMB) approval of the information collection requirements specified in the Standard on Material Hoists, Personnel Hoists, and Elevators;",
+    "agencies": [
+     "OSHA"
+    ]
+   },
    {
     "id": "2026-25508",
     "title": "Agency Information Collection Activities: Proposed Collection; Comment Request; Generic Clearance for the Multi-Modal Mixed Methods Collection of Information To Inform Agency Marketing and Outreach",
@@ -75,17 +119,6 @@
     "date": "2026-12-03",
     "url": "https://www.federalregister.gov/documents/2026/12/03/2026-24508/retc-llc-grant-of-expansion-of-recognition",
     "abstract": "In this notice, OSHA announces the final decision to expand the scope of recognition for RETC, LLC as a Nationally Recognized Testing Laboratory (NRTL).",
-    "agencies": [
-     "OSHA"
-    ]
-   },
-   {
-    "id": "2026-24507",
-    "title": "Intertek Testing Services NA, Inc.: Grant of Expansion of Recognition",
-    "type": "Notice",
-    "date": "2026-12-03",
-    "url": "https://www.federalregister.gov/documents/2026/12/03/2026-24507/intertek-testing-services-na-inc-grant-of-expansion-of-recognition",
-    "abstract": "In this notice, OSHA announces the final decision to expand the scope of recognition for Intertek Testing Services NA, Inc. as a Nationally Recognized Testing Laboratory (NRTL).",
     "agencies": [
      "OSHA"
     ]
@@ -154,39 +187,6 @@
     "abstract": "This notice lists communities where the addition or modification of Base Flood Elevations (BFEs), base flood depths, Special Flood Hazard Area (SFHA) boundaries or zone designations, or the regulatory floodway (hereinafter referred to as flood hazard determinations), as shown on the Flood Insurance Rate Maps (FIRMs), and where applicable, in the supporting Flood Insurance Study (FIS) reports, prep",
     "agencies": [
      "FEMA"
-    ]
-   },
-   {
-    "id": "2026-23500",
-    "title": "Advisory Committee on Construction Safety and Health (ACCSH): Charter Renewal",
-    "type": "Notice",
-    "date": "2026-11-18",
-    "url": "https://www.federalregister.gov/documents/2026/11/18/2026-23500/advisory-committee-on-construction-safety-and-health-accsh-charter-renewal",
-    "abstract": "The Secretary of Labor (Secretary) has approved the renewal of the ACCSH charter. The renewed charter will expire two years from its filing date.",
-    "agencies": [
-     "OSHA"
-    ]
-   },
-   {
-    "id": "2026-23499",
-    "title": "Intertek Testing Services NA, Inc.: Applications for Expansion of Recognition",
-    "type": "Notice",
-    "date": "2026-11-18",
-    "url": "https://www.federalregister.gov/documents/2026/11/18/2026-23499/intertek-testing-services-na-inc-applications-for-expansion-of-recognition",
-    "abstract": "In this notice, OSHA announces the applications of Intertek Testing Services NA, Inc. (ITSNA), for expansion of the scope of recognition as a Nationally Recognized Testing Laboratory (NRTL) and presents the agency's preliminary finding to grant the applications. ITSNA requests the addition of three test standards to the NRTL scope of recognition.",
-    "agencies": [
-     "OSHA"
-    ]
-   },
-   {
-    "id": "2026-23492",
-    "title": "TUV SUD America, Inc.: Applications for Expansion of Recognition",
-    "type": "Notice",
-    "date": "2026-11-18",
-    "url": "https://www.federalregister.gov/documents/2026/11/18/2026-23492/tuv-sud-america-inc-applications-for-expansion-of-recognition",
-    "abstract": "In this notice, OSHA announces the applications of TUV SUD America, Inc. for expansion of the scope of recognition as a Nationally Recognized Testing Laboratory (NRTL) and presents the agency's preliminary finding to grant the application.",
-    "agencies": [
-     "OSHA"
     ]
    },
    {
@@ -301,7 +301,7 @@
     "2023": 117,
     "2024": 147,
     "2025": 124,
-    "2026": 101
+    "2026": 105
    }
   }
  }

@@ -6,30 +6,30 @@
   "kind": "published",
   "finality": "Catalog of record; entries added continuously",
   "reporting_period": "Catalog version 2026.12.16, released 2026-12-16",
-  "refreshed_at": "2026-12-16T20:16:05Z",
-  "last_attempt": "2026-12-16T20:16:05Z",
+  "refreshed_at": "2026-12-17T17:13:13Z",
+  "last_attempt": "2026-12-17T17:13:13Z",
   "ok": true,
   "error": null
  },
  "data": {
-  "total": 1849,
+  "total": 1850,
   "catalog_version": "2026.12.16",
-  "catalog_released": "2026-12-16T17:50:52.8355Z",
+  "catalog_released": "2026-12-16T20:17:57.528Z",
   "added_by_year": {
-   "2026": 365,
+   "2026": 366,
    "2025": 245,
    "2024": 186,
    "2023": 187,
    "2022": 555,
    "2021": 311
   },
-  "added_last_30_days": 68,
-  "last_30_from": "2026-11-16",
+  "added_last_30_days": 69,
+  "last_30_from": "2026-11-17",
   "known_ransomware_use": 366,
   "top_vendors": [
    [
     "Microsoft",
-    395
+    396
    ],
    [
     "Cisco",

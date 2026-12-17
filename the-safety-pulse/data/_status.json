@@ -1,5 +1,5 @@
 {
- "run_at": "2026-12-16T20:16:05Z",
+ "run_at": "2026-12-17T17:13:13Z",
  "log": [
   "--- fema",
   "[ok] fema",
@@ -34,18 +34,18 @@
   "kev": {
    "title": "Known Exploited Vulnerabilities",
    "ok": true,
-   "refreshed_at": "2026-12-16T20:16:05Z",
-   "last_attempt": "2026-12-16T20:16:05Z",
+   "refreshed_at": "2026-12-17T17:13:13Z",
+   "last_attempt": "2026-12-17T17:13:13Z",
    "error": null,
    "reporting_period": "Catalog version 2026.12.16, released 2026-12-16"
   },
   "federal_register": {
    "title": "Regulatory and safety developments",
    "ok": true,
-   "refreshed_at": "2026-12-16T05:01:38Z",
-   "last_attempt": "2026-12-16T05:01:38Z",
+   "refreshed_at": "2026-12-17T17:13:13Z",
+   "last_attempt": "2026-12-17T17:13:13Z",
    "error": null,
-   "reporting_period": "Published through 2026-12-15; 2026 counts are year to date"
+   "reporting_period": "Published through 2026-12-17; 2026 counts are year to date"
   },
   "workforce": {
    "title": "Workforce indicators",
