@@ -5,26 +5,26 @@
   "source_url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
   "kind": "published",
   "finality": "Catalog of record; entries added continuously",
-  "reporting_period": "Catalog version 2026.12.16, released 2026-12-16",
-  "refreshed_at": "2026-12-17T17:13:13Z",
-  "last_attempt": "2026-12-17T17:13:13Z",
+  "reporting_period": "Catalog version 2026.12.17, released 2026-12-17",
+  "refreshed_at": "2026-12-18T16:46:06Z",
+  "last_attempt": "2026-12-18T16:46:06Z",
   "ok": true,
   "error": null
  },
  "data": {
-  "total": 1850,
-  "catalog_version": "2026.12.16",
-  "catalog_released": "2026-12-16T20:17:57.528Z",
+  "total": 1853,
+  "catalog_version": "2026.12.17",
+  "catalog_released": "2026-12-17T20:04:47.4534Z",
   "added_by_year": {
-   "2026": 366,
+   "2026": 369,
    "2025": 245,
    "2024": 186,
    "2023": 187,
    "2022": 555,
    "2021": 311
   },
-  "added_last_30_days": 69,
-  "last_30_from": "2026-11-17",
+  "added_last_30_days": 71,
+  "last_30_from": "2026-11-18",
   "known_ransomware_use": 366,
   "top_vendors": [
    [
@@ -69,6 +69,33 @@
    ]
   ],
   "latest": [
+   {
+    "cve": "CVE-2026-151754",
+    "vendor": "Barracuda Networks",
+    "product": "Email Security Gateway (ESG)",
+    "name": "Barracuda Email Security Gateway OS Command Injection Vulnerability",
+    "added": "2026-12-17",
+    "due": "2026-12-20",
+    "ransomware": "Unknown"
+   },
+   {
+    "cve": "CVE-2026-154269",
+    "vendor": "Drupal",
+    "product": "Core",
+    "name": "Drupal Core Missing Authorization Vulnerability",
+    "added": "2026-12-17",
+    "due": "2026-12-20",
+    "ransomware": "Unknown"
+   },
+   {
+    "cve": "CVE-2026-133146",
+    "vendor": "Ping Identity",
+    "product": "PingAM",
+    "name": "Ping Identity PingAM Incomplete List of Disallowed Inputs Vulnerability",
+    "added": "2026-12-17",
+    "due": "2026-12-20",
+    "ransomware": "Unknown"
+   },
    {
     "cve": "CVE-2022-32793",
     "vendor": "Apple",
@@ -148,33 +175,6 @@
     "name": "F5 BIG-IP Incorrect Use of Privileged APIs Vulnerability",
     "added": "2026-12-16",
     "due": "2026-12-19",
-    "ransomware": "Unknown"
-   },
-   {
-    "cve": "CVE-2025-54249",
-    "vendor": "Adobe",
-    "product": "Experience Manager",
-    "name": "Adobe Experience Manager Server-Side Request Forgery Vulnerability",
-    "added": "2026-12-16",
-    "due": "2026-12-30",
-    "ransomware": "Unknown"
-   },
-   {
-    "cve": "CVE-2025-4576",
-    "vendor": "Liferay",
-    "product": "Portal and DXP",
-    "name": "Liferay Portal and DXP Cross-Site Scripting Vulnerability",
-    "added": "2026-12-16",
-    "due": "2026-12-19",
-    "ransomware": "Unknown"
-   },
-   {
-    "cve": "CVE-2025-4123",
-    "vendor": "Grafana",
-    "product": "Grafana",
-    "name": "Grafana Cross-Site Scripting and Open Redirect Vulnerability",
-    "added": "2026-12-16",
-    "due": "2026-12-30",
     "ransomware": "Unknown"
    }
   ]
