@@ -1,5 +1,5 @@
 {
- "run_at": "2026-12-18T16:46:06Z",
+ "run_at": "2026-12-19T15:53:51Z",
  "log": [
   "--- fema",
   "[ok] fema",
@@ -34,10 +34,10 @@
   "kev": {
    "title": "Known Exploited Vulnerabilities",
    "ok": true,
-   "refreshed_at": "2026-12-18T16:46:06Z",
-   "last_attempt": "2026-12-18T16:46:06Z",
+   "refreshed_at": "2026-12-19T15:53:51Z",
+   "last_attempt": "2026-12-19T15:53:51Z",
    "error": null,
-   "reporting_period": "Catalog version 2026.12.17, released 2026-12-17"
+   "reporting_period": "Catalog version 2026.12.18, released 2026-12-18"
   },
   "federal_register": {
    "title": "Regulatory and safety developments",

@@ -5,26 +5,26 @@
   "source_url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
   "kind": "published",
   "finality": "Catalog of record; entries added continuously",
-  "reporting_period": "Catalog version 2026.12.17, released 2026-12-17",
-  "refreshed_at": "2026-12-18T16:46:06Z",
-  "last_attempt": "2026-12-18T16:46:06Z",
+  "reporting_period": "Catalog version 2026.12.18, released 2026-12-18",
+  "refreshed_at": "2026-12-19T15:53:51Z",
+  "last_attempt": "2026-12-19T15:53:51Z",
   "ok": true,
   "error": null
  },
  "data": {
-  "total": 1853,
-  "catalog_version": "2026.12.17",
-  "catalog_released": "2026-12-17T20:04:47.4534Z",
+  "total": 1861,
+  "catalog_version": "2026.12.18",
+  "catalog_released": "2026-12-18T19:46:51.5617Z",
   "added_by_year": {
-   "2026": 369,
+   "2026": 377,
    "2025": 245,
    "2024": 186,
    "2023": 187,
    "2022": 555,
    "2021": 311
   },
-  "added_last_30_days": 71,
-  "last_30_from": "2026-11-18",
+  "added_last_30_days": 75,
+  "last_30_from": "2026-11-19",
   "known_ransomware_use": 366,
   "top_vendors": [
    [
@@ -70,6 +70,96 @@
   ],
   "latest": [
    {
+    "cve": "CVE-2026-152070",
+    "vendor": "Acronis",
+    "product": "Acronis Backup",
+    "name": "Acronis Backup Improper Authorization Vulnerability",
+    "added": "2026-12-18",
+    "due": "2027-01-01",
+    "ransomware": "Unknown"
+   },
+   {
+    "cve": "CVE-2026-152079",
+    "vendor": "Acronis",
+    "product": "Acronis Backup",
+    "name": "Acronis Backup OS Command Injection Vulnerability",
+    "added": "2026-12-18",
+    "due": "2027-01-01",
+    "ransomware": "Unknown"
+   },
+   {
+    "cve": "CVE-2026-146888",
+    "vendor": "Mitel",
+    "product": "MiCollab",
+    "name": "Mitel MiCollab OS Command Injection Vulnerability",
+    "added": "2026-12-18",
+    "due": "2026-12-21",
+    "ransomware": "Unknown"
+   },
+   {
+    "cve": "CVE-2026-146879",
+    "vendor": "Mitel",
+    "product": "MiCollab",
+    "name": "Mitel MiCollab Use of Hard-coded Credentials Vulnerability",
+    "added": "2026-12-18",
+    "due": "2026-12-21",
+    "ransomware": "Unknown"
+   },
+   {
+    "cve": "CVE-2026-146868",
+    "vendor": "Mitel",
+    "product": "MiCollab and MiVoice",
+    "name": "Mitel MiCollab and MiVoice Unrestricted Upload of File with Dangerous Type Vulnerability",
+    "added": "2026-12-18",
+    "due": "2026-12-21",
+    "ransomware": "Unknown"
+   },
+   {
+    "cve": "CVE-2026-146859",
+    "vendor": "Mitel",
+    "product": "MiCollab",
+    "name": "Mitel MiCollab OS Command Injection Vulnerability",
+    "added": "2026-12-18",
+    "due": "2026-12-21",
+    "ransomware": "Unknown"
+   },
+   {
+    "cve": "CVE-2026-146857",
+    "vendor": "Mitel",
+    "product": "MiCollab",
+    "name": "Mitel MiCollab SQL Injection Vulnerability",
+    "added": "2026-12-18",
+    "due": "2026-12-21",
+    "ransomware": "Unknown"
+   },
+   {
+    "cve": "CVE-2026-155117",
+    "vendor": "Mitel",
+    "product": "MiCollab",
+    "name": "Mitel MiCollab Untrusted Search Path Vulnerability",
+    "added": "2026-12-18",
+    "due": "2026-12-21",
+    "ransomware": "Unknown"
+   },
+   {
+    "cve": "CVE-2026-155111",
+    "vendor": "Mitel",
+    "product": "MiCollab",
+    "name": "Mitel MiCollab Initialization of a Resource with an Insecure Default Vulnerability",
+    "added": "2026-12-18",
+    "due": "2026-12-21",
+    "ransomware": "Unknown"
+   },
+   {
+    "cve": "CVE-2026-155112",
+    "vendor": "Mitel",
+    "product": "MiCollab",
+    "name": "Mitel MiCollab OS Command Injection Vulnerability",
+    "added": "2026-12-18",
+    "due": "2026-12-21",
+    "ransomware": "Unknown"
+   },
+   {
     "cve": "CVE-2026-151754",
     "vendor": "Barracuda Networks",
     "product": "Email Security Gateway (ESG)",
@@ -85,96 +175,6 @@
     "name": "Drupal Core Missing Authorization Vulnerability",
     "added": "2026-12-17",
     "due": "2026-12-20",
-    "ransomware": "Unknown"
-   },
-   {
-    "cve": "CVE-2026-133146",
-    "vendor": "Ping Identity",
-    "product": "PingAM",
-    "name": "Ping Identity PingAM Incomplete List of Disallowed Inputs Vulnerability",
-    "added": "2026-12-17",
-    "due": "2026-12-20",
-    "ransomware": "Unknown"
-   },
-   {
-    "cve": "CVE-2022-32793",
-    "vendor": "Apple",
-    "product": "Multiple Products",
-    "name": "Apple Multiple Products Out-of-Bounds Write Vulnerability",
-    "added": "2026-12-16",
-    "due": "2026-12-19",
-    "ransomware": "Unknown"
-   },
-   {
-    "cve": "CVE-2022-26771",
-    "vendor": "Apple",
-    "product": "Multiple Products",
-    "name": "Apple Multiple Products Out-of-Bounds Write Vulnerability",
-    "added": "2026-12-16",
-    "due": "2026-12-19",
-    "ransomware": "Unknown"
-   },
-   {
-    "cve": "CVE-2024-3157",
-    "vendor": "Google",
-    "product": "Chromium",
-    "name": "Google Chromium Out-of-Bounds Write Vulnerability",
-    "added": "2026-12-16",
-    "due": "2026-12-30",
-    "ransomware": "Unknown"
-   },
-   {
-    "cve": "CVE-2026-120017",
-    "vendor": "SAP",
-    "product": "NetWeaver AS ABAP and ABAP Platform",
-    "name": "SAP NetWeaver AS ABAP and ABAP Platform Improper Verification of Cryptographic Signature Vulnerability",
-    "added": "2026-12-16",
-    "due": "2026-12-19",
-    "ransomware": "Unknown"
-   },
-   {
-    "cve": "CVE-2025-29927",
-    "vendor": "Vercel",
-    "product": "Next.js",
-    "name": "Vercel Next.js Improper Authorization Vulnerability",
-    "added": "2026-12-16",
-    "due": "2026-12-19",
-    "ransomware": "Unknown"
-   },
-   {
-    "cve": "CVE-2026-86934",
-    "vendor": "Claris",
-    "product": "FileMaker Server",
-    "name": "Claris FileMaker Server Authorization Bypass Through User-Controlled Key Vulnerability",
-    "added": "2026-12-16",
-    "due": "2026-12-19",
-    "ransomware": "Unknown"
-   },
-   {
-    "cve": "CVE-2026-58072",
-    "vendor": "Veeam",
-    "product": "Service Provider Console",
-    "name": "Veeam Service Provider Console Path Traversal Vulnerability",
-    "added": "2026-12-16",
-    "due": "2026-12-19",
-    "ransomware": "Unknown"
-   },
-   {
-    "cve": "CVE-2026-58073",
-    "vendor": "Veeam",
-    "product": "Service Provider Console",
-    "name": "Veeam Service Provider Console Authentication Bypass Using an Alternate Path or Channel Vulnerability",
-    "added": "2026-12-16",
-    "due": "2026-12-19",
-    "ransomware": "Unknown"
-   },
-   {
-    "cve": "CVE-2026-41225",
-    "vendor": "F5",
-    "product": "BIG-IP",
-    "name": "F5 BIG-IP Incorrect Use of Privileged APIs Vulnerability",
-    "added": "2026-12-16",
-    "due": "2026-12-19",
     "ransomware": "Unknown"
    }
   ]
