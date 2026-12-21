@@ -1,9 +1,9 @@
 {
- "checked": "2026-12-15T15:47Z",
+ "checked": "2026-12-21T21:20Z",
  "total": 217,
- "ok": 176,
- "blocked": 41,
- "broken": 0,
+ "ok": 174,
+ "blocked": 42,
+ "broken": 1,
  "results": [
   {
    "url": "https://511.alaska.gov/",
@@ -160,9 +160,8 @@
   },
   {
    "url": "https://des.mt.gov/",
-   "status": 200,
-   "final": "https://des.mt.gov/",
-   "result": "ok"
+   "status": "URLError: timed out",
+   "result": "blocked"
   },
   {
    "url": "https://dhsem.colorado.gov/",
@@ -250,9 +249,8 @@
   },
   {
    "url": "https://ghs.guam.gov/",
-   "status": 200,
-   "final": "https://ghs.guam.gov/",
-   "result": "ok"
+   "status": 400,
+   "result": "broken"
   },
   {
    "url": "https://gohsep.la.gov/",
@@ -440,7 +438,7 @@
   {
    "url": "https://ready.alaska.gov/",
    "status": 200,
-   "final": "https://ready.alaska.gov/",
+   "final": "https://ready.alaska.gov/Error/NotFound?aspxerrorpath=/",
    "result": "ok"
   },
   {
@@ -826,8 +824,9 @@
   },
   {
    "url": "https://www.floridadisaster.org/",
-   "status": 403,
-   "result": "blocked"
+   "status": 200,
+   "final": "https://www.floridadisaster.org/",
+   "result": "ok"
   },
   {
    "url": "https://www.foodsafety.gov/",
@@ -893,9 +892,8 @@
   },
   {
    "url": "https://www.mdottraffic.com/",
-   "status": 200,
-   "final": "https://www.mdottraffic.com/landing.aspx",
-   "result": "ok"
+   "status": 403,
+   "result": "blocked"
   },
   {
    "url": "https://www.michigan.gov/msp/divisions/emhsd",
