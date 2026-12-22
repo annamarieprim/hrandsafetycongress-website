@@ -5,16 +5,16 @@
   "source_url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
   "kind": "published",
   "finality": "Catalog of record; entries added continuously",
-  "reporting_period": "Catalog version 2026.12.18, released 2026-12-18",
-  "refreshed_at": "2026-12-21T20:14:05Z",
-  "last_attempt": "2026-12-21T20:14:05Z",
+  "reporting_period": "Catalog version 2026.12.22, released 2026-12-22",
+  "refreshed_at": "2026-12-22T17:57:48Z",
+  "last_attempt": "2026-12-22T17:57:48Z",
   "ok": true,
   "error": null
  },
  "data": {
   "total": 1861,
-  "catalog_version": "2026.12.18",
-  "catalog_released": "2026-12-18T19:46:51.5617Z",
+  "catalog_version": "2026.12.22",
+  "catalog_released": "2026-12-22T15:13:22.7987Z",
   "added_by_year": {
    "2026": 377,
    "2025": 245,
@@ -24,7 +24,7 @@
    "2021": 311
   },
   "added_last_30_days": 71,
-  "last_30_from": "2026-11-21",
+  "last_30_from": "2026-11-22",
   "known_ransomware_use": 366,
   "top_vendors": [
    [
