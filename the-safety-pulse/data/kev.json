@@ -6,25 +6,25 @@
   "kind": "published",
   "finality": "Catalog of record; entries added continuously",
   "reporting_period": "Catalog version 2026.12.22, released 2026-12-22",
-  "refreshed_at": "2026-12-22T17:57:48Z",
-  "last_attempt": "2026-12-22T17:57:48Z",
+  "refreshed_at": "2026-12-23T17:53:56Z",
+  "last_attempt": "2026-12-23T17:53:56Z",
   "ok": true,
   "error": null
  },
  "data": {
-  "total": 1861,
+  "total": 1863,
   "catalog_version": "2026.12.22",
-  "catalog_released": "2026-12-22T15:13:22.7987Z",
+  "catalog_released": "2026-12-22T17:44:22.387Z",
   "added_by_year": {
-   "2026": 377,
+   "2026": 379,
    "2025": 245,
    "2024": 186,
    "2023": 187,
    "2022": 555,
    "2021": 311
   },
-  "added_last_30_days": 71,
-  "last_30_from": "2026-11-22",
+  "added_last_30_days": 73,
+  "last_30_from": "2026-11-23",
   "known_ransomware_use": 366,
   "top_vendors": [
    [
@@ -37,7 +37,7 @@
    ],
    [
     "Apple",
-    98
+    99
    ],
    [
     "Adobe",
@@ -69,6 +69,24 @@
    ]
   ],
   "latest": [
+   {
+    "cve": "CVE-2026-138442",
+    "vendor": "ServiceNow",
+    "product": "ServiceNow AI Platform",
+    "name": "ServiceNow AI Platform Unsafe Reflection Vulnerability",
+    "added": "2026-12-22",
+    "due": "2026-12-25",
+    "ransomware": "Unknown"
+   },
+   {
+    "cve": "CVE-2026-145459",
+    "vendor": "Apple",
+    "product": "iOS and iPadOS",
+    "name": "Apple iOS and iPadOS SQL Injection Vulnerability",
+    "added": "2026-12-22",
+    "due": "2026-12-25",
+    "ransomware": "Unknown"
+   },
    {
     "cve": "CVE-2026-152070",
     "vendor": "Acronis",
@@ -157,24 +175,6 @@
     "name": "Mitel MiCollab OS Command Injection Vulnerability",
     "added": "2026-12-18",
     "due": "2026-12-21",
-    "ransomware": "Unknown"
-   },
-   {
-    "cve": "CVE-2026-151754",
-    "vendor": "Barracuda Networks",
-    "product": "Email Security Gateway (ESG)",
-    "name": "Barracuda Email Security Gateway OS Command Injection Vulnerability",
-    "added": "2026-12-17",
-    "due": "2026-12-20",
-    "ransomware": "Unknown"
-   },
-   {
-    "cve": "CVE-2026-154269",
-    "vendor": "Drupal",
-    "product": "Core",
-    "name": "Drupal Core Missing Authorization Vulnerability",
-    "added": "2026-12-17",
-    "due": "2026-12-20",
     "ransomware": "Unknown"
    }
   ]

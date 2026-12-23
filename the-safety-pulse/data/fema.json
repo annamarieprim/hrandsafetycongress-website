@@ -6,8 +6,8 @@
   "kind": "published",
   "finality": "Administrative records; updated as declarations are made",
   "reporting_period": "Declarations dated 2011-01-26 to 2026-12-02",
-  "refreshed_at": "2026-12-18T16:46:06Z",
-  "last_attempt": "2026-12-18T16:46:06Z",
+  "refreshed_at": "2026-12-23T17:53:56Z",
+  "last_attempt": "2026-12-23T17:53:56Z",
   "ok": true,
   "error": null
  },
@@ -8428,6 +8428,13 @@
    ],
    [
     "2020-03-13",
+    "MN",
+    "Biological",
+    "EM",
+    3508
+   ],
+   [
+    "2020-03-13",
     "HI",
     "Biological",
     "EM",
@@ -8512,13 +8519,6 @@
    ],
    [
     "2020-03-13",
-    "NE",
-    "Biological",
-    "EM",
-    3489
-   ],
-   [
-    "2020-03-13",
     "OK",
     "Biological",
     "EM",
@@ -8530,13 +8530,6 @@
     "Biological",
     "EM",
     3558
-   ],
-   [
-    "2020-03-13",
-    "MN",
-    "Biological",
-    "EM",
-    3508
    ],
    [
     "2020-03-13",
@@ -8677,6 +8670,13 @@
     "Biological",
     "EM",
     3499
+   ],
+   [
+    "2020-03-13",
+    "NE",
+    "Biological",
+    "EM",
+    3489
    ],
    [
     "2020-03-13",
