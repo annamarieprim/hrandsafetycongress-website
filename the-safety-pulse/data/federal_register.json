@@ -5,14 +5,47 @@
   "source_url": "https://www.federalregister.gov/developers/documentation/api/v1",
   "kind": "published",
   "finality": "Official publications",
-  "reporting_period": "Published through 2026-12-17; 2026 counts are year to date",
-  "refreshed_at": "2026-12-17T17:13:13Z",
-  "last_attempt": "2026-12-17T17:13:13Z",
+  "reporting_period": "Published through 2026-12-28; 2026 counts are year to date",
+  "refreshed_at": "2026-12-24T17:42:42Z",
+  "last_attempt": "2026-12-24T17:42:42Z",
   "ok": true,
   "error": null
  },
  "data": {
   "documents": [
+   {
+    "id": "2026-26362",
+    "title": "Agency Information Collection Activities: Proposed Collection; Comment Request; Disaster Assistance Registration",
+    "type": "Notice",
+    "date": "2026-12-28",
+    "url": "https://www.federalregister.gov/documents/2026/12/28/2026-26362/agency-information-collection-activities-proposed-collection-comment-request-disaster-assistance",
+    "abstract": "The Federal Emergency Management Agency (FEMA), as part of its ongoing commitment to managing paperwork and respondent requirements, invites the general public to take this opportunity to comment on an extension, with change, of a currently approved information collection. In accordance with the Paperwork Reduction Act of 1995, this notice seeks comments concerning the Disaster Assistance Registra",
+    "agencies": [
+     "FEMA"
+    ]
+   },
+   {
+    "id": "2026-26314",
+    "title": "Agency Information Collection Activities: Proposed Collection; Comment Request; Direct Housing Assistance Forms",
+    "type": "Notice",
+    "date": "2026-12-28",
+    "url": "https://www.federalregister.gov/documents/2026/12/28/2026-26314/agency-information-collection-activities-proposed-collection-comment-request-direct-housing",
+    "abstract": "The Federal Emergency Management Agency (FEMA), as part of its continuing effort to reduce paperwork and respondent burden, invites the general public to take this opportunity to comment on a reinstatement, with change, of a previously approved information collection. In accordance with the Paperwork Reduction Act of 1995, this notice seeks comments concerning information collected by FEMA to prov",
+    "agencies": [
+     "FEMA"
+    ]
+   },
+   {
+    "id": "2026-26294",
+    "title": "Additional Controlled Negative Pressure REDON Fit Testing Protocol: Respiratory Protection Standard",
+    "type": "Proposed Rule",
+    "date": "2026-12-28",
+    "url": "https://www.federalregister.gov/documents/2026/12/28/2026-26294/additional-controlled-negative-pressure-redon-fit-testing-protocol-respiratory-protection-standard",
+    "abstract": "OSHA is proposing to add an additional controlled negative pressure (CNP) REDON quantitative fit testing protocol to its Respiratory Protection standard (29 CFR 1910.134). Employers in the general industry, maritime industry, and construction industry would be able to use this new protocol. The proposed protocol is a variation of the existing OSHA-accepted CNP REDON protocol. The proposed protocol",
+    "agencies": [
+     "OSHA"
+    ]
+   },
    {
     "id": "2026-25739",
     "title": "Concrete and Masonry Construction Standard; Extension of the Office of Management and Budget's (OMB) Approval of Information Collection (Paperwork) Requirements",
@@ -113,17 +146,6 @@
     ]
    },
    {
-    "id": "2026-24508",
-    "title": "RETC, LLC: Grant of Expansion of Recognition",
-    "type": "Notice",
-    "date": "2026-12-03",
-    "url": "https://www.federalregister.gov/documents/2026/12/03/2026-24508/retc-llc-grant-of-expansion-of-recognition",
-    "abstract": "In this notice, OSHA announces the final decision to expand the scope of recognition for RETC, LLC as a Nationally Recognized Testing Laboratory (NRTL).",
-    "agencies": [
-     "OSHA"
-    ]
-   },
-   {
     "id": "2026-24192",
     "title": "Proposed Flood Hazard Determinations",
     "type": "Notice",
@@ -163,28 +185,6 @@
     "date": "2026-11-30",
     "url": "https://www.federalregister.gov/documents/2026/11/30/2026-24189/proposed-flood-hazard-determinations",
     "abstract": "Comments are requested on proposed flood hazard determinations, which may include additions or modifications of any Base Flood Elevation (BFE), base flood depth, Special Flood Hazard Area (SFHA) boundary or zone designation, or regulatory floodway on the Flood Insurance Rate Maps (FIRMs), and where applicable, in the supporting Flood Insurance Study (FIS) reports for the communities listed in the ",
-    "agencies": [
-     "FEMA"
-    ]
-   },
-   {
-    "id": "2026-24188",
-    "title": "Changes in Flood Hazard Determinations",
-    "type": "Notice",
-    "date": "2026-11-30",
-    "url": "https://www.federalregister.gov/documents/2026/11/30/2026-24188/changes-in-flood-hazard-determinations",
-    "abstract": "This notice lists communities where the addition or modification of Base Flood Elevations (BFEs), base flood depths, Special Flood Hazard Area (SFHA) boundaries or zone designations, or the regulatory floodway (hereinafter referred to as flood hazard determinations), as shown on the Flood Insurance Rate Maps (FIRMs), and where applicable, in the supporting Flood Insurance Study (FIS) reports, prep",
-    "agencies": [
-     "FEMA"
-    ]
-   },
-   {
-    "id": "2026-24187",
-    "title": "Changes in Flood Hazard Determinations",
-    "type": "Notice",
-    "date": "2026-11-30",
-    "url": "https://www.federalregister.gov/documents/2026/11/30/2026-24187/changes-in-flood-hazard-determinations",
-    "abstract": "This notice lists communities where the addition or modification of Base Flood Elevations (BFEs), base flood depths, Special Flood Hazard Area (SFHA) boundaries or zone designations, or the regulatory floodway (hereinafter referred to as flood hazard determinations), as shown on the Flood Insurance Rate Maps (FIRMs), and where applicable, in the supporting Flood Insurance Study (FIS) reports, prep",
     "agencies": [
      "FEMA"
     ]
@@ -285,7 +285,7 @@
     "2023": 509,
     "2024": 606,
     "2025": 226,
-    "2026": 229
+    "2026": 231
    },
    "MSHA": {
     "2021": 42,
@@ -301,7 +301,7 @@
     "2023": 117,
     "2024": 147,
     "2025": 124,
-    "2026": 105
+    "2026": 106
    }
   }
  }
