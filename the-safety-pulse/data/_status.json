@@ -1,5 +1,5 @@
 {
- "run_at": "2026-12-24T17:42:42Z",
+ "run_at": "2026-12-25T17:42:31Z",
  "log": [
   "--- fema",
   "[ok] fema",
@@ -34,8 +34,8 @@
   "kev": {
    "title": "Known Exploited Vulnerabilities",
    "ok": true,
-   "refreshed_at": "2026-12-24T17:42:42Z",
-   "last_attempt": "2026-12-24T17:42:42Z",
+   "refreshed_at": "2026-12-25T17:42:31Z",
+   "last_attempt": "2026-12-25T17:42:31Z",
    "error": null,
    "reporting_period": "Catalog version 2026.12.23, released 2026-12-23"
   },
