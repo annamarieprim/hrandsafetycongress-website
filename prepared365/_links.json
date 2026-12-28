@@ -1,8 +1,8 @@
 {
- "checked": "2026-12-21T21:20Z",
+ "checked": "2026-12-28T23:01Z",
  "total": 217,
- "ok": 174,
- "blocked": 42,
+ "ok": 176,
+ "blocked": 40,
  "broken": 1,
  "results": [
   {
@@ -160,8 +160,9 @@
   },
   {
    "url": "https://des.mt.gov/",
-   "status": "URLError: timed out",
-   "result": "blocked"
+   "status": 200,
+   "final": "https://des.mt.gov/",
+   "result": "ok"
   },
   {
    "url": "https://dhsem.colorado.gov/",
@@ -415,8 +416,9 @@
   },
   {
    "url": "https://ops.fhwa.dot.gov/511/",
-   "status": "URLError: timed out",
-   "result": "blocked"
+   "status": 200,
+   "final": "https://ops.fhwa.dot.gov/511/",
+   "result": "ok"
   },
   {
    "url": "https://poisonhelp.hrsa.gov/",
@@ -824,9 +826,8 @@
   },
   {
    "url": "https://www.floridadisaster.org/",
-   "status": 200,
-   "final": "https://www.floridadisaster.org/",
-   "result": "ok"
+   "status": 403,
+   "result": "blocked"
   },
   {
    "url": "https://www.foodsafety.gov/",
@@ -892,8 +893,9 @@
   },
   {
    "url": "https://www.mdottraffic.com/",
-   "status": 403,
-   "result": "blocked"
+   "status": 200,
+   "final": "https://www.mdottraffic.com/landing.aspx",
+   "result": "ok"
   },
   {
    "url": "https://www.michigan.gov/msp/divisions/emhsd",
