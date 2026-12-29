@@ -6,8 +6,8 @@
   "kind": "published",
   "finality": "Administrative records; updated as declarations are made",
   "reporting_period": "Declarations dated 2011-01-26 to 2026-12-02",
-  "refreshed_at": "2026-12-23T17:53:56Z",
-  "last_attempt": "2026-12-23T17:53:56Z",
+  "refreshed_at": "2026-12-29T18:48:35Z",
+  "last_attempt": "2026-12-29T18:48:35Z",
   "ok": true,
   "error": null
  },
@@ -1066,20 +1066,20 @@
     "title": "Wildfires"
    },
    {
-    "id": 4961,
-    "state": "WA",
-    "type": "DR",
-    "date": "2026-12-01",
-    "incident": "Fire",
-    "title": "Wildfires"
-   },
-   {
     "id": 4960,
     "state": "SD",
     "type": "DR",
     "date": "2026-12-01",
     "incident": "Severe Storm",
     "title": "Severe Storm And Straight-Line Winds"
+   },
+   {
+    "id": 4961,
+    "state": "WA",
+    "type": "DR",
+    "date": "2026-12-01",
+    "incident": "Fire",
+    "title": "Wildfires"
    },
    {
     "id": 4957,
@@ -1183,17 +1183,17 @@
    ],
    [
     "2026-12-01",
-    "WA",
-    "Fire",
-    "DR",
-    4961
-   ],
-   [
-    "2026-12-01",
     "SD",
     "Severe Storm",
     "DR",
     4960
+   ],
+   [
+    "2026-12-01",
+    "WA",
+    "Fire",
+    "DR",
+    4961
    ],
    [
     "2026-11-26",

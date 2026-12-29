@@ -1,5 +1,5 @@
 {
- "run_at": "2026-12-28T21:29:40Z",
+ "run_at": "2026-12-29T18:48:35Z",
  "log": [
   "--- fema",
   "[ok] fema",
@@ -9,7 +9,6 @@
   "  Federal Register agencies matched: {'federal-emergency-management-agency': 'FEMA', 'mine-safety-and-health-administration': 'MSHA', 'occupational-safety-and-health-administration': 'OSHA'}",
   "[ok] federal_register",
   "--- workforce",
-  "  BLS note: Unable to get Catalog Data for series JTS000000000000000QUR",
   "  BLS note: Unable to get Catalog Data for series JTS000000000000000JOR",
   "[ok] workforce",
   "--- cfoi",
@@ -26,18 +25,18 @@
   "fema": {
    "title": "FEMA disaster declarations",
    "ok": true,
-   "refreshed_at": "2026-12-23T17:53:56Z",
-   "last_attempt": "2026-12-23T17:53:56Z",
+   "refreshed_at": "2026-12-29T18:48:35Z",
+   "last_attempt": "2026-12-29T18:48:35Z",
    "error": null,
    "reporting_period": "Declarations dated 2011-01-26 to 2026-12-02"
   },
   "kev": {
    "title": "Known Exploited Vulnerabilities",
    "ok": true,
-   "refreshed_at": "2026-12-28T21:29:40Z",
-   "last_attempt": "2026-12-28T21:29:40Z",
+   "refreshed_at": "2026-12-29T18:48:35Z",
+   "last_attempt": "2026-12-29T18:48:35Z",
    "error": null,
-   "reporting_period": "Catalog version 2026.12.28, released 2026-12-28"
+   "reporting_period": "Catalog version 2026.12.29, released 2026-12-29"
   },
   "federal_register": {
    "title": "Regulatory and safety developments",
