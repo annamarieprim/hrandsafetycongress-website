@@ -5,26 +5,26 @@
   "source_url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
   "kind": "published",
   "finality": "Catalog of record; entries added continuously",
-  "reporting_period": "Catalog version 2026.12.29, released 2026-12-29",
-  "refreshed_at": "2026-12-29T18:48:35Z",
-  "last_attempt": "2026-12-29T18:48:35Z",
+  "reporting_period": "Catalog version 2026.12.30, released 2026-12-30",
+  "refreshed_at": "2026-12-30T23:14:07Z",
+  "last_attempt": "2026-12-30T23:14:07Z",
   "ok": true,
   "error": null
  },
  "data": {
-  "total": 1874,
-  "catalog_version": "2026.12.29",
-  "catalog_released": "2026-12-29T17:48:43.0698Z",
+  "total": 1882,
+  "catalog_version": "2026.12.30",
+  "catalog_released": "2026-12-30T15:51:05.4745Z",
   "added_by_year": {
-   "2026": 390,
+   "2026": 398,
    "2025": 245,
    "2024": 186,
    "2023": 187,
    "2022": 555,
    "2021": 311
   },
-  "added_last_30_days": 66,
-  "last_30_from": "2026-11-29",
+  "added_last_30_days": 74,
+  "last_30_from": "2026-11-30",
   "known_ransomware_use": 366,
   "top_vendors": [
    [
@@ -70,6 +70,78 @@
   ],
   "latest": [
    {
+    "cve": "CVE-2026-107105",
+    "vendor": "Trellix",
+    "product": "Trellix HX Console",
+    "name": "Trellix HX Console Authentication Bypass Using an Alternate Path or Channel Vulnerability",
+    "added": "2026-12-30",
+    "due": "2027-01-02",
+    "ransomware": "Unknown"
+   },
+   {
+    "cve": "CVE-2026-149566",
+    "vendor": "Broadcom",
+    "product": "VMware vCenter",
+    "name": "Broadcom VMware vCenter OS Command Injection Vulnerability",
+    "added": "2026-12-30",
+    "due": "2027-01-02",
+    "ransomware": "Unknown"
+   },
+   {
+    "cve": "CVE-2026-13403",
+    "vendor": "Trellix",
+    "product": "Trellix HX Console",
+    "name": "Trellix HX Console Server-Side Request Forgery Vulnerability",
+    "added": "2026-12-30",
+    "due": "2027-01-02",
+    "ransomware": "Unknown"
+   },
+   {
+    "cve": "CVE-2026-107101",
+    "vendor": "Trellix",
+    "product": "Trellix HX Console",
+    "name": "Trellix HX Console Authentication Bypass by Spoofing Vulnerability",
+    "added": "2026-12-30",
+    "due": "2027-01-02",
+    "ransomware": "Unknown"
+   },
+   {
+    "cve": "CVE-2026-94182",
+    "vendor": "PaperCut",
+    "product": "PaperCut NG/MF",
+    "name": "PaperCut NG/MF Weak Authentication Vulnerability",
+    "added": "2026-12-30",
+    "due": "2027-01-02",
+    "ransomware": "Unknown"
+   },
+   {
+    "cve": "CVE-2026-160616",
+    "vendor": "PaperCut",
+    "product": "PaperCut NG/MF",
+    "name": "PaperCut NG/MF Insufficient Granularity of Access Control Vulnerability",
+    "added": "2026-12-30",
+    "due": "2027-01-13",
+    "ransomware": "Unknown"
+   },
+   {
+    "cve": "CVE-2026-160618",
+    "vendor": "PaperCut",
+    "product": "NG/MF",
+    "name": "PaperCut MF External Control of File Name or Path Vulnerability",
+    "added": "2026-12-30",
+    "due": "2027-01-13",
+    "ransomware": "Unknown"
+   },
+   {
+    "cve": "CVE-2026-160619",
+    "vendor": "PaperCut",
+    "product": "MF",
+    "name": "PaperCut MF Deserialization of Untrusted Data Vulnerability",
+    "added": "2026-12-30",
+    "due": "2027-01-02",
+    "ransomware": "Unknown"
+   },
+   {
     "cve": "CVE-2026-161211",
     "vendor": "Validator",
     "product": "Nu.Validator",
@@ -103,78 +175,6 @@
     "name": "CAREL boss Supervisors Use of Weak Credentials Vulnerability",
     "added": "2026-12-29",
     "due": "2027-01-01",
-    "ransomware": "Unknown"
-   },
-   {
-    "cve": "CVE-2026-152654",
-    "vendor": "SonicWall",
-    "product": "SMA1000 Appliances",
-    "name": "SonicWall SMA1000 Appliances Authentication Bypass Using an Alternate Path or Channel Vulnerability",
-    "added": "2026-12-28",
-    "due": "2026-12-31",
-    "ransomware": "Unknown"
-   },
-   {
-    "cve": "CVE-2026-139968",
-    "vendor": "Six Apart",
-    "product": "Movable Type",
-    "name": "Six Apart Movable Type Code Injection Vulnerability",
-    "added": "2026-12-28",
-    "due": "2026-12-31",
-    "ransomware": "Unknown"
-   },
-   {
-    "cve": "CVE-2026-155261",
-    "vendor": "Rocket Software",
-    "product": "Rocket Terminal Emulator",
-    "name": "Rocket Software Rocket Terminal Emulator Missing Authentication for Critical Function Vulnerability",
-    "added": "2026-12-28",
-    "due": "2026-12-31",
-    "ransomware": "Unknown"
-   },
-   {
-    "cve": "CVE-2026-156442",
-    "vendor": "Quantum",
-    "product": "CatDV",
-    "name": "Quantum CatDV Server Improper Neutralization of Special Elements used in an SQL Command Vulnerability",
-    "added": "2026-12-23",
-    "due": "2026-12-26",
-    "ransomware": "Unknown"
-   },
-   {
-    "cve": "CVE-2026-156441",
-    "vendor": "Quantum",
-    "product": "CatDV",
-    "name": "Quantum CatDV Server Missing Authentication for Critical Function Vulnerability",
-    "added": "2026-12-23",
-    "due": "2026-12-26",
-    "ransomware": "Unknown"
-   },
-   {
-    "cve": "CVE-2026-125615",
-    "vendor": "Six Apart",
-    "product": "Movable Type",
-    "name": "Six Apart Movable Type OS Command Injection Vulnerability",
-    "added": "2026-12-23",
-    "due": "2026-12-26",
-    "ransomware": "Unknown"
-   },
-   {
-    "cve": "CVE-2026-144980",
-    "vendor": "Six Apart",
-    "product": "Movable Type",
-    "name": "Six Apart Movable Type Observable Discrepancy Vulnerability",
-    "added": "2026-12-23",
-    "due": "2026-12-26",
-    "ransomware": "Unknown"
-   },
-   {
-    "cve": "CVE-2026-138442",
-    "vendor": "ServiceNow",
-    "product": "ServiceNow AI Platform",
-    "name": "ServiceNow AI Platform Unsafe Reflection Vulnerability",
-    "added": "2026-12-22",
-    "due": "2026-12-25",
     "ransomware": "Unknown"
    }
   ]

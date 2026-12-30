@@ -5,14 +5,25 @@
   "source_url": "https://www.federalregister.gov/developers/documentation/api/v1",
   "kind": "published",
   "finality": "Official publications",
-  "reporting_period": "Published through 2026-12-28; 2026 counts are year to date",
-  "refreshed_at": "2026-12-24T17:42:42Z",
-  "last_attempt": "2026-12-24T17:42:42Z",
+  "reporting_period": "Published through 2026-12-30; 2026 counts are year to date",
+  "refreshed_at": "2026-12-30T23:14:07Z",
+  "last_attempt": "2026-12-30T23:14:07Z",
   "ok": true,
   "error": null
  },
  "data": {
   "documents": [
+   {
+    "id": "2026-26580",
+    "title": "Agency Information Collection Activities: Proposed Collection, Comment Request; FEMA Preparedness Grants: Tribal Homeland Security Grant Program (THSGP)",
+    "type": "Notice",
+    "date": "2026-12-30",
+    "url": "https://www.federalregister.gov/documents/2026/12/30/2026-26580/agency-information-collection-activities-proposed-collection-comment-request-fema-preparedness",
+    "abstract": "The Federal Emergency Management Agency (FEMA), as part of its continuing effort to reduce paperwork and respondent burden, invites the general public to take this opportunity to comment on an extension of a currently approved information collection. In accordance with the requirements of the Paperwork Reduction Act of 1995, this notice seeks comments concerning the Tribal Homeland Security Grant ",
+    "agencies": [
+     "FEMA"
+    ]
+   },
    {
     "id": "2026-26362",
     "title": "Agency Information Collection Activities: Proposed Collection; Comment Request; Disaster Assistance Registration",
@@ -179,17 +190,6 @@
     ]
    },
    {
-    "id": "2026-24189",
-    "title": "Proposed Flood Hazard Determinations",
-    "type": "Notice",
-    "date": "2026-11-30",
-    "url": "https://www.federalregister.gov/documents/2026/11/30/2026-24189/proposed-flood-hazard-determinations",
-    "abstract": "Comments are requested on proposed flood hazard determinations, which may include additions or modifications of any Base Flood Elevation (BFE), base flood depth, Special Flood Hazard Area (SFHA) boundary or zone designation, or regulatory floodway on the Flood Insurance Rate Maps (FIRMs), and where applicable, in the supporting Flood Insurance Study (FIS) reports for the communities listed in the ",
-    "agencies": [
-     "FEMA"
-    ]
-   },
-   {
     "id": "2026-23390",
     "title": "Respirable Crystalline Silica and Respiratory Protection",
     "type": "Proposed Rule",
@@ -285,7 +285,7 @@
     "2023": 509,
     "2024": 606,
     "2025": 226,
-    "2026": 231
+    "2026": 232
    },
    "MSHA": {
     "2021": 42,
