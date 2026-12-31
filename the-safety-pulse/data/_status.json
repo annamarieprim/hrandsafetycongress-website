@@ -1,5 +1,5 @@
 {
- "run_at": "2026-12-30T23:14:07Z",
+ "run_at": "2026-12-31T18:42:12Z",
  "log": [
   "--- fema",
   "[ok] fema",
@@ -25,26 +25,26 @@
   "fema": {
    "title": "FEMA disaster declarations",
    "ok": true,
-   "refreshed_at": "2026-12-29T18:48:35Z",
-   "last_attempt": "2026-12-29T18:48:35Z",
+   "refreshed_at": "2026-12-31T18:42:12Z",
+   "last_attempt": "2026-12-31T18:42:12Z",
    "error": null,
-   "reporting_period": "Declarations dated 2011-01-26 to 2026-12-02"
+   "reporting_period": "Declarations dated 2011-01-26 to 2026-12-29"
   },
   "kev": {
    "title": "Known Exploited Vulnerabilities",
    "ok": true,
-   "refreshed_at": "2026-12-30T23:14:07Z",
-   "last_attempt": "2026-12-30T23:14:07Z",
+   "refreshed_at": "2026-12-31T18:42:12Z",
+   "last_attempt": "2026-12-31T18:42:12Z",
    "error": null,
-   "reporting_period": "Catalog version 2026.12.30, released 2026-12-30"
+   "reporting_period": "Catalog version 2026.12.31, released 2026-12-31"
   },
   "federal_register": {
    "title": "Regulatory and safety developments",
    "ok": true,
-   "refreshed_at": "2026-12-30T23:14:07Z",
-   "last_attempt": "2026-12-30T23:14:07Z",
+   "refreshed_at": "2026-12-31T18:42:12Z",
+   "last_attempt": "2026-12-31T18:42:12Z",
    "error": null,
-   "reporting_period": "Published through 2026-12-30; 2026 counts are year to date"
+   "reporting_period": "Published through 2026-12-31; 2026 counts are year to date"
   },
   "workforce": {
    "title": "Workforce indicators",
