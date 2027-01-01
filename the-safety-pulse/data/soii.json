@@ -7,8 +7,8 @@
   "finality": "Annual estimates",
   "reporting_period": "Calendar years through 2025",
   "status_note": "Annual estimates from an employer survey; BLS releases each year in November.",
-  "refreshed_at": "2026-12-12T15:59:48Z",
-  "last_attempt": "2026-12-12T15:59:48Z",
+  "refreshed_at": "2027-01-01T18:50:53Z",
+  "last_attempt": "2027-01-01T18:50:53Z",
   "ok": true,
   "error": null
  },
@@ -19,10 +19,6 @@
     "industry": "Private industry, all industries",
     "series_id": "ISU00000000031100",
     "points": [
-     {
-      "year": "2017",
-      "value": 2.8
-     },
      {
       "year": "2018",
       "value": 2.8
@@ -63,10 +59,6 @@
     "series_id": "ISUGP1GP1AAA31100",
     "points": [
      {
-      "year": "2017",
-      "value": 3.4
-     },
-     {
       "year": "2018",
       "value": 3.3
      },
@@ -105,10 +97,6 @@
     "industry": "Construction",
     "series_id": "ISUCONGP1CON31100",
     "points": [
-     {
-      "year": "2017",
-      "value": 3.1
-     },
      {
       "year": "2018",
       "value": 3.0
@@ -149,10 +137,6 @@
     "series_id": "ISUMFGGP1MFG31100",
     "points": [
      {
-      "year": "2017",
-      "value": 3.5
-     },
-     {
       "year": "2018",
       "value": 3.4
      },
@@ -191,10 +175,6 @@
     "industry": "Natural resources and mining",
     "series_id": "ISUNRMGP1NRM31100",
     "points": [
-     {
-      "year": "2017",
-      "value": 3.6
-     },
      {
       "year": "2018",
       "value": 3.7
@@ -235,10 +215,6 @@
     "series_id": "ISUSP1SP1AAA31100",
     "points": [
      {
-      "year": "2017",
-      "value": 2.7
-     },
-     {
       "year": "2018",
       "value": 2.7
      },
@@ -277,10 +253,6 @@
     "industry": "Educational and health services",
     "series_id": "ISUEHSSP1EHS31100",
     "points": [
-     {
-      "year": "2017",
-      "value": 3.8
-     },
      {
       "year": "2018",
       "value": 3.7
@@ -321,10 +293,6 @@
     "series_id": "ISUFIASP1FIA31100",
     "points": [
      {
-      "year": "2017",
-      "value": 1.0
-     },
-     {
       "year": "2018",
       "value": 1.0
      },
@@ -363,10 +331,6 @@
     "industry": "Information",
     "series_id": "ISUINFSP1INF31100",
     "points": [
-     {
-      "year": "2017",
-      "value": 1.3
-     },
      {
       "year": "2018",
       "value": 1.3
@@ -407,10 +371,6 @@
     "series_id": "ISULEHSP1LEH31100",
     "points": [
      {
-      "year": "2017",
-      "value": 3.4
-     },
-     {
       "year": "2018",
       "value": 3.3
      },
@@ -449,10 +409,6 @@
     "industry": "Other services (except public administration)",
     "series_id": "ISUOTSSP1OTS31100",
     "points": [
-     {
-      "year": "2017",
-      "value": 2.1
-     },
      {
       "year": "2018",
       "value": 2.2
@@ -493,10 +449,6 @@
     "series_id": "ISUPBSSP1PBS31100",
     "points": [
      {
-      "year": "2017",
-      "value": 1.3
-     },
-     {
       "year": "2018",
       "value": 1.3
      },
@@ -535,10 +487,6 @@
     "industry": "Trade, transportation, and utilities",
     "series_id": "ISUTTUSP1TTU31100",
     "points": [
-     {
-      "year": "2017",
-      "value": 3.4
-     },
      {
       "year": "2018",
       "value": 3.5

@@ -5,50 +5,15 @@
   "source_url": "https://www.cdc.gov/nchs/nvss/vsrr/drug-overdose-data.htm",
   "kind": "published",
   "finality": "Provisional",
-  "reporting_period": "12-month periods ending 2020-01 to 2026-07",
+  "reporting_period": "12-month periods ending 2021-01 to 2026-07",
   "status_note": "Provisional counts. Reported values are incomplete for recent months; CDC also publishes predicted values that adjust for reporting delays.",
-  "refreshed_at": "2026-12-16T20:16:05Z",
-  "last_attempt": "2026-12-16T20:16:05Z",
+  "refreshed_at": "2027-01-01T18:50:53Z",
+  "last_attempt": "2027-01-01T18:50:53Z",
   "ok": true,
   "error": null
  },
  "data": {
   "us": [
-   {
-    "ym": "2020-08",
-    "reported": 87293.0,
-    "predicted": 87918.0,
-    "pct_complete": "100",
-    "name": "United States"
-   },
-   {
-    "ym": "2020-09",
-    "reported": 88879.0,
-    "predicted": 89504.0,
-    "pct_complete": "100",
-    "name": "United States"
-   },
-   {
-    "ym": "2020-10",
-    "reported": 90093.0,
-    "predicted": 90735.0,
-    "pct_complete": "100",
-    "name": "United States"
-   },
-   {
-    "ym": "2020-11",
-    "reported": 91200.0,
-    "predicted": 91847.0,
-    "pct_complete": "100",
-    "name": "United States"
-   },
-   {
-    "ym": "2020-12",
-    "reported": 92478.0,
-    "predicted": 93129.0,
-    "pct_complete": "100",
-    "name": "United States"
-   },
    {
     "ym": "2021-01",
     "reported": 94788.0,
